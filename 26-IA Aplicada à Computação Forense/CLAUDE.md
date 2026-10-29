@@ -9,7 +9,8 @@ Pasta do repositório `PUC` (github.com/marcospontoexe/PUC) com o material da di
 - os PDFs das 8 unidades;
 - um laudo real anonimizado, [Modelo de Laudo Técnico.pdf](Modelo%20de%20Laudo%20T%C3%A9cnico.pdf);
 - o modelo de laudo a preencher, [Laudo pericial.docx](Laudo%20pericial.docx);
-- três notebooks do Colab em [Códigos/](C%C3%B3digos/).
+- três notebooks do Colab em [Códigos/](C%C3%B3digos/);
+- o resumo de estudo das 8 unidades, [resumo.md](resumo.md). Nele, o que não está nos PDFs fica marcado como **Nota do resumo**, e cada unidade termina com perguntas "Para fixar" de resposta escondida (`<details>`). Mantenha esse padrão ao editar.
 
 Não há build, testes nem arquivo de dependências: os notebooks usam numpy, pandas, scikit-learn e matplotlib. Escreva sempre em pt-BR. A pasta não tem o enunciado da atividade avaliativa nem os dados de um caso. Se for preciso preencher o laudo, o caso, as datas e os nomes dos peritos vêm do usuário.
 
@@ -37,7 +38,7 @@ python -c "import pypdf,sys; open(sys.argv[2],'w',encoding='utf-8').write('\n===
 | [4](4-A%20intelig%C3%AAncia%20artificial%20empregada%20na%20investiga%C3%A7%C3%A3o%20forense.pdf) | 12 | Passos para aplicar IA; cenário de vazamento de dados bancários; IA na fase de análise (anomalias, PLN, clustering, classificação de documentos, visão) |
 | [5](5-Aux%C3%ADlio%20da%20IA%20nas%20etapas%20da%20computa%C3%A7%C3%A3o%20forense%20%E2%80%93%20parte%201.pdf) | 27 | Árvore de decisão (pp. 3–6); sistema especialista e encadeamento para frente/trás (pp. 7–12); lógica fuzzy (pp. 13–16); perícia na internet (OSINT), na nuvem, em deepfakes e em redes sociais (pp. 17–20) |
 | [6](6-Aux%C3%ADlio%20da%20IA%20nas%20etapas%20da%20Computa%C3%A7%C3%A3o%20Forense%20%E2%80%93%20parte%202.pdf) | 24 | Visão computacional e CNN: datasets, convolução, pooling, flattening, camada densa, backpropagation (pp. 4–16); forense em dispositivos móveis (pp. 17–20); YOLO (p. 20) |
-| [7](7-Aux%C3%ADlio%20da%20IA%20nas%20etapas%20da%20Computa%C3%A7%C3%A3o%20Forense%20%E2%80%93%20parte%203.pdf) | 47 | Machine learning e tabela comparativa dos algoritmos (pp. 2–15); métricas (pp. 16–20); mineração de processos (pp. 21–27); laudo pericial (pp. 28–33); quesitos e erros comuns (pp. 34–35); antiforense (pp. 36–41) |
+| [7](7-Aux%C3%ADlio%20da%20IA%20nas%20etapas%20da%20Computa%C3%A7%C3%A3o%20Forense%20%E2%80%93%20parte%203.pdf) | 47 | Machine learning e tabela comparativa dos algoritmos (pp. 2–16); métricas (pp. 16–20); mineração de processos (pp. 21–27); laudo pericial (pp. 28–33); quesitos e erros comuns (pp. 34–35); antiforense (pp. 36–41) |
 | [8](8-Fechamento.pdf) | 6 | Revisão e leituras (POP Perícia Criminal 2024 – Informática Forense, vol. 5) |
 
 ## Fio condutor: processo forense → laudo → IA
