@@ -4,7 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Visão geral
 
-Pasta do repositório `PUC` (github.com/marcospontoexe/PUC) com o material da disciplina **IA na Indústria 4.0** (PUCPR EAD). Por enquanto, a pasta tem só os PDFs das 8 unidades. Não há código, dados, resumo, build nem testes. Escreva sempre em pt-BR. O estado da sessão fica em [CONTEXTO.md](CONTEXTO.md).
+Pasta do repositório `PUC` (github.com/marcospontoexe/PUC) com o material da disciplina **IA na Indústria 4.0** (PUCPR EAD). A pasta tem os PDFs das 8 unidades e o resumo de estudo delas, [resumo.md](resumo.md). Não há código, dados, build nem testes. Escreva sempre em pt-BR. O estado da sessão fica em [CONTEXTO.md](CONTEXTO.md).
+
+No resumo, o que não está nos PDFs fica marcado como **Nota do resumo**, e cada unidade termina com perguntas "Para fixar" de resposta escondida (`<details>`). Os códigos do resumo também são notas: foram escritos para ele e testados com dados e imagens sintéticos, porque a base e as imagens da disciplina não estão na pasta. Mantenha esse padrão ao editar e teste de novo qualquer código que mudar.
 
 Os enunciados das atividades não estão na pasta. Se o usuário pedir uma atividade, o enunciado tem de vir dele. Pelos PDFs, as atividades são estas:
 
@@ -76,7 +78,9 @@ A disciplina usa o Spyder pelo Anaconda (Unidade 3, p. 2). O "python 3.1 (ou sup
 | `$env:USERPROFILE\anaconda3\python.exe` (3.13; nem ele nem o `conda` estão no PATH) | Spyder 6.1, TensorFlow 2.21, scikit-image 0.25, scikit-learn 1.7, jupyter | OpenCV, pypdf |
 
 - O OpenCV (`cv2`) é exigido pelos scripts da Unidade 6 e pela somativa da Unidade 8, e não está instalado. A Unidade 6 (p. 5) manda rodar `!pip install opencv-python` no console do Spyder. Instalar é decisão do usuário.
-- No OpenCV 4.4 ou mais novo, o SIFT fica no pacote principal (`cv2.SIFT_create()`). Código antigo com `cv2.xfeatures2d` exige o `opencv-contrib-python`.
+- Hoje o `pip install opencv-python` instala o OpenCV 5.0, testado num venv descartável:
+  - o SIFT segue no pacote principal (`cv2.SIFT_create()`), como desde a versão 4.4. Código antigo com `cv2.xfeatures2d` exige o `opencv-contrib-python`;
+  - o `cv2.HOGDescriptor` saiu do pacote principal. Por isso o resumo calcula o HOG e a GLCM com o `skimage.feature`.
 - Nenhum dos dois tem biblioteca de lógica fuzzy (`scikit-fuzzy`) ou de SE (`experta`).
 
 ```powershell
