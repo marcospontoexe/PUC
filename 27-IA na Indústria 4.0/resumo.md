@@ -6,7 +6,7 @@ Resumo de estudo das 8 unidades da disciplina **IA na Indústria 4.0** (PUCPR EA
 
 - Cada unidade termina com perguntas de fixação. A resposta fica escondida: tente responder antes de abrir.
 - Os trechos marcados com **Nota do resumo** não estão nos PDFs. São complementos que explicam o que o material só cita, dão um exemplo numérico ou ligam uma unidade à outra.
-- Os códigos também são complementos. Os scripts da disciplina (`Sistema_Especialista_Exemplo2_S3.py`, `OpenCV_S6.py` e outros) não estão na pasta. Os exemplos daqui foram escritos para este resumo e testados. Como a base de dados e as imagens da disciplina também não estão na pasta, os testes usaram dados e imagens sintéticos.
+- Os códigos também são complementos, escritos para este resumo e testados. O exemplo de sistema especialista da Unidade 3 e a base `HeatingSystem.csv` da Unidade 5 estão na pasta, e o resumo usa os dois. Os scripts de OpenCV da Unidade 6 e as imagens da disciplina não estão, então o código dessa unidade foi testado com uma imagem sintética.
 - As videoaulas não fazem parte dos PDFs. Quando um tema só aparece nelas, o resumo avisa.
 
 ## Sumário
@@ -34,7 +34,7 @@ A disciplina mostra **onde e como a IA entra numa fábrica conectada**. Quatro f
 1. **Os problemas se repetem.** Manutenção (prever e diagnosticar falhas), otimização de processos e controle de qualidade aparecem da Unidade 1 à 8. A manutenção é o caso que costura a disciplina:
    - o diagnóstico de falhas em máquinas (Unidade 3);
    - a impressora industrial (Unidade 4);
-   - a base `HeatingSystem`, cuja resposta é a coluna `MANUTENCAO` (Unidade 5);
+   - a base `HeatingSystem`, cuja resposta é a coluna de manutenção (Unidade 5);
    - a atividade final, de manutenção industrial com imagens (Unidade 8).
 2. **Há duas formas de pôr inteligência na máquina.**
    - **Com conhecimento escrito por especialistas:** os sistemas especialistas (Unidades 3 e 4), com regras SE–ENTÃO, e a lógica fuzzy, que dá graus de verdade a essas regras.
@@ -249,8 +249,6 @@ A disciplina usa a IDE **Spyder** com Python, instalada pelo Anaconda (p. 2):
 
 O PDF pede "python 3.1 (ou superior)", o que deve ser 3.10.
 
-> **Nota do resumo:** no seu computador, o Anaconda já tem o Spyder e o TensorFlow. Falta o OpenCV, usado na Unidade 6.
-
 ### O que é um sistema especialista
 
 Um **sistema especialista (SE)** é um sistema de IA feito para imitar a tomada de decisão de um especialista humano num domínio específico. Na Indústria 4.0, ele é útil onde a experiência de especialistas pesa na otimização de processos, na automação e na solução de problemas complexos.
@@ -306,13 +304,42 @@ A figura mostra três fluxos:
 
 ### O exemplo da unidade: diagnóstico de automóvel
 
-- O script `Sistema_Especialista_Exemplo2_S3.py` (não está na pasta) tem dois sintomas que o usuário pode marcar. Conforme a combinação, ele dá um diagnóstico dos possíveis problemas do automóvel.
-- A proposta é executar o sistema com combinações diferentes até gerar todos os diagnósticos, ler o código e depois criar regras, sintomas e diagnósticos novos.
-- Nesse exemplo, a base de conhecimento fica **dentro do código**. Na atividade formativa, ela fica **num arquivo à parte**.
+O PDF manda baixar o `Sistema_Especialista_Exemplo2_S3.py` e rodá-lo no Spyder (pp. 7–8). A proposta é marcar combinações diferentes de sintomas até gerar todos os diagnósticos, ler o código e depois criar regras, sintomas e diagnósticos novos. O script e a base estão em [atividade_formativa_1/](atividade_formativa_1/).
 
-> **Nota do resumo:** com dois sintomas do tipo sim/não, há 2 × 2 = 4 combinações. Basta testar quatro casos para ver todos os diagnósticos.
+O PDF descreve o exemplo com dois sintomas e com a base de conhecimento dentro do código. O arquivo real é diferente: tem **três sintomas**, e a base fica numa planilha à parte, [Base1_S3.xlsx](atividade_formativa_1/Base1_S3.xlsx). É o formato que o PDF atribui à atividade formativa.
+
+**A base de conhecimento.** Cada linha da planilha é uma regra. As três primeiras colunas são os sintomas (1 = presente), e as quatro seguintes, os diagnósticos (1 = concluído):
+
+| Linha | Carro não dá a partida | Nenhuma luz se acende | Ruído de ignição não é ouvido | Diagnóstico |
+|---|---|---|---|---|
+| 1 | 0 | 0 | 0 | Nenhum problema encontrado |
+| 2 | 0 | 0 | 1 | Nenhum problema encontrado |
+| 3 | 0 | 1 | 0 | Problema no sistema elétrico |
+| 4 | 0 | 1 | 1 | Problema no sistema elétrico |
+| 5 | 1 | 0 | 0 | Falta de combustível |
+| 6 | 1 | 0 | 1 | Problema no sistema de ignição |
+| 7 | 1 | 1 | 0 | Problema no sistema elétrico + falta de combustível |
+| 8 | 1 | 1 | 1 | Problema no sistema de ignição + sistema elétrico + falta de combustível |
+
+**Como o código funciona.** O script foi testado com as 8 combinações, e os diagnósticos da tabela são os que ele exibe.
+
+1. `pd.read_excel("Base1_S3.xlsx")` carrega a base. As três primeiras colunas viram os sintomas (`columns[:3]`).
+2. A interface, feita com **tkinter**, cria uma caixa de seleção por sintoma e um botão "Realizar Diagnóstico".
+3. Ao clicar, a função `mostrar_diagnostico` percorre as linhas da planilha. Uma linha "dispara" quando os três sintomas dela são iguais às caixas marcadas (`all(...)`). Os diagnósticos dessa linha que valem 1 aparecem numa janela.
+4. Se nenhuma linha disparar, aparece "Nenhum problema identificado."
+
+Cada parte corresponde a um componente da Figura 1: a planilha é a base de conhecimento, o laço com `all(...)` é o motor de inferência, e as caixas de seleção com a janela de resposta são a interface. Não há módulo explanador: o sistema diz **o quê**, mas não **por quê**.
+
+O script procura a planilha na pasta atual, então rode-o a partir da pasta `atividade_formativa_1`. O `pd.read_excel` precisa do pacote `openpyxl`.
+
+> **Nota do resumo:** observações para quem vai mexer no exemplo.
+> - **É uma tabela, não um encadeamento.** A planilha lista as 2 × 2 × 2 = 8 combinações possíveis, então exatamente uma linha dispara a cada consulta, e a mensagem "Nenhum problema identificado." nunca aparece. Para vê-la, apague uma linha da planilha.
+> - **O mesmo sintoma muda de peso conforme o contexto.** "Ruído de ignição não é ouvido" sozinho não indica nada (linha 2). Junto com "carro não dá a partida", ele troca o diagnóstico de falta de combustível para sistema de ignição (linhas 5 e 6). É esse tipo de conhecimento que a aquisição extrai do especialista.
+> - **Vários diagnósticos ao mesmo tempo:** as linhas 7 e 8 concluem dois e três problemas. Um sistema real precisaria ordenar as hipóteses ou pedir mais informação.
+> - **O número de sintomas está fixo no código** (`columns[:3]` e `regra[3:]`). Para usar mais sintomas, é preciso trocar esse 3.
+> - **Os acentos do script chegaram corrompidos à pasta** (o texto tinha sido codificado duas vezes), e ele não rodava: a variável `condição` aparecia como `condiÃ§Ã£o`, e o Python recusa o caractere `§` num nome. O arquivo da pasta já foi corrigido.
 >
-> Guardar a base num arquivo à parte é a ideia central de um SE: separar **o que o especialista sabe** (as regras) de **como raciocinar** (o motor). Assim, o especialista revisa e altera as regras sem mexer no programa, e o mesmo motor serve para outro domínio. O código da Unidade 4 deste resumo faz exatamente isso.
+> Guardar a base numa planilha é a ideia central de um SE: separar **o que o especialista sabe** (as regras) de **como raciocinar** (o motor). Assim, o especialista revisa e altera as regras sem mexer no programa. Com muitos sintomas, porém, listar todas as combinações não escala: com 6 sintomas seriam 2⁶ = 64 linhas. Por isso, SEs maiores escrevem regras que olham só os sintomas relevantes, como as da impressora da Unidade 4.
 
 ### Para fixar
 
@@ -343,7 +370,13 @@ Para mostrar ao usuário por que o sistema chegou a uma conclusão, ou seja, qua
 <details>
 <summary>5. Por que guardar a base de conhecimento num arquivo separado do código?</summary>
 
-Para separar o conhecimento do raciocínio. As regras podem ser revisadas e atualizadas, inclusive pelo especialista, sem alterar nem testar de novo o programa. O mesmo motor também pode ser reaproveitado em outro domínio.
+Para separar o conhecimento do raciocínio. As regras podem ser revisadas e atualizadas, inclusive pelo especialista, sem alterar o programa. O mesmo motor também pode ser reaproveitado em outro domínio.
+</details>
+
+<details>
+<summary>6. No exemplo do automóvel, por que a mensagem "Nenhum problema identificado." nunca aparece?</summary>
+
+Porque a planilha tem uma linha para cada uma das 8 combinações possíveis dos 3 sintomas. Qualquer combinação marcada encontra a sua linha, então sempre há um diagnóstico, nem que seja "Nenhum problema encontrado". A outra mensagem só apareceria se faltasse alguma combinação na planilha.
 </details>
 
 ---
@@ -587,7 +620,20 @@ A saída é `76.7` e `10.0`. No segundo caso, a qualidade 9 é totalmente "alta"
 
 ### Atividade somativa
 
-A conclusão (p. 7) diz que a atividade pede a **construção de um sistema especialista para resolver um problema específico da indústria**. O enunciado não está na pasta.
+O enunciado está em [Atividade_somativa_1/instruções.md](Atividade_somativa_1/instru%C3%A7%C3%B5es.md). Ele pede um sistema especialista para **diagnóstico e manutenção de um equipamento industrial**, como um robô, um motor elétrico ou um sensor:
+
+1. escolher o equipamento;
+2. definir pelo menos **seis sintomas** ou indicadores de desempenho;
+3. criar uma base de conhecimento com pelo menos **três diagnósticos**, cada um associado aos seus sintomas;
+4. implementar o SE em Python, com lógica de regras e inferência, dando diagnósticos e recomendações de manutenção;
+5. documentar o código, explicando a lógica do sistema;
+6. entregar o código-fonte, a base de conhecimento e um relatório breve com o equipamento, os sintomas, os diagnósticos e os resultados dos testes.
+
+> **Nota do resumo:** os dois exemplos de código servem de ponto de partida, e cada um tem uma qualidade que falta ao outro.
+> - O da Unidade 3 lê a base de uma planilha e tem interface gráfica, mas lista todas as combinações de sintomas e não explica as conclusões.
+> - O da impressora, acima, usa regras que olham só os sintomas relevantes, encadeia o diagnóstico com a ação de manutenção e mostra as regras usadas.
+>
+> Com seis sintomas, uma tabela com todas as combinações teria 64 linhas, então o formato de regras da impressora escala melhor.
 
 ### Para fixar
 
@@ -645,7 +691,7 @@ Porque mostra quais regras levaram à decisão. O operador pode conferir o racio
 > **Nota do resumo:** o PDF define classificação como atribuir categorias "sem orientação explícita". Isso soa como aprendizado não supervisionado, mas a leitura certa é "sem regras programadas à mão". A classificação é **supervisionada**: aprende com exemplos que já têm a resposta.
 >
 > - **Supervisionado:** cada exemplo traz a resposta certa (o rótulo). O modelo aprende a prever a resposta a partir das outras variáveis.
->   - **Classificação:** a resposta é uma categoria, como SIM/NAO ou peça boa/defeituosa.
+>   - **Classificação:** a resposta é uma categoria, como precisa ou não de manutenção, ou peça boa ou defeituosa.
 >   - **Regressão:** a resposta é um número, como a demanda do mês ou os dias até a falha.
 > - **Não supervisionado:** não há resposta. O modelo procura estrutura nos dados, como grupos de máquinas com comportamento parecido. O mesmo k-means volta na Unidade 6, agrupando pixels.
 
@@ -655,14 +701,14 @@ Porque mostra quais regras levaram à decisão. O operador pode conferir o racio
 - Exemplo do PDF: para analisar a influência das variáveis A, B e C sobre D, D é a variável de resposta.
 - O algoritmo usa todas as outras colunas como **variáveis preditoras** e descobre a influência delas sobre a resposta.
 
-> **Nota do resumo:** como a árvore escolhe as perguntas. Imagine 8 aquecedores (números inventados): 4 precisaram de manutenção e 4 não.
+> **Nota do resumo:** como a árvore escolhe as perguntas. Imagine 8 aquecedores (números inventados): 4 precisaram de manutenção (YES) e 4 não (NO).
 >
-> - A incerteza do grupo é medida pela **entropia**: H = −Σ p · log₂ p. Com metade SIM e metade NAO, H = 1, a incerteza máxima.
+> - A incerteza do grupo é medida pela **entropia**: H = −Σ p · log₂ p. Com metade YES e metade NO, H = 1, a incerteza máxima.
 > - Testando a pergunta "o aquecedor é anterior a 1995?":
->   - de um lado ficam 3 SIM e 1 NAO;
->   - do outro, 1 SIM e 3 NAO;
+>   - de um lado ficam 3 YES e 1 NO;
+>   - do outro, 1 YES e 3 NO;
 >   - cada lado tem entropia −(0,75 · log₂ 0,75 + 0,25 · log₂ 0,25) ≈ 0,81.
-> - O **ganho de informação** é 1 − 0,81 = **0,19**. Uma pergunta que separasse os SIM dos NAO perfeitamente teria ganho 1.
+> - O **ganho de informação** é 1 − 0,81 = **0,19**. Uma pergunta que separasse os YES dos NO perfeitamente teria ganho 1.
 >
 > A árvore testa todas as perguntas possíveis, escolhe a de maior ganho e repete o processo em cada ramo.
 >
@@ -674,17 +720,17 @@ A ferramenta é o **RapidMiner Studio**, que o PDF escreve "RapidMinder" na p. 3
 
 > **Nota do resumo:** o RapidMiner foi comprado pela Altair e hoje se chama Altair AI Studio, então esse link pode não funcionar mais.
 
-A base é o arquivo `HeatingSystem.csv`, que o passo 3 chama de `HeatingSystemIA.csv`. As capturas de tela mostram:
+A base é o arquivo [HeatingSystem.csv](HeatingSystem.csv), que o passo 3 chama de `HeatingSystemIA.csv`. As capturas do PDF mostram uma versão traduzida dele: as mesmas 5.389 linhas, na mesma ordem, com os nomes das colunas em português. O arquivo da pasta usa ponto e vírgula como separador e tem as colunas em inglês:
 
-| Coluna | Tipo no RapidMiner | Conteúdo |
+| Coluna no arquivo | Nas capturas do PDF | Conteúdo |
 |---|---|---|
-| `MANUTENCAO` | polinominal, papel *label* | SIM ou NAO: a variável de resposta |
-| `AQUECEDOR` | polinominal | Modelo do aquecedor: HS1, HS2… |
-| `ANO_AQUECEDOR` | inteiro | Ano do aquecedor |
-| `CALDEIRA` | polinominal | Modelo da caldeira: B1 a B3 |
-| `ANO_CALDEIRA` | inteiro | Ano da caldeira |
+| `Maintenance` | `MANUTENCAO` | YES ou NO (SIM ou NAO nas capturas): a variável de resposta |
+| `HS` | `AQUECEDOR` | Modelo do aquecedor: 1 a 5 (HS1 a HS5 nas capturas) |
+| `HS_Year` | `ANO_AQUECEDOR` | Ano do aquecedor, de 1980 a 2007 |
+| `Boiler` | `CALDEIRA` | Modelo da caldeira: 1 a 4 (B1 a B4 nas capturas) |
+| `Boiler_Year` | `ANO_CALDEIRA` | Ano da caldeira, de 1979 a 2008 |
 
-São 5.389 exemplos. "Polinominal" é o nome que o RapidMiner dá a uma coluna categórica.
+Nas capturas, `AQUECEDOR` e `CALDEIRA` são do tipo "polinominal", o nome que o RapidMiner dá a uma coluna categórica. No arquivo da pasta, `HS` e `Boiler` são números.
 
 **Importação em 9 passos:**
 
@@ -692,7 +738,7 @@ São 5.389 exemplos. "Polinominal" é o nome que o RapidMiner dá a uma coluna c
 2. Escolher *My Computer*.
 3. Selecionar o arquivo e clicar em *Next*.
 4. Clicar em *Next* de novo.
-5. Na engrenagem da coluna `MANUTENCAO`, escolher *Change Role*.
+5. Na engrenagem da coluna de manutenção (`MANUTENCAO` nas capturas, `Maintenance` no arquivo da pasta), escolher *Change Role*.
 6. Escolher *label* e clicar em *OK*.
 7. Conferir que a coluna ficou verde e clicar em *Next*.
 8. Escolher *Local Repository* e clicar em *Finish*.
@@ -700,8 +746,15 @@ São 5.389 exemplos. "Polinominal" é o nome que o RapidMiner dá a uma coluna c
 
 A **montagem do processo** que gera a árvore só aparece na videoaula.
 
+> **Nota do resumo:** ao importar o arquivo da pasta, o RapidMiner vai ler `HS` e `Boiler` como inteiros, e a árvore vai tratá-los como quantidades ("HS ≤ 2,5"), embora sejam só códigos de modelo. Para ficar igual às capturas, use *Change Type → polynominal* nessas duas colunas, no mesmo menu do passo 5.
+
+> **Nota do resumo:** o que há nos dados, calculado com o arquivo da pasta:
+> - 78,5 % das linhas são NO e 21,5 % são YES. Responder sempre NO já acerta 78,5 %.
+> - O aquecedor **HS2** precisou de manutenção em 41 % dos casos, contra 16 % a 18 % dos outros modelos. Os aquecedores fabricados **entre 1991 e 1995** também se destacam, com 40,5 %.
+> - A base é muito repetitiva. Só há 257 combinações diferentes dos quatro atributos, e 231 delas aparecem ora com YES, ora com NO: linhas idênticas nos quatro atributos às vezes precisaram de manutenção e às vezes não. Por isso **nenhum modelo passa de 81,4 % de acurácia** com essas colunas. A informação que decidiria os outros casos não está na base.
+
 > **Nota do resumo:** um processo mínimo no RapidMiner é:
-> 1. Arrastar o HeatingSystemIA do repositório para a área de processo. Ele vira um operador *Retrieve*.
+> 1. Arrastar a base importada do repositório para a área de processo (no PDF, ela se chama HeatingSystemIA). Ela vira um operador *Retrieve*.
 > 2. Ligá-lo a um operador *Decision Tree*.
 > 3. Ligar a saída do modelo ao resultado e executar.
 >
@@ -721,19 +774,22 @@ A conclusão destaca três parâmetros: **Maximal Depth**, **Minimal Gain** e **
 
 ### Código: a mesma árvore em Python
 
-> **Nota do resumo:** o código abaixo refaz a atividade com o scikit-learn, usando parâmetros equivalentes aos do RapidMiner. Ele foi testado com um CSV sintético com as mesmas colunas. Com o arquivo real da disciplina, os números serão outros. Como o scikit-learn não tem o gain ratio, as árvores não vão bater exatamente com as do RapidMiner.
+> **Nota do resumo:** o código abaixo refaz a atividade com o scikit-learn e o arquivo da pasta, usando parâmetros equivalentes aos do RapidMiner. Como o scikit-learn não tem o gain ratio, a árvore pode não bater exatamente com a do RapidMiner. Rode-o na pasta onde está o `HeatingSystem.csv`.
 
 ```python
-# Árvore de decisão da Unidade 5 em Python, com os parâmetros equivalentes aos do RapidMiner
+# Árvore de decisão da Unidade 5 em Python, com o HeatingSystem.csv da pasta da disciplina
 import pandas as pd
+from sklearn.metrics import classification_report
 from sklearn.model_selection import train_test_split
 from sklearn.tree import DecisionTreeClassifier, export_text
 
-# sep=None descobre sozinho se o separador é vírgula ou ponto e vírgula
-df = pd.read_csv("HeatingSystem.csv", sep=None, engine="python")
-y = df["MANUTENCAO"]                              # variável de resposta (o "label" do RapidMiner)
-X = pd.get_dummies(df.drop(columns="MANUTENCAO"))  # AQUECEDOR e CALDEIRA viram colunas 0/1
-print(y.value_counts(normalize=True))             # proporção de SIM e NAO: a base de comparação
+df = pd.read_csv("HeatingSystem.csv", sep=";")
+# HS e Boiler são códigos de modelo, não quantidades: viram categorias (HS1, B1...), como nas capturas do PDF
+df["HS"] = "HS" + df["HS"].astype(str)
+df["Boiler"] = "B" + df["Boiler"].astype(str)
+y = df["Maintenance"]                               # variável de resposta (o "label" do RapidMiner)
+X = pd.get_dummies(df.drop(columns="Maintenance"))   # cada modelo vira uma coluna 0/1 (HS_HS2, Boiler_B1...)
+print(y.value_counts(normalize=True).round(3))       # proporção de NO e YES: a base de comparação
 
 # Separa 30% dos dados para testar a árvore com exemplos que ela não viu
 X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.3, random_state=42, stratify=y)
@@ -746,27 +802,60 @@ arvore = DecisionTreeClassifier(
     random_state=42,
 )
 arvore.fit(X_tr, y_tr)
-print("Acurácia no teste:", round(arvore.score(X_te, y_te), 3))
-print(export_text(arvore, feature_names=list(X.columns)))  # a árvore escrita como regras SE-ENTÃO
+print(export_text(arvore, feature_names=list(X.columns)))   # a árvore escrita como regras SE-ENTÃO
+print(classification_report(y_te, arvore.predict(X_te)))    # acurácia e acerto por classe (YES e NO)
 ```
 
-Dois pontos para observar ao rodar:
+A árvore aprendida:
 
-- **A proporção de SIM e NAO é a base de comparação.** Se 80 % dos casos são NAO, um "modelo" que sempre responde NAO já acerta 80 %. A árvore só é útil se superar esse valor, e de preferência acertando os SIM, que são os casos que importam. As métricas que medem isso estão no [resumo de Computação Forense](../26-IA%20Aplicada%20%C3%A0%20Computa%C3%A7%C3%A3o%20Forense/resumo.md), na Unidade 7.
-- **A árvore impressa é um conjunto de regras SE–ENTÃO.** Cada caminho da raiz até uma folha é uma regra, como "SE o aquecedor é anterior a tal ano E a caldeira é B1, ENTÃO manutenção = SIM". Uma árvore de decisão é um sistema especialista cujas regras foram aprendidas dos dados, em vez de ditadas por um especialista. Essa é a ponte entre as Unidades 3–4 e esta.
+```text
+|--- HS_HS2 <= 0.50
+|   |--- class: NO
+|--- HS_HS2 >  0.50
+|   |--- HS_Year <= 1993.50
+|   |   |--- class: NO
+|   |--- HS_Year >  1993.50
+|   |   |--- HS_Year <= 1996.50
+|   |   |   |--- class: YES
+|   |   |--- HS_Year >  1996.50
+|   |   |   |--- class: NO
+```
+
+`HS_HS2 <= 0.50` quer dizer "o aquecedor não é HS2". Lida como regra, a árvore diz: **SE o aquecedor é HS2 E foi fabricado entre 1994 e 1996, ENTÃO manutenção = YES**; em todos os outros casos, NO. Ela usou os dois sinais que a análise dos dados mostrou: o modelo HS2 e os aquecedores de meados da década de 1990.
+
+Nos 30 % de teste, o resultado foi:
+
+| Medida | Valor |
+|---|---|
+| Acurácia | 80,3 %, contra 78,5 % de responder sempre NO |
+| Casos YES encontrados (*recall*) | 24 % dos aquecedores que precisaram de manutenção |
+| Acerto quando a árvore diz YES (*precisão*) | 60 % |
+
+Três lições para tirar dos números:
+
+- **A proporção de NO e YES é a base de comparação.** A árvore ganha menos de 2 pontos sobre o "sempre NO" e deixa passar 3 em cada 4 casos de manutenção. Não é defeito do código: o teto da base é 81,4 %. Numa fábrica, deixar passar a maioria das falhas seria grave, por isso a acurácia sozinha engana. As métricas que medem isso estão no [resumo de Computação Forense](../26-IA%20Aplicada%20%C3%A0%20Computa%C3%A7%C3%A3o%20Forense/resumo.md), na Unidade 7.
+- **O sobreajuste aparece na prática.** Com os mesmos dados, uma árvore sem limite de profundidade nem ganho mínimo cresce muito e piora no teste:
+
+  | Árvore | Folhas | Acurácia no treino | Acurácia no teste |
+  |---|---|---|---|
+  | Com `max_depth=4` e `min_impurity_decrease=0.01` | 4 | 81,7 % | 80,3 % |
+  | Sem esses dois limites | 247 | 82,0 % | 79,5 % |
+
+  A árvore grande decorou combinações que não se repetem no teste. É o efeito que Maximal Depth, Minimal Gain e Minimal Leaf Size evitam.
+- **A árvore impressa é um conjunto de regras SE–ENTÃO.** Cada caminho da raiz até uma folha é uma regra, como a do HS2 acima. Uma árvore de decisão é um sistema especialista cujas regras foram aprendidas dos dados, em vez de ditadas por um especialista. Essa é a ponte entre as Unidades 3–4 e esta.
 
 ### Para fixar
 
 <details>
 <summary>1. Na base HeatingSystem, qual é a variável de resposta e quais são as preditoras?</summary>
 
-A resposta é `MANUTENCAO` (SIM ou NAO), marcada como *label* no RapidMiner. As preditoras são `AQUECEDOR`, `ANO_AQUECEDOR`, `CALDEIRA` e `ANO_CALDEIRA`.
+A resposta é `Maintenance` (YES ou NO), marcada como *label* no RapidMiner. As preditoras são `HS`, `HS_Year`, `Boiler` e `Boiler_Year`. Nas capturas do PDF, as mesmas colunas se chamam `MANUTENCAO`, `AQUECEDOR`, `ANO_AQUECEDOR`, `CALDEIRA` e `ANO_CALDEIRA`.
 </details>
 
 <details>
 <summary>2. Prever se um aquecedor vai precisar de manutenção é classificação ou regressão? E prever quantos dias faltam até a falha?</summary>
 
-O primeiro é classificação, porque a resposta é uma categoria (SIM/NAO). O segundo é regressão, porque a resposta é um número contínuo.
+O primeiro é classificação, porque a resposta é uma categoria (YES/NO). O segundo é regressão, porque a resposta é um número contínuo.
 </details>
 
 <details>
@@ -782,15 +871,21 @@ A árvore cresce até separar quase todos os exemplos de treino, inclusive o ru�
 </details>
 
 <details>
-<summary>5. Numa base com 90 % de NAO, uma árvore com 90 % de acurácia é boa?</summary>
+<summary>5. Na base HeatingSystem, 78,5 % das linhas são NO. A árvore com 80,3 % de acurácia é boa?</summary>
 
-Não necessariamente. Responder sempre NAO já dá 90 %. É preciso ver se a árvore acerta os casos SIM, que são justamente os aquecedores que precisam de manutenção.
+Só um pouco melhor que responder sempre NO, que já acerta 78,5 %. E ela encontra só 24 % dos aquecedores que precisaram de manutenção, justamente os casos que importam. A acurácia sozinha esconde isso: é preciso olhar o acerto em cada classe.
 </details>
 
 <details>
 <summary>6. Qual a diferença entre ganho de informação e gain ratio?</summary>
 
 O ganho de informação mede quanto a pergunta reduz a incerteza. O gain ratio divide esse ganho pela informação da própria divisão, penalizando colunas com muitos valores diferentes, que separam bem os dados de treino sem ajudar a prever.
+</details>
+
+<details>
+<summary>7. Por que nenhum modelo passa de 81,4 % de acurácia na base HeatingSystem?</summary>
+
+Porque aquecedores com exatamente os mesmos atributos (modelo, ano, caldeira e ano da caldeira) às vezes precisaram de manutenção e às vezes não. Para esses casos, qualquer modelo dá a mesma resposta e erra uma parte deles. Melhorar exigiria colunas novas, como horas de uso ou histórico de falhas, e não um algoritmo mais sofisticado.
 </details>
 
 ---
@@ -896,9 +991,9 @@ A seção "3. Aplicações práticas e estudos de caso" (p. 8) é só um título
 
 ### Código: as técnicas da unidade num só script
 
-> **Nota do resumo:** este script reproduz o que fazem os seis scripts `OpenCV*_S6.py` da disciplina, que não estão na pasta. Ele foi testado com o OpenCV 5.0 e uma imagem sintética.
+> **Nota do resumo:** este script reproduz o que fazem os seis scripts `OpenCV*_S6.py` da disciplina, que não estão na pasta. Ele foi testado no seu Anaconda, com o OpenCV 5.0 e uma imagem sintética.
 >
-> No OpenCV 5, o HOG saiu do pacote principal. Por isso o script calcula o HOG e a GLCM com o **scikit-image**, que a unidade também cita e que já está no seu Anaconda. Antes de rodar, instale o OpenCV no console do Spyder com `!pip install opencv-python` e salve uma imagem chamada `peca.jpg` na pasta do script.
+> No OpenCV 5, o HOG saiu do pacote principal. Por isso o script calcula o HOG e a GLCM com o **scikit-image**, que a unidade também cita. O OpenCV e o scikit-image já estão no seu Anaconda. Antes de rodar, só falta salvar uma imagem chamada `peca.jpg` na pasta do script.
 
 ```python
 # Reproduz, num só arquivo, as técnicas dos scripts OpenCV*_S6.py da Unidade 6.
@@ -952,7 +1047,7 @@ for nome, im in {"media": media, "mediana": mediana, "laplaciano": lap, "sobel_x
     cv2.imwrite(f"saida_{nome}.png", im)
 ```
 
-Num teste com uma imagem com ruído "sal e pimenta", a `saida_media.png` ficou com o ruído espalhado e as bordas borradas. A `saida_mediana.png` ficou limpa e com as bordas nítidas, como prevê a nota sobre os filtros. O HOG sempre devolve 3.780 valores para uma janela de 64 × 128 pixels.
+Num teste com uma imagem com ruído "sal e pimenta", a `saida_media.png` ficou com o ruído espalhado e as bordas borradas. A `saida_mediana.png` ficou limpa e com as bordas nítidas, como prevê a nota sobre os filtros. Com os parâmetros do script, o HOG sempre devolve 3.780 valores para uma janela de 64 × 128 pixels.
 
 ### Para fixar
 
@@ -1259,7 +1354,7 @@ Os casos de uso citados são **saúde personalizada** (modelos treinados nos dis
 
 ### Atividade somativa (pp. 7–9)
 
-O PDF não traz o enunciado, só estas diretrizes:
+O enunciado desta somativa não está na pasta: a pasta `Atividade_somativa_1` é a da Unidade 4. O PDF traz só estas diretrizes:
 
 1. **Definir o projeto:** listar todas as etapas necessárias, com aspectos de IA e de processamento de imagens, no contexto da **manutenção industrial**. Definir um escopo claro, com as metas e os requisitos de cada componente.
 2. **Implementar:** integrar técnicas aprendidas ao longo de todo o curso, não só nesta disciplina. Testar e validar cada componente separadamente antes da integração final.
@@ -1363,7 +1458,7 @@ Em todas, vale a mesma ressalva da Unidade 2: a técnica precisa ser justa, tran
 - **HOG:** histograma de gradientes orientados. Descreve a forma pelas direções das bordas em cada célula da imagem.
 - **Interoperabilidade:** capacidade de componentes de fabricantes diferentes trabalharem juntos.
 - **Kernel:** matriz pequena de pesos usada na convolução.
-- **Label (rótulo):** a variável de resposta no aprendizado supervisionado. No HeatingSystem, `MANUTENCAO`.
+- **Label (rótulo):** a variável de resposta no aprendizado supervisionado. No HeatingSystem, `Maintenance` (`MANUTENCAO` nas capturas do PDF).
 - **Limiarização:** segmentação que separa os pixels em duas classes por um valor limite. O método de Otsu escolhe o limite sozinho.
 - **Manutenção preditiva:** intervenção baseada na condição medida da máquina, antes da falha.
 - **Modelo V:** metodologia em que cada fase de desenvolvimento tem uma fase de teste correspondente.

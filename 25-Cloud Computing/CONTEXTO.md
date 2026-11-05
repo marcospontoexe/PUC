@@ -17,7 +17,7 @@ Estudar a disciplina Cloud Computing (PUCPR EAD). O usuário quer **aprender** o
 - Sessão 2: [CLAUDE.md](CLAUDE.md) atualizado: os infográficos não estão mais cortados, como ler a p. 10 da Unidade 2 e uma linha nova para o PDF 3.1.
 - Sessão 2: resolvida a [atividade formativa 1](atividade%20forrmativa/atividade_1.md), sobre a estratégia de TIC na nuvem para uma agência de marketing de 15 pessoas. A solução usa Microsoft 365 e Azure (Brazil South), separa os recursos por modelo (SaaS, PaaS, IaaS, FaaS) e por local (nuvem ou escritório) e inclui segurança, custos e a ordem de implantação.
 - Sessão 3: respondido o [questionário](questionario.docx) de 5 questões. O usuário pediu as respostas no chat, então o arquivo não foi alterado. Gabarito: 1-D, 2-D, 3-D, 4-D, 5-B (justificativas na seção 5).
-- Sessão 3: a pedido do usuário, a regra de revisar todo conteúdo do começo ao fim antes de entregar entrou no [CLAUDE.md raiz](../../CLAUDE.md), que vale para todos os repositórios.
+- Sessão 3: a pedido do usuário, a regra de revisar todo conteúdo do começo ao fim antes de entregar entrou no [CLAUDE.md raiz](../../CLAUDE.md), que vale para todos os repositórios. Em 2026-11-04, ela foi movida para o [CLAUDE.md global do usuário](../../../../.claude/CLAUDE.md), que vale para todas as sessões.
 
 ## 3. Em andamento 🔧
 - nenhum
