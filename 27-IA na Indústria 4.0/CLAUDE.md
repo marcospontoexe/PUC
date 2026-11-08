@@ -10,7 +10,8 @@ Pasta do repositório `PUC` (github.com/marcospontoexe/PUC) com o material da di
 - o resumo de estudo delas, [resumo.md](resumo.md);
 - a base da Unidade 5, [HeatingSystem.csv](HeatingSystem.csv);
 - [atividade_formativa_1/](atividade_formativa_1/), com o exemplo de sistema especialista da Unidade 3 e a planilha que serve de base de conhecimento;
-- [Atividade_somativa_1/](Atividade_somativa_1/), com o enunciado da somativa da Unidade 4 e a solução (sistema especialista para um motor de indução trifásico).
+- [Atividade_somativa_1/](Atividade_somativa_1/), com o enunciado da somativa da Unidade 4 e a solução (sistema especialista para um motor de indução trifásico);
+- [instructions/](instructions/), com o post do LinkedIn sobre essa somativa, em inglês, e a imagem dele.
 
 Não há build. Os únicos testes são os da somativa da Unidade 4 (ver "Somativa da Unidade 4" abaixo). Escreva sempre em pt-BR. O estado da sessão fica em [CONTEXTO.md](CONTEXTO.md).
 
@@ -89,7 +90,14 @@ python -c "import pypdf,sys; open(sys.argv[2],'w',encoding='utf-8').write('\n===
 - [sistema_especialista.py](Atividade_somativa_1/sistema_especialista.py) faz encadeamento para frente com lógica de três valores e lista hipóteses quando faltam dados. Só usa a biblioteca padrão e roda nos dois Pythons e num kernel IPython, como o do Spyder.
 - [testes.py](Atividade_somativa_1/testes.py) roda 13 casos e 3 verificações de validação, e confere se todas as regras disparam. Termina com código 1 se algo falhar.
 - O [relatorio.md](Atividade_somativa_1/relatorio.md) reproduz as tabelas da base (seção 3), os resultados dos testes (seção 6) e a saída de `python sistema_especialista.py leitura_exemplo.json`, que precisa ser idêntica. Se a base ou o código mudarem, rode os dois comandos de novo e atualize o relatório.
-- Os limites de S08, S09 e S12 foram adotados e não vêm de norma. Os outros citam a ISO 10816-3, a NEMA MG 1, a IEEE 43 e a IEC 60085.
+- O [relatorio.docx](Atividade_somativa_1/relatorio.docx) é a versão de entrega, gerada do relatorio.md em 2026-11-07 com o `python-docx`.
+  - Ele acrescenta o nome do aluno, Marcos Daniel Santana (tirado do perfil.pdf do LinkedIn), abaixo do título e no rodapé.
+  - O diagrama Mermaid foi redesenhado como imagem com o matplotlib, porque o Word não desenha Mermaid.
+  - Na tabela de arquivos, "relatorio.md" foi trocado por "relatorio.docx".
+  - O conversor ficou só no scratchpad daquela sessão. Se o .md mudar, o .docx precisa ser gerado de novo.
+  - Não há pandoc nem LibreOffice. Para conferir o visual, exporte para PDF com o Word 2013 instalado (COM, `SaveAs2(<pdf>, 17)`) e gere imagens com o `pdftoppm`.
+- Origem dos limites: S01 e S02 vêm da ISO 10816-3, S11 da NEMA MG 1 e S13 da IEEE 43. S08 e S09 foram adotados (o S09 parte dos 155 °C da classe F, IEC 60085). S03 e S12 são regras práticas, e S10 é a corrente de placa.
+- A frase "Três limites não vêm de norma: os de S08, S09 e S12", na seção 2 do relatório e do .docx, está imprecisa, porque S03 e S10 também não vêm de norma. Ela não foi corrigida, para não mexer no que já pode ter sido entregue, e o usuário foi avisado.
 - Para ver a saída com acentos e Ω, redirecione pelo `cmd`, porque o script grava em UTF-8: `cmd /c "python testes.py > <scratchpad>\saida.txt"`. O redirecionamento do PowerShell estraga os caracteres.
 
 ### Ainda fora da pasta

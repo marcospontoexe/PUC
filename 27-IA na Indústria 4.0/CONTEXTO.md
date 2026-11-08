@@ -1,7 +1,7 @@
 # CONTEXTO DA SESSÃO
 
-- **Última atualização:** 2026-11-04 22:43
-- **Sessão nº:** 5
+- **Última atualização:** 2026-11-08 20:04
+- **Sessão nº:** 7
 - **Status geral:** pronto para revisão
 
 ## 1. Objetivo da tarefa
@@ -19,12 +19,16 @@ Estudar a disciplina **IA na Indústria 4.0** (PUCPR EAD) e fazer as atividades.
   - [leitura_exemplo.json](Atividade_somativa_1/leitura_exemplo.json): leitura simulada usada no exemplo e no caso T11;
   - [relatorio.md](Atividade_somativa_1/relatorio.md): relatório de entrega, escrito com a skill criar-doc. Os blocos de saída foram conferidos por script contra a saída real.
 - Sessão 5: o CLAUDE.md ganhou a seção "Somativa da Unidade 4", e a linha da Unidade 4 da tabela de atividades foi atualizada.
+- Sessão 6: criado o [relatorio.docx](Atividade_somativa_1/relatorio.docx), a versão de entrega do relatório, com o nome do aluno (Marcos Daniel Santana), o índice com links internos e o diagrama como imagem. Ele passou no validador do skill docx, foi exportado para PDF pelo Word (9 páginas) e conferido página a página.
+
+- Sessão 7: criado o post do LinkedIn em inglês sobre a somativa, com a skill criar-doc: [instructions/post-linkedin-motor.md](instructions/post-linkedin-motor.md) e [a imagem de 1200 × 1200 px](instructions/post-linkedin-motor.png).
 
 ## 3. Em andamento 🔧
 - nenhum
 
 ## 4. Próximos passos (planejado) 📋
-- O usuário revisa a somativa. Talvez precise do relatório em PDF ou DOCX, conforme o que a plataforma aceita, e de uma identificação (nome do aluno), que o relatório ainda não tem.
+- O usuário publica o post do LinkedIn, depois de conferir o texto.
+- O usuário revisa o [relatorio.docx](Atividade_somativa_1/relatorio.docx) e envia a somativa. Se o relatorio.md mudar, o .docx precisa ser gerado de novo (ver o CLAUDE.md, seção "Somativa da Unidade 4").
 - Para a somativa da Unidade 8 e para as formativas, ainda faltam os enunciados.
 
 ## 5. Decisões e raciocínio 🧠
@@ -34,20 +38,24 @@ Estudar a disciplina **IA na Indústria 4.0** (PUCPR EAD) e fazer as atividades.
 - Só sintomas podem ser negados nas regras, para manter a inferência monotônica (a ordem das regras não muda o resultado).
 - Os limites de S08 (90 °C), S09 (140 °C) e S12 (10 %) foram adotados, e o relatório diz isso. Os outros vêm de norma.
 - O relatório diz que os testes verificam o código contra a base, mas não validam a base contra motores reais.
+- O post imita o estilo dos posts reais do autor, lidos no publicações.pdf: abertura direta, primeira pessoa, sem emoji, sem hashtags e sem travessão, e admite os limites do trabalho. O tema é o enrolamento quente com três causas (regras R08, R06 e R07). O post diz "I built" e não menciona uso de IA, nem para um lado nem para o outro.
+- O nome do aluno veio do [perfil.pdf](../../perfil.pdf) (exportação do LinkedIn). Ele só foi posto no .docx, a pedido; o relatorio.md continua sem nome.
+- O .docx foi gerado com o `python-docx` do Python do PATH, porque a máquina não tem pandoc, LibreOffice nem o pacote `docx` do npm. O conversor e o script do diagrama ficaram no scratchpad da sessão 6, fora do repositório.
 - Entre as sessões 3 e 4, o usuário tirou do resumo a nota "Preparando o ambiente" da Unidade 3. Não a recoloque.
 
 ## 6. Estado do projeto / ambiente
 - Pasta dentro do repositório `PUC` (github.com/marcospontoexe/PUC), branch `main`.
-- Ainda não commitados: todo o conteúdo novo de [Atividade_somativa_1/](Atividade_somativa_1/), o [CLAUDE.md](CLAUDE.md), este CONTEXTO.md e, se ainda não tiverem sido commitados, as mudanças das sessões anteriores.
+- Em 2026-11-08, o repositório estava público, e o código, a base e o relatorio.md de [Atividade_somativa_1/](Atividade_somativa_1/) já estavam no GitHub. O [relatorio.docx](Atividade_somativa_1/relatorio.docx) ainda não (404). A pasta [instructions/](instructions/) e as últimas mudanças do [CLAUDE.md](CLAUDE.md) e deste CONTEXTO.md são novas e ainda não foram enviadas.
 - Ambiente Python: ver a seção "Ambiente Python" do [CLAUDE.md](CLAUDE.md).
 
 ## 7. Bloqueios e pendências ⚠️
 - Faltam os enunciados da somativa da Unidade 8 e das formativas (Unidades 3, 5, 6 e 7), e os scripts `OpenCV*_S6.py`.
 - O modo interativo não foi testado na janela do Spyder, só num kernel IPython e no terminal.
+- A frase "Três limites não vêm de norma: os de S08, S09 e S12", na seção 2 do relatório e do .docx, está imprecisa, porque S03 e S10 também não vêm de norma. Falta o usuário decidir se ela deve ser corrigida; nesse caso, o .docx precisa ser gerado de novo.
 
 ## 8. Comandos úteis
 - Somativa da Unidade 4, na pasta [Atividade_somativa_1/](Atividade_somativa_1/): `python testes.py` (ou `-v`) e `python sistema_especialista.py leitura_exemplo.json`.
 - Extrair texto de PDF, rodar scripts com o Python do Anaconda e testar o exemplo tkinter sem abrir janela: ver o [CLAUDE.md](CLAUDE.md).
 
 ## 9. Como retomar
-Leia este arquivo e o [CLAUDE.md](CLAUDE.md). Pergunte ao usuário se a somativa da Unidade 4 precisa de ajuste ou de exportação (seção 4), ou se ele tem o enunciado de outra atividade.
+Leia este arquivo e o [CLAUDE.md](CLAUDE.md). Pergunte ao usuário se a somativa da Unidade 4 precisa de algum ajuste (seção 4) ou se ele tem o enunciado de outra atividade.
