@@ -1,6 +1,6 @@
 # CONTEXTO DA SESSÃO
 
-- **Última atualização:** 2026-11-22 18:50
+- **Última atualização:** 2026-11-22 19:40
 - **Sessão nº:** 7
 - **Status geral:** pronto para revisão
 
@@ -24,6 +24,12 @@ Estudar a disciplina **IA na Indústria 4.0** (PUCPR EAD) e fazer as atividades.
 - Sessão 7: criado o post do LinkedIn em inglês sobre a somativa, com a skill criar-doc: [instructions/post-linkedin-motor.md](instructions/post-linkedin-motor.md) e [a imagem de 1200 × 1200 px](instructions/post-linkedin-motor.png).
 - Sessão 7: explicados no chat incerteza, entropia, ganho de informação e gain ratio (com números do HeatingSystem) e as metodologias da Unidade 7.
 - Sessão 7: a pedido, o [resumo.md](resumo.md) ganhou na Unidade 7 a seção "As metodologias em detalhe" (ágil, modelo V, DevOps e MLOps, com um projeto de exemplo comum e uma tabela comparativa), as perguntas 6 e 7 do "Para fixar" e 6 termos no glossário. A nota antiga do modelo V foi absorvida pela seção nova. A afirmação sobre a árvore no exemplo de MLOps foi conferida por script.
+- Sessão 7: o [resumo.md](resumo.md) inteiro foi revisado com a skill criar-doc.
+  - Estrutura: "Sumário" virou "Índice", com uma coluna de destaques; dois diagramas viraram Mermaid (a visão geral e a Figura 1 da Unidade 3).
+  - Unidade 4: ganhou um resumo da solução da somativa, porque a Unidade 7 citava a ação A9 sem explicá-la.
+  - Origem dos resultados: linhas "Fonte:" nas tabelas de resultado e a origem dos números do HeatingSystem e do teste da média contra a mediana.
+  - Texto: siglas explicadas na primeira vez que aparecem (ML, IoT, CLP, SCADA, IDE, RFID) e os clichês removidos.
+  - Verificação: os 4 códigos e todos os números foram conferidos rodando os scripts de novo.
 
 ## 3. Em andamento 🔧
 - nenhum

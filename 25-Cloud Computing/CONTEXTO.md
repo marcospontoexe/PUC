@@ -1,7 +1,7 @@
 # CONTEXTO DA SESSÃO
 
-- **Última atualização:** 2026-10-29 22:38
-- **Sessão nº:** 3
+- **Última atualização:** 2026-11-22 20:03
+- **Sessão nº:** 4
 - **Status geral:** pronto para revisão
 
 ## 1. Objetivo da tarefa
@@ -18,6 +18,11 @@ Estudar a disciplina Cloud Computing (PUCPR EAD). O usuário quer **aprender** o
 - Sessão 2: resolvida a [atividade formativa 1](atividade%20forrmativa/atividade_1.md), sobre a estratégia de TIC na nuvem para uma agência de marketing de 15 pessoas. A solução usa Microsoft 365 e Azure (Brazil South), separa os recursos por modelo (SaaS, PaaS, IaaS, FaaS) e por local (nuvem ou escritório) e inclui segurança, custos e a ordem de implantação.
 - Sessão 3: respondido o [questionário](questionario.docx) de 5 questões. O usuário pediu as respostas no chat, então o arquivo não foi alterado. Gabarito: 1-D, 2-D, 3-D, 4-D, 5-B (justificativas na seção 5).
 - Sessão 3: a pedido do usuário, a regra de revisar todo conteúdo do começo ao fim antes de entregar entrou no [CLAUDE.md raiz](../../CLAUDE.md), que vale para todos os repositórios. Em 2026-11-04, ela foi movida para o [CLAUDE.md global do usuário](../../../../.claude/CLAUDE.md), que vale para todas as sessões.
+- Sessão 4: o [resumo.md](resumo.md) foi revisado com a skill `criar-doc`:
+  - introdução diz para quem é e o que o leitor consegue fazer; "Sumário" virou "Índice";
+  - cada diagrama ganhou uma explicação de como lê-lo, e a Unidade 7 ganhou um diagrama do gateway com dois servidores;
+  - tabelas de preço e do caso CrowdStrike ganharam linha `Fonte:` com a página, e as diferenças de preço têm a conta;
+  - correções: preços por região estão na p. 11 (e não pp. 11–13), "quase o dobro" é na verdade cerca de 62% a mais, o banco do diagrama da p. 5 é "SQL Data Warehouse", "robusto" trocado por palavras concretas, comandos da Nota da Unidade 4 com IP de exemplo copiável.
 
 ## 3. Em andamento 🔧
 - nenhum
@@ -33,6 +38,7 @@ Estudar a disciplina Cloud Computing (PUCPR EAD). O usuário quer **aprender** o
 - Complementos que não estão nos PDFs (CaaS, BYOL, health probes, tags, comandos ssh/ping/telnet) ficam marcados como **Nota do resumo**.
 - Nuvem híbrida: o cartão do glossário define como "nuvens públicas e privadas integradas"; o texto da unidade inclui também os servidores locais. O resumo registra as duas formas.
 - O PDF antigo da Unidade 3 continua com o infográfico cortado na p. 20; a fonte das 15 perguntas é o PDF 3.1.
+- Revisão da sessão 4: o negrito dos termos-chave foi mantido de propósito, porque ajuda a revisar; só foi cortado onde havia três ou mais por item. Os avisos do markdownlint que sobraram (`<details>`, títulos "Para fixar" repetidos, negrito como rótulo, estilo de tabela) são escolhas do resumo, não erros.
 - Atividade 1: "em limite no orçamento" foi lido como **sem** limite, porque o enunciado continua com "o que tiver que ser contratado, será!". O provedor escolhido foi a Microsoft (Azure + Microsoft 365), pela identidade única, pela região no Brasil (LGPD e latência) e por ser o provedor usado no curso.
 - Questionário:
   - Q1 D: a nuvem cobre quase toda a TI de uma empresa (Unidade 2).

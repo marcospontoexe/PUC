@@ -17,6 +17,14 @@ Não há build. Os únicos testes são os da somativa da Unidade 4 (ver "Somativ
 
 No resumo, o que não está nos PDFs fica marcado como **Nota do resumo**, e cada unidade termina com perguntas "Para fixar" de resposta escondida (`<details>`). Os códigos do resumo também são notas, escritos para ele e testados. A árvore usa o HeatingSystem.csv real, e o script de OpenCV foi testado com uma imagem sintética, porque as imagens da disciplina não estão na pasta. Mantenha esse padrão ao editar e teste de novo qualquer código que mudar.
 
+Desde a revisão de 2026-11-22, feita com a skill criar-doc, o resumo também tem:
+
+- tabelas de resultado com uma linha "Fonte:" logo abaixo;
+- um índice com uma coluna de destaques, cujas âncoras foram conferidas pelo markdownlint do VS Code (regra MD051);
+- dois diagramas Mermaid: a visão geral e a Figura 1 da Unidade 3.
+
+Os diagramas Mermaid passaram no parser oficial (mermaid 11.4.1 com jsdom, no Node, instalados só no scratchpad). A pré-visualização do VS Code só desenha Mermaid com uma extensão; o GitHub desenha sem nada.
+
 Só o enunciado da somativa da Unidade 4 está na pasta. Para as outras atividades, o enunciado tem de vir do usuário. Pelos PDFs, as atividades são estas:
 
 | Unidade | Tipo | O que se sabe |

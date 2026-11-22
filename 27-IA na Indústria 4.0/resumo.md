@@ -2,28 +2,28 @@
 
 Resumo de estudo das 8 unidades da disciplina **IA na Indústria 4.0** (PUCPR EAD). Ele segue a ordem do material e usa os mesmos exemplos dos PDFs.
 
-**Como usar este resumo**
+Como ler este resumo:
 
 - Cada unidade termina com perguntas de fixação. A resposta fica escondida: tente responder antes de abrir.
 - Os trechos marcados com **Nota do resumo** não estão nos PDFs. São complementos que explicam o que o material só cita, dão um exemplo numérico ou ligam uma unidade à outra.
-- Os códigos também são complementos, escritos para este resumo e testados. O exemplo de sistema especialista da Unidade 3 e a base `HeatingSystem.csv` da Unidade 5 estão na pasta, e o resumo usa os dois. Os scripts de OpenCV da Unidade 6 e as imagens da disciplina não estão, então o código dessa unidade foi testado com uma imagem sintética.
+- Os códigos também são complementos, escritos para este resumo e testados. Três arquivos de trabalho estão na pasta, e o resumo usa todos: o exemplo de sistema especialista da Unidade 3, a base [HeatingSystem.csv](HeatingSystem.csv) da Unidade 5 e a solução da somativa da Unidade 4. Os scripts de OpenCV da Unidade 6 e as imagens da disciplina não estão, então o código dessa unidade foi testado com uma imagem sintética.
 - As videoaulas não fazem parte dos PDFs. Quando um tema só aparece nelas, o resumo avisa.
 
-## Sumário
+## Índice
 
-| Unidade | Tema | PDF |
-|---|---|---|
-| — | [A ideia central da disciplina](#a-ideia-central-da-disciplina) | — |
-| 1 | [Panorama da IA na indústria](#unidade-1-panorama-da-ia-na-indústria) | [PDF](1-Introdu%C3%A7%C3%A3o%20%C3%A0%20ind%C3%BAstria%204.0%20e%20intelig%C3%AAncia%20artificial.pdf) |
-| 2 | [Ética e segurança na IA industrial](#unidade-2-ética-e-segurança-na-ia-industrial) | [PDF](2-%C3%89tica%20e%20seguran%C3%A7a%20na%20IA%20industrial.pdf) |
-| 3 | [Sistemas especialistas](#unidade-3-sistemas-especialistas) | [PDF](3-Sistemas%20Especialistas.pdf) |
-| 4 | [Arquitetura de sistemas especialistas e lógica fuzzy](#unidade-4-arquitetura-de-sistemas-especialistas-e-lógica-fuzzy) | [PDF](4-Sistemas%20Especialistas_2.pdf) |
-| 5 | [Aprendizado de máquina e árvore de decisão](#unidade-5-aprendizado-de-máquina-e-árvore-de-decisão) | [PDF](5-Aprendizado%20de%20m%C3%A1quina%20na%20ind%C3%BAstria%204.0.pdf) |
-| 6 | [Visão computacional e processamento de imagens](#unidade-6-visão-computacional-e-processamento-de-imagens) | [PDF](6-Vis%C3%A3o%20computacional%20e%20processamento%20de%20imagens.pdf) |
-| 7 | [Internet das Coisas e IA](#unidade-7-internet-das-coisas-e-ia) | [PDF](7-Internet%20das%20Coisas%20e%20Intelig%C3%AAncia%20Artificial.pdf) |
-| 8 | [Tendências, integração e aprendizado federado](#unidade-8-tendências-integração-e-aprendizado-federado) | [PDF](8-Tend%C3%AAncias%20da%20Intelig%C3%AAncia%20Artificial%20na%20Ind%C3%BAstria%204.0.pdf) |
-| — | [Mapa: técnicas de IA e usos na indústria](#mapa-técnicas-de-ia-e-usos-na-indústria) | — |
-| — | [Glossário](#glossário) | — |
+| Unidade | Tema | Destaques | PDF |
+|---|---|---|---|
+| — | [A ideia central da disciplina](#a-ideia-central-da-disciplina) | | — |
+| 1 | [Panorama da IA na indústria](#unidade-1-panorama-da-ia-na-indústria) | [Três aplicações](#três-aplicações-que-voltam-em-toda-a-disciplina) | [PDF](1-Introdu%C3%A7%C3%A3o%20%C3%A0%20ind%C3%BAstria%204.0%20e%20intelig%C3%AAncia%20artificial.pdf) |
+| 2 | [Ética e segurança na IA industrial](#unidade-2-ética-e-segurança-na-ia-industrial) | [Normas](#normas-e-regulamentações) | [PDF](2-%C3%89tica%20e%20seguran%C3%A7a%20na%20IA%20industrial.pdf) |
+| 3 | [Sistemas especialistas](#unidade-3-sistemas-especialistas) | [Exemplo do automóvel](#o-exemplo-da-unidade-diagnóstico-de-automóvel) | [PDF](3-Sistemas%20Especialistas.pdf) |
+| 4 | [Arquitetura de sistemas especialistas e lógica fuzzy](#unidade-4-arquitetura-de-sistemas-especialistas-e-lógica-fuzzy) | [Código da impressora](#código-a-impressora-com-a-base-num-arquivo-à-parte), [lógica fuzzy](#lógica-fuzzy-pp-46), [somativa](#atividade-somativa) | [PDF](4-Sistemas%20Especialistas_2.pdf) |
+| 5 | [Aprendizado de máquina e árvore de decisão](#unidade-5-aprendizado-de-máquina-e-árvore-de-decisão) | [Código da árvore](#código-a-mesma-árvore-em-python) | [PDF](5-Aprendizado%20de%20m%C3%A1quina%20na%20ind%C3%BAstria%204.0.pdf) |
+| 6 | [Visão computacional e processamento de imagens](#unidade-6-visão-computacional-e-processamento-de-imagens) | [Código com OpenCV](#código-as-técnicas-da-unidade-num-só-script) | [PDF](6-Vis%C3%A3o%20computacional%20e%20processamento%20de%20imagens.pdf) |
+| 7 | [Internet das Coisas e IA](#unidade-7-internet-das-coisas-e-ia) | [Metodologias em detalhe](#as-metodologias-em-detalhe) | [PDF](7-Internet%20das%20Coisas%20e%20Intelig%C3%AAncia%20Artificial.pdf) |
+| 8 | [Tendências, integração e aprendizado federado](#unidade-8-tendências-integração-e-aprendizado-federado) | [Aprendizado federado](#aprendizado-federado-pp-57), [somativa](#atividade-somativa-pp-79) | [PDF](8-Tend%C3%AAncias%20da%20Intelig%C3%AAncia%20Artificial%20na%20Ind%C3%BAstria%204.0.pdf) |
+| — | [Mapa: técnicas de IA e usos na indústria](#mapa-técnicas-de-ia-e-usos-na-indústria) | | — |
+| — | [Glossário](#glossário) | | — |
 
 ---
 
@@ -33,7 +33,7 @@ A disciplina mostra **onde e como a IA entra numa fábrica conectada**. Quatro f
 
 1. **Os problemas se repetem.** Manutenção (prever e diagnosticar falhas), otimização de processos e controle de qualidade aparecem da Unidade 1 à 8. A manutenção é o caso que costura a disciplina:
    - o diagnóstico de falhas em máquinas (Unidade 3);
-   - a impressora industrial (Unidade 4);
+   - a impressora industrial e a somativa, um sistema especialista que diagnostica um motor elétrico (Unidade 4);
    - a base `HeatingSystem`, cuja resposta é a coluna de manutenção (Unidade 5);
    - a atividade final, de manutenção industrial com imagens (Unidade 8).
 2. **Há duas formas de pôr inteligência na máquina.**
@@ -41,27 +41,23 @@ A disciplina mostra **onde e como a IA entra numa fábrica conectada**. Quatro f
    - **Com dados:** o aprendizado de máquina (Unidade 5) e a visão computacional (Unidade 6), em que o sistema aprende padrões a partir de exemplos.
 
    A Unidade 3 (p. 7) resume a diferença pela saída. O sistema especialista baseado em regras dá respostas definitivas (1 ou 0). O aprendizado de máquina pode dar uma probabilidade entre 0 e 1.
-3. **Os dados vêm de sensores e câmeras.** A IoT (Unidade 7) coleta os dados, e o processamento acontece perto das máquinas (na borda), na nuvem ou nos dois lugares.
+3. **Os dados vêm de sensores e câmeras.** A Internet das Coisas (IoT, Unidade 7) coleta os dados, e o processamento acontece perto das máquinas (na borda), na nuvem ou nos dois lugares.
 4. **Ética e segurança vêm junto.** Viés, privacidade, responsabilidade e ciberataques (Unidade 2) voltam na IoT (Unidade 7) e no aprendizado federado (Unidade 8), que treina modelos sem tirar os dados de onde estão.
 
-```text
-sensores IoT e câmeras (U7, U6)
-   │  dados
-   ▼
-processamento na borda ou na nuvem (U7)
-   │
-   ▼
-técnicas de IA
-   • sistemas especialistas e lógica fuzzy (U3, U4): regras de especialistas
-   • aprendizado de máquina (U5): padrões aprendidos com dados
-   • visão computacional (U6, U8): informação extraída de imagens
-   │
-   ▼
-decisão: diagnosticar, prever uma falha, aceitar ou rejeitar uma peça
-   │
-   ▼
-ação na fábrica, sob as regras de ética e segurança (U2)
+```mermaid
+flowchart TD
+    A["Sensores IoT e câmeras (U6, U7)"] -->|dados| B["Processamento na borda ou na nuvem (U7)"]
+    B --> C["Sistemas especialistas e lógica fuzzy (U3, U4)<br>regras de especialistas"]
+    B --> D["Aprendizado de máquina (U5)<br>padrões aprendidos com dados"]
+    B --> E["Visão computacional (U6, U8)<br>informação extraída de imagens"]
+    C --> F["Decisão: diagnosticar, prever uma falha,<br>aceitar ou rejeitar uma peça"]
+    D --> F
+    E --> F
+    F --> G[Ação na fábrica]
+    H["Ética e segurança (U2)"] -. regras .-> G
 ```
+
+Leia de cima para baixo. Os dados saem dos sensores e das câmeras, são processados na borda ou na nuvem e chegam a uma das três famílias de técnicas, que produzem a decisão. A seta tracejada mostra que a ação final segue as regras de ética e segurança da Unidade 2.
 
 ---
 
@@ -78,7 +74,7 @@ A Unidade 1 apresenta, num parágrafo cada, os temas das unidades seguintes. Fun
 > **Nota do resumo:** o PDF não explica de onde vem o "4.0". O número conta as revoluções industriais:
 > 1. mecanização com água e vapor;
 > 2. eletricidade e produção em massa;
-> 3. eletrônica, computadores e CLPs, ou seja, automação;
+> 3. eletrônica, computadores e CLPs (controladores lógicos programáveis), ou seja, automação;
 > 4. máquinas, sensores e sistemas conectados (sistemas ciberfísicos), que geram os dados que a IA analisa.
 >
 > O termo *Industrie 4.0* nasceu de um programa do governo alemão, apresentado na feira de Hannover em 2011.
@@ -91,7 +87,7 @@ A Unidade 1 apresenta, num parágrafo cada, os temas das unidades seguintes. Fun
 | **Otimização de processos** | Analisa dados operacionais e faz ajustes em tempo real | Mais eficiência, menos custo e menos desperdício |
 | **Visão computacional** | Inspeciona a qualidade, identifica defeitos e rastreia produtos | Produtos de qualidade e uma linha mais confiável |
 
-> **Nota do resumo:** vale separar três tipos de manutenção.
+> **Nota do resumo:** a manutenção tem três tipos.
 > - A **corretiva** conserta depois que a máquina quebra.
 > - A **preventiva** troca peças por calendário ou horas de uso, quebrem ou não.
 > - A **preditiva** acompanha a condição real da máquina (vibração, temperatura, ruído) e só intervém quando os dados indicam degradação.
@@ -173,7 +169,7 @@ Algoritmos treinados tomam decisões críticas que afetam os processos industria
 ### Proteção de dados e privacidade
 
 - A coleta massiva de dados é parte da Indústria 4.0, e por isso aumenta a responsabilidade da empresa sobre informações pessoais.
-- Proteção de dados e privacidade não são só questões legais: são **imperativos éticos**. Delas depende a confiança de clientes, parceiros e funcionários.
+- O PDF trata a proteção de dados e a privacidade como **imperativos éticos**, além de obrigações legais. Delas depende a confiança de clientes, parceiros e funcionários.
 
 > **Nota do resumo:** numa fábrica há mais dados pessoais do que parece: câmeras de segurança e de inspeção que filmam operadores, registros de acesso por crachá, sensores vestíveis e indicadores de produtividade por funcionário.
 
@@ -196,7 +192,7 @@ Algoritmos treinados tomam decisões críticas que afetam os processos industria
 > **Nota do resumo:**
 > - O NIST é um instituto do governo dos Estados Unidos. Suas publicações são guias de adoção voluntária, não leis.
 > - No Brasil, o equivalente ao GDPR é a **LGPD** (Lei 13.709/2018), fiscalizada pela ANPD.
-> - Para automação industrial, existe a série **IEC 62443**, específica para a segurança de sistemas de controle, como CLPs e SCADA.
+> - Para automação industrial, existe a série **IEC 62443**, específica para a segurança de sistemas de controle, como CLPs e sistemas de supervisão (SCADA).
 > - Em 2023, o NIST publicou um guia próprio para riscos de IA, o **AI RMF**.
 >
 > Nenhum desses quatro pontos está no PDF.
@@ -224,7 +220,7 @@ Porque prestar contas exige rastrear e justificar cada decisão. Se não dá par
 <details>
 <summary>4. Qual a diferença entre resiliência e prevenção de ciberataques?</summary>
 
-A prevenção tenta impedir o ataque: detecção precoce, proteção dos sistemas, treinamento dos funcionários. A resiliência é mais ampla: inclui a prevenção, mas também a capacidade de resistir, de se recuperar rápido e de manter a operação quando algo dá errado.
+A prevenção tenta impedir o ataque: detecção precoce, proteção dos sistemas, treinamento dos funcionários. A resiliência é mais ampla: além da prevenção, inclui a capacidade de resistir, de se recuperar rápido e de manter a operação quando algo dá errado.
 </details>
 
 <details>
@@ -239,7 +235,7 @@ A ISO/IEC 27001: avaliação de riscos, políticas de segurança, gestão de inc
 
 ### Preparando o ambiente
 
-A disciplina usa a IDE **Spyder** com Python, instalada pelo Anaconda (p. 2):
+A disciplina usa o **Spyder**, um ambiente de programação (IDE) para Python, instalado pelo Anaconda (p. 2):
 
 1. Baixar e instalar o Anaconda, com a opção "Instalar apenas para mim".
 2. No Anaconda Navigator, em *Environments*, criar um ambiente com a versão mais recente do Python.
@@ -271,15 +267,20 @@ Um **sistema especialista (SE)** é um sistema de IA feito para imitar a tomada 
 
 ### A estrutura básica (Figura 1, p. 5)
 
-```text
-                        Módulo explanador
-                ↗               ↕              ↘
-Base de conhecimento ⇄ Motor de inferência ⇄ Interface ⇄ usuário e especialista
-                ↖                              ↙
-               Módulo de aquisição de conhecimento
+```mermaid
+flowchart LR
+    B[Base de conhecimento] <--> M[Motor de inferência]
+    M <--> I[Interface]
+    B --> X[Módulo explanador]
+    X <--> M
+    X --> I
+    I --> Q[Módulo de aquisição de conhecimento]
+    Q --> B
+    I <--> U[Usuário]
+    I <--> E[Especialista]
 ```
 
-A figura mostra três fluxos:
+O desenho repete as ligações da figura do PDF. As setas duplas são trocas nos dois sentidos, e as simples mostram para onde a informação vai. A figura mostra três fluxos:
 
 - **Consulta:** o usuário informa dados pela interface. O motor de inferência aplica as regras da base de conhecimento, e a conclusão volta pela interface.
 - **Explicação:** o módulo explanador, ligado à base e ao motor, mostra na interface **por que** o sistema chegou àquela conclusão.
@@ -321,16 +322,18 @@ O PDF descreve o exemplo com dois sintomas e com a base de conhecimento dentro d
 | 7 | 1 | 1 | 0 | Problema no sistema elétrico + falta de combustível |
 | 8 | 1 | 1 | 1 | Problema no sistema de ignição + sistema elétrico + falta de combustível |
 
-**Como o código funciona.** O script foi testado com as 8 combinações, e os diagnósticos da tabela são os que ele exibe.
+Fonte: [Base1_S3.xlsx](atividade_formativa_1/Base1_S3.xlsx). A coluna "Diagnóstico" junta os diagnósticos que valem 1 em cada linha. Eles são os mesmos que o script exibiu quando as 8 combinações foram testadas.
+
+**Como o código funciona.** São quatro passos:
 
 1. `pd.read_excel("Base1_S3.xlsx")` carrega a base. As três primeiras colunas viram os sintomas (`columns[:3]`).
-2. A interface, feita com **tkinter**, cria uma caixa de seleção por sintoma e um botão "Realizar Diagnóstico".
+2. A interface, feita com o **tkinter** (a biblioteca de janelas que vem com o Python), cria uma caixa de seleção por sintoma e um botão "Realizar Diagnóstico".
 3. Ao clicar, a função `mostrar_diagnostico` percorre as linhas da planilha. Uma linha "dispara" quando os três sintomas dela são iguais às caixas marcadas (`all(...)`). Os diagnósticos dessa linha que valem 1 aparecem numa janela.
 4. Se nenhuma linha disparar, aparece "Nenhum problema identificado."
 
 Cada parte corresponde a um componente da Figura 1: a planilha é a base de conhecimento, o laço com `all(...)` é o motor de inferência, e as caixas de seleção com a janela de resposta são a interface. Não há módulo explanador: o sistema diz **o quê**, mas não **por quê**.
 
-O script procura a planilha na pasta atual, então rode-o a partir da pasta `atividade_formativa_1`. O `pd.read_excel` precisa do pacote `openpyxl`.
+O script procura a planilha na pasta atual, então rode-o a partir da pasta [atividade_formativa_1/](atividade_formativa_1/). O `pd.read_excel` precisa do pacote `openpyxl`, que vem no Anaconda.
 
 > **Nota do resumo:** observações para quem vai mexer no exemplo.
 > - **É uma tabela, não um encadeamento.** A planilha lista as 2 × 2 × 2 = 8 combinações possíveis, então exatamente uma linha dispara a cada consulta, e a mensagem "Nenhum problema identificado." nunca aparece. Para vê-la, apague uma linha da planilha.
@@ -339,7 +342,7 @@ O script procura a planilha na pasta atual, então rode-o a partir da pasta `ati
 > - **O número de sintomas está fixo no código** (`columns[:3]` e `regra[3:]`). Para usar mais sintomas, é preciso trocar esse 3.
 > - **Os acentos do script chegaram corrompidos à pasta** (o texto tinha sido codificado duas vezes), e ele não rodava: a variável `condição` aparecia como `condiÃ§Ã£o`, e o Python recusa o caractere `§` num nome. O arquivo da pasta já foi corrigido.
 >
-> Guardar a base numa planilha é a ideia central de um SE: separar **o que o especialista sabe** (as regras) de **como raciocinar** (o motor). Assim, o especialista revisa e altera as regras sem mexer no programa. Com muitos sintomas, porém, listar todas as combinações não escala: com 6 sintomas seriam 2⁶ = 64 linhas. Por isso, SEs maiores escrevem regras que olham só os sintomas relevantes, como as da impressora da Unidade 4.
+> Guardar a base fora do código, como nessa planilha, é a ideia central de um SE: separar **o que o especialista sabe** (as regras) de **como raciocinar** (o motor). Assim, o especialista revisa e altera as regras sem mexer no programa. Com muitos sintomas, porém, listar todas as combinações não escala: com 6 sintomas seriam 2⁶ = 64 linhas. Por isso, SEs maiores escrevem regras que olham só os sintomas relevantes, como as da impressora da Unidade 4.
 
 ### Para fixar
 
@@ -352,7 +355,7 @@ A base guarda o conhecimento do domínio: regras, fatos e heurísticas. O motor 
 <details>
 <summary>2. "Treinar" um sistema especialista é o mesmo que treinar um modelo de aprendizado de máquina?</summary>
 
-Não. Um modelo de ML ajusta seus parâmetros sozinho a partir dos dados. Um SE só faz o que as regras dizem. "Treinar" um SE é testá-lo com casos reais e corrigir as regras à mão até as decisões ficarem corretas e consistentes.
+Não. Um modelo de aprendizado de máquina ajusta seus parâmetros sozinho a partir dos dados. Um SE só faz o que as regras dizem. "Treinar" um SE é testá-lo com casos reais e corrigir as regras à mão até as decisões ficarem corretas e consistentes.
 </details>
 
 <details>
@@ -385,7 +388,7 @@ Porque a planilha tem uma linha para cada uma das 8 combinações possíveis dos
 
 ### Sistemas especialistas na Indústria 4.0
 
-A unidade apresenta os SE como uma vertente da IA que imita a expertise humana em ambientes industriais complexos. Eles tomam decisões a partir de regras construídas com cuidado e de conhecimento específico. Com isso, impulsionam a automação inteligente, as decisões ágeis e a eficiência operacional.
+A unidade apresenta os SE como uma vertente da IA que imita a expertise humana em ambientes industriais complexos. Eles decidem a partir de regras escritas com cuidado e de conhecimento específico do domínio. Segundo o PDF, isso ajuda a automatizar processos, a decidir mais rápido e a operar com mais eficiência.
 
 ### A arquitetura em três camadas (p. 2)
 
@@ -635,6 +638,15 @@ O enunciado está em [Atividade_somativa_1/instruções.md](Atividade_somativa_1
 >
 > Com seis sintomas, uma tabela com todas as combinações teria 64 linhas, então o formato de regras da impressora escala melhor.
 
+A solução está em [Atividade_somativa_1/](Atividade_somativa_1/), com o relatório em [relatorio.md](Atividade_somativa_1/relatorio.md). O equipamento é um motor de indução trifásico de 30 kW que aciona uma bomba centrífuga. A solução segue o formato da impressora, com as regras num arquivo à parte:
+
+- A base, [base_conhecimento.json](Atividade_somativa_1/base_conhecimento.json), tem 13 sintomas, 7 diagnósticos, 9 ações de manutenção e 19 regras. Alguns limites dos sintomas vêm de normas técnicas; os outros são regras práticas ou valores adotados no trabalho. A base registra a origem de cada um.
+- O motor de inferência, em [sistema_especialista.py](Atividade_somativa_1/sistema_especialista.py), faz encadeamento para frente e aceita leituras desconhecidas. Quando falta um dado, ele lista as hipóteses e diz o que medir, e cada conclusão vem com a regra que a gerou.
+- Uma das ações, a **A9**, recomenda ao operador parar o motor assim que possível quando a vibração radial passa de 4,5 mm/s, o início da zona D da norma ISO 10816-3, em que a vibração já pode causar dano. A Unidade 7 volta a ela.
+- O [testes.py](Atividade_somativa_1/testes.py) roda 13 casos de diagnóstico e 3 verificações da base e das leituras, e todos passam.
+
+Os números vêm da contagem das seções do JSON e da saída de `python testes.py` ("13 de 13 passaram"), conferidas em 2026-11-22.
+
 ### Para fixar
 
 <details>
@@ -679,7 +691,7 @@ Porque mostra quais regras levaram à decisão. O operador pode conferir o racio
 
 ### Fundamentos
 
-**Aprendizado de máquina (AM)** é a capacidade de algoritmos aprenderem padrões e tomarem decisões a partir de dados. O PDF apresenta quatro técnicas:
+**Aprendizado de máquina** (ML, do inglês *machine learning*) é a capacidade de algoritmos aprenderem padrões e tomarem decisões a partir de dados. O PDF apresenta quatro técnicas:
 
 | Técnica | O que faz | Uso industrial citado |
 |---|---|---|
@@ -693,7 +705,7 @@ Porque mostra quais regras levaram à decisão. O operador pode conferir o racio
 > - **Supervisionado:** cada exemplo traz a resposta certa (o rótulo). O modelo aprende a prever a resposta a partir das outras variáveis.
 >   - **Classificação:** a resposta é uma categoria, como precisa ou não de manutenção, ou peça boa ou defeituosa.
 >   - **Regressão:** a resposta é um número, como a demanda do mês ou os dias até a falha.
-> - **Não supervisionado:** não há resposta. O modelo procura estrutura nos dados, como grupos de máquinas com comportamento parecido. O mesmo k-means volta na Unidade 6, agrupando pixels.
+> - **Não supervisionado:** não há resposta. O modelo procura estrutura nos dados, como grupos de máquinas com comportamento parecido. Um algoritmo de agrupamento comum é o k-means, que volta na Unidade 6 agrupando pixels.
 
 ### Árvore de decisão e variável de resposta (p. 3)
 
@@ -708,7 +720,7 @@ Porque mostra quais regras levaram à decisão. O operador pode conferir o racio
 >   - de um lado ficam 3 YES e 1 NO;
 >   - do outro, 1 YES e 3 NO;
 >   - cada lado tem entropia −(0,75 · log₂ 0,75 + 0,25 · log₂ 0,25) ≈ 0,81.
-> - O **ganho de informação** é 1 − 0,81 = **0,19**. Uma pergunta que separasse os YES dos NO perfeitamente teria ganho 1.
+> - O **ganho de informação** é a entropia de antes menos a média das entropias de depois, ponderada pelo tamanho de cada lado: 1 − (0,5 × 0,81 + 0,5 × 0,81) = **0,19**. Uma pergunta que separasse os YES dos NO perfeitamente teria ganho 1.
 >
 > A árvore testa todas as perguntas possíveis, escolhe a de maior ganho e repete o processo em cada ramo.
 >
@@ -748,10 +760,10 @@ A **montagem do processo** que gera a árvore só aparece na videoaula.
 
 > **Nota do resumo:** ao importar o arquivo da pasta, o RapidMiner vai ler `HS` e `Boiler` como inteiros, e a árvore vai tratá-los como quantidades ("HS ≤ 2,5"), embora sejam só códigos de modelo. Para ficar igual às capturas, use *Change Type → polynominal* nessas duas colunas, no mesmo menu do passo 5.
 
-> **Nota do resumo:** o que há nos dados, calculado com o arquivo da pasta:
+> **Nota do resumo:** o que há nos dados, calculado com o pandas sobre as 5.389 linhas do arquivo da pasta. A taxa de YES de um grupo é o número de linhas YES dividido pelo total de linhas do grupo.
 > - 78,5 % das linhas são NO e 21,5 % são YES. Responder sempre NO já acerta 78,5 %.
 > - O aquecedor **HS2** precisou de manutenção em 41 % dos casos, contra 16 % a 18 % dos outros modelos. Os aquecedores fabricados **entre 1991 e 1995** também se destacam, com 40,5 %.
-> - A base é muito repetitiva. Só há 257 combinações diferentes dos quatro atributos, e 231 delas aparecem ora com YES, ora com NO: linhas idênticas nos quatro atributos às vezes precisaram de manutenção e às vezes não. Por isso **nenhum modelo passa de 81,4 % de acurácia** com essas colunas. A informação que decidiria os outros casos não está na base.
+> - A base é muito repetitiva. Só há 257 combinações diferentes dos quatro atributos, e 231 delas aparecem ora com YES, ora com NO: linhas idênticas nos quatro atributos às vezes precisaram de manutenção e às vezes não. Por isso **nenhum modelo passa de 81,4 % de acurácia** com essas colunas. Esse teto supõe o melhor caso: em cada combinação, o modelo responde a classe mais frequente. A soma desses acertos, dividida pelas 5.389 linhas, dá 81,4 %. A informação que decidiria os outros casos não está na base.
 
 > **Nota do resumo:** um processo mínimo no RapidMiner é:
 > 1. Arrastar a base importada do repositório para a área de processo (no PDF, ela se chama HeatingSystemIA). Ela vira um operador *Retrieve*.
@@ -831,6 +843,8 @@ Nos 30 % de teste, o resultado foi:
 | Casos YES encontrados (*recall*) | 24 % dos aquecedores que precisaram de manutenção |
 | Acerto quando a árvore diz YES (*precisão*) | 60 % |
 
+Fonte: o código acima, nos 1.617 aquecedores separados para teste. O `classification_report` mostra os valores com duas casas (0.80, 0.24 e 0.60); a acurácia com uma casa, 80,3 %, vem de `arvore.score(X_te, y_te)`. O *recall* é o número de YES que a árvore acertou dividido pelo total de YES do teste (348). A precisão é o número de acertos dividido pelo total de vezes que ela disse YES.
+
 Três lições para tirar dos números:
 
 - **A proporção de NO e YES é a base de comparação.** A árvore ganha menos de 2 pontos sobre o "sempre NO" e deixa passar 3 em cada 4 casos de manutenção. Não é defeito do código: o teto da base é 81,4 %. Numa fábrica, deixar passar a maioria das falhas seria grave, por isso a acurácia sozinha engana. As métricas que medem isso estão no [resumo de Computação Forense](../26-IA%20Aplicada%20%C3%A0%20Computa%C3%A7%C3%A3o%20Forense/resumo.md), na Unidade 7.
@@ -840,6 +854,8 @@ Três lições para tirar dos números:
   |---|---|---|---|
   | Com `max_depth=4` e `min_impurity_decrease=0.01` | 4 | 81,7 % | 80,3 % |
   | Sem esses dois limites | 247 | 82,0 % | 79,5 % |
+
+  Fonte: o mesmo código, com e sem os dois parâmetros. As folhas vêm de `arvore.get_n_leaves()`, e as acurácias, de `arvore.score` nos dados de treino e de teste.
 
   A árvore grande decorou combinações que não se repetem no teste. É o efeito que Maximal Depth, Minimal Gain e Minimal Leaf Size evitam.
 - **A árvore impressa é um conjunto de regras SE–ENTÃO.** Cada caminho da raiz até uma folha é uma regra, como a do HS2 acima. Uma árvore de decisão é um sistema especialista cujas regras foram aprendidas dos dados, em vez de ditadas por um especialista. Essa é a ponte entre as Unidades 3–4 e esta.
@@ -997,7 +1013,7 @@ A seção "3. Aplicações práticas e estudos de caso" (p. 8) é só um título
 
 ```python
 # Reproduz, num só arquivo, as técnicas dos scripts OpenCV*_S6.py da Unidade 6.
-# Requer: pip install opencv-python
+# Requer o OpenCV e o scikit-image (pip install opencv-python scikit-image); os dois já estão no Anaconda.
 import cv2
 import numpy as np
 
@@ -1047,7 +1063,9 @@ for nome, im in {"media": media, "mediana": mediana, "laplaciano": lap, "sobel_x
     cv2.imwrite(f"saida_{nome}.png", im)
 ```
 
-Num teste com uma imagem com ruído "sal e pimenta", a `saida_media.png` ficou com o ruído espalhado e as bordas borradas. A `saida_mediana.png` ficou limpa e com as bordas nítidas, como prevê a nota sobre os filtros. Com os parâmetros do script, o HOG sempre devolve 3.780 valores para uma janela de 64 × 128 pixels.
+O teste usou uma imagem sintética: uma peça escura numa esteira clara, com 6 % dos pixels trocados por preto ou branco (ruído "sal e pimenta"). A `saida_media.png` ficou com o ruído espalhado e as bordas borradas. A `saida_mediana.png` ficou limpa e com as bordas nítidas, como prevê a nota sobre os filtros. Para medir o ruído que sobrou, calculou-se o desvio padrão dos tons numa faixa só de fundo, que fica perto de 0 num fundo liso: ele foi de 35,4 na imagem original para 7,0 com a média e 0,4 com a mediana.
+
+Com os parâmetros do script, o HOG sempre devolve 3.780 valores para uma janela de 64 × 128 pixels. A conta é esta: com células de 8 × 8, a janela tem 8 × 16 células; os blocos de 2 × 2 células, deslocados uma célula por vez, dão 7 × 15 = 105 posições; cada bloco tem 4 células com 9 direções, então 105 × 4 × 9 = 3.780.
 
 ### Para fixar
 
@@ -1123,7 +1141,7 @@ Da década de 2010 em diante, o volume de dados da IoT exigiu técnicas avançad
 
 > **Nota do resumo:** as datas exatas mais citadas:
 > - 1982: uma máquina de Coca-Cola ligada à rede na Universidade Carnegie Mellon informava o estoque e a temperatura das latas.
-> - 1999: Kevin Ashton cunhou o termo numa apresentação sobre etiquetas RFID.
+> - 1999: Kevin Ashton cunhou o termo numa apresentação sobre etiquetas RFID, que são lidas por radiofrequência.
 > - 1956: o termo "inteligência artificial" surgiu na conferência de Dartmouth.
 >
 > Os "baixos" da IA ficaram conhecidos como os **invernos da IA**, períodos de corte de verbas depois de promessas não cumpridas.
@@ -1228,7 +1246,7 @@ O **Kanban** é a alternativa sem sprints: um quadro (a fazer → fazendo → fe
 3. **Sprint 3:** na revisão, os técnicos reclamam que o alarme dispara em toda partida do motor. Entra no backlog uma história nova: ignorar os primeiros 30 s depois da partida. Ninguém tinha previsto isso, e o ágil absorve a mudança sem refazer o plano inteiro.
 4. **Sprint 4:** piloto em 5 motores.
 
-**Limites:** hardware tem prazos longos, como o de fabricar uma placa, que não cabem num sprint de duas semanas, e o ágil sozinho não gera a documentação rastreável que sistemas de segurança exigem. Ágil não quer dizer "sem planejamento", e sim planejamento refeito a cada ciclo.
+**Limites.** O hardware tem prazos longos, como o de fabricar uma placa, que não cabem num sprint de duas semanas, e o ágil sozinho não gera a documentação rastreável que sistemas de segurança exigem. Ágil não quer dizer "sem planejamento", e sim planejamento refeito a cada ciclo.
 
 #### Modelo V
 
@@ -1249,7 +1267,7 @@ O lado direito responde a duas perguntas:
 
 Uma **matriz de rastreabilidade** liga cada requisito ao teste que o comprova. O V é o modelo de referência das normas de segurança funcional, como a ISO 26262 (automotiva) e a IEC 61508 (sistemas eletrônicos de segurança em geral).
 
-**No projeto.** Na somativa, a ação A9 só *recomenda* parar o motor. Suponha que a fábrica queira que o sistema desligue o motor sozinho quando a vibração chegar à zona D da ISO 10816-3 (acima de 4,5 mm/s). Agora uma falha custa caro nos dois sentidos: um desligamento indevido interrompe a produção, e um desligamento que não acontece deixa o motor se danificar. Nesse caso, o modelo V é a escolha certa:
+**No projeto.** Na somativa da Unidade 4, a ação A9 só *recomenda* parar o motor. Suponha que a fábrica queira que o sistema desligue o motor sozinho quando a vibração chegar à zona D da ISO 10816-3 (acima de 4,5 mm/s). Agora uma falha custa caro nos dois sentidos: um desligamento indevido interrompe a produção, e um desligamento que não acontece deixa o motor se danificar. Nesse caso, o modelo V é a escolha certa:
 
 | Nível | Lado esquerdo (definição) | Lado direito (teste, planejado junto) |
 |---|---|---|
@@ -1258,7 +1276,7 @@ Uma **matriz de rastreabilidade** liga cada requisito ao teste que o comprova. O
 | Arquitetura | Sensor → gateway → relé que comanda o contator | Integração: cortar a comunicação no meio e conferir que o sistema vai para um estado seguro |
 | Módulo | Função que conta leituras seguidas acima do limite | Unidade: casos com 2, 3 e 4 leituras, no estilo do [testes.py](Atividade_somativa_1/testes.py) da somativa |
 
-**Limites:** mudar um requisito no meio do projeto custa caro, porque a mudança desce e sobe o V inteiro. Além disso, o produto só aparece funcionando no fim.
+**Limites.** Mudar um requisito no meio do projeto custa caro, porque a mudança desce e sobe o V inteiro. Além disso, o produto só aparece funcionando no fim.
 
 #### DevOps
 
@@ -1288,7 +1306,7 @@ O desempenho costuma ser medido pelas quatro **métricas DORA**: quantas vezes s
 
 A somativa da Unidade 4 já está pronta para CI. O [testes.py](Atividade_somativa_1/testes.py) termina com código 1 quando algum caso falha, que é o sinal que um serviço como o GitHub Actions usa para barrar a mudança. Se alguém editar uma regra do [base_conhecimento.json](Atividade_somativa_1/base_conhecimento.json) e quebrar um diagnóstico, o pipeline avisa antes de a mudança ser aceita.
 
-**Limites:** DevOps é mais cultura do que ferramenta. Um servidor de CI sem testes automáticos e sem as equipes trabalhando juntas não muda nada. Em IoT, uma atualização com erro pode derrubar milhares de dispositivos, por isso a liberação gradual e a reversão automática são obrigatórias.
+**Limites.** DevOps é mais cultura do que ferramenta. Um servidor de CI sem testes automáticos e sem as equipes trabalhando juntas não muda nada. Em IoT, uma atualização com erro pode derrubar milhares de dispositivos, por isso a liberação gradual e a reversão automática são obrigatórias.
 
 #### MLOps
 
@@ -1452,18 +1470,16 @@ O **aprendizado federado** treina modelos de forma colaborativa e descentralizad
 
 **Princípios:**
 
-1. **Descentralização dos dados:** os dados ficam nos dispositivos de origem (celulares, sensores IoT). Isso é importante quando eles são sensíveis: saúde, finanças, informações pessoais.
+1. **Descentralização dos dados:** os dados ficam nos dispositivos de origem (celulares, sensores IoT). Isso pesa quando eles são sensíveis: saúde, finanças, informações pessoais.
 2. **Treinamento local:** cada dispositivo treina um modelo com os próprios dados, e esse modelo não é enviado diretamente ao servidor.
 3. **Atualizações agregadas:** só as **atualizações do modelo** (pesos ou gradientes) viajam. O servidor central as agrega num modelo global melhorado.
 
 > **Nota do resumo:** o ciclo completo se repete várias vezes:
 >
-> ```text
-> 1. o servidor envia o modelo global aos dispositivos
-> 2. cada dispositivo treina com seus dados locais
-> 3. cada dispositivo envia só os pesos atualizados
-> 4. o servidor agrega os pesos num novo modelo global → volta ao passo 1
-> ```
+> 1. o servidor envia o modelo global aos dispositivos;
+> 2. cada dispositivo treina com seus dados locais;
+> 3. cada dispositivo envia só os pesos atualizados;
+> 4. o servidor agrega os pesos num novo modelo global, e o ciclo volta ao passo 1.
 
 | Benefício | Por quê |
 |---|---|
@@ -1480,7 +1496,7 @@ O **aprendizado federado** treina modelos de forma colaborativa e descentralizad
 
 Os casos de uso citados são **saúde personalizada** (modelos treinados nos dispositivos pessoais), **cidades inteligentes** (sensores que melhoram os sistemas urbanos sem expor seus dados) e **dispositivos móveis** (recomendações personalizadas sem comprometer a privacidade).
 
-> **Nota do resumo:** o **FedAvg** (*Federated Averaging*), proposto pelo Google em 2017, faz uma média dos pesos ponderada pelo volume de dados de cada participante. Três fábricas treinam um modelo de detecção de defeitos:
+> **Nota do resumo:** o **FedAvg** (*Federated Averaging*), proposto pelo Google em 2017, faz uma média dos pesos ponderada pelo volume de dados de cada participante. Num exemplo com números inventados, três fábricas treinam um modelo de detecção de defeitos. O peso de cada uma é a quantidade de imagens dela dividida pelo total de 10.000:
 >
 > | Fábrica | Imagens | Peso na média | Valor local de um parâmetro |
 > |---|---|---|---|
@@ -1573,7 +1589,7 @@ Uma visão de conjunto, montada com os exemplos do próprio material:
 | Edge, nuvem e híbrida | 7 | Arquitetura de IoT | Processar dados de sensores perto da máquina ou de forma centralizada |
 | Aprendizado federado | 8 | ML distribuído | Treinar modelos sem centralizar dados sensíveis |
 
-Em todas, vale a mesma ressalva da Unidade 2: a técnica precisa ser justa, transparente e segura, e alguém precisa responder pelas decisões dela.
+Todas estão sujeitas à mesma ressalva da Unidade 2: a técnica precisa ser justa, transparente e segura, e alguém precisa responder pelas decisões dela.
 
 ---
 
@@ -1584,6 +1600,7 @@ Em todas, vale a mesma ressalva da Unidade 2: a técnica precisa ser justa, tran
 - **Árvore de decisão:** modelo supervisionado que faz uma sequência de perguntas sobre as variáveis até chegar a uma resposta. Cada caminho é uma regra SE–ENTÃO.
 - **Base de conhecimento:** parte do sistema especialista que guarda fatos, regras e heurísticas do domínio.
 - **Canny:** detector de bordas em quatro etapas: suavização, gradiente, afinamento e dupla limiarização.
+- **CLP (controlador lógico programável):** computador industrial que lê sensores e comanda máquinas seguindo um programa.
 - **CNN (rede neural convolucional):** rede que aprende filtros de convolução para reconhecer padrões em imagens.
 - **Conjunto difuso (fuzzy):** conjunto em que cada elemento pertence com um grau entre 0 e 1.
 - **Convolução:** operação em que um kernel desliza sobre a imagem e cada pixel vira a soma ponderada dos vizinhos.
@@ -1596,6 +1613,7 @@ Em todas, vale a mesma ressalva da Unidade 2: a técnica precisa ser justa, tran
 - **Equalização de histograma:** redistribuição dos tons pela faixa 0–255, que aumenta o contraste.
 - **FedAvg:** algoritmo de aprendizado federado que faz a média dos pesos ponderada pelo volume de dados de cada participante.
 - **Fuzzificação:** cálculo do grau de pertinência de uma entrada numérica a cada termo linguístico.
+- **Gain ratio:** ganho de informação dividido pela informação da própria divisão. Penaliza colunas com muitos valores diferentes e é o critério padrão da árvore do RapidMiner.
 - **Ganho de informação:** redução da entropia obtida por uma divisão. A árvore escolhe a divisão de maior ganho.
 - **Gateway:** dispositivo que liga os sensores IoT aos sistemas de processamento.
 - **GLCM:** matriz de coocorrência de níveis de cinza. Descreve a textura pela frequência de pares de tons vizinhos.
