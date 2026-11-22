@@ -1189,16 +1189,7 @@ sensores IoT ──► gateway ──► unidade edge ──► servidores em nu
 | **Modelo V** | Cada fase de desenvolvimento tem uma fase de teste correspondente | Requisitos estáveis e bem definidos desde o início |
 | **DevOps** | Integração e entrega contínuas, com desenvolvedores e operadores trabalhando juntos | Implantar atualizações e melhorias com frequência e segurança |
 
-> **Nota do resumo:** o modelo V tem esse nome pelo desenho:
->
-> ```text
-> requisitos ───────────────────────────────► teste de aceitação
->    arquitetura ─────────────────────► teste de integração
->       projeto detalhado ────────► teste de unidade
->                     codificação
-> ```
->
-> Cada fase do lado esquerdo já define como será testada no lado direito. Ele é comum onde uma falha custa caro, como na indústria automotiva e em sistemas de segurança. Para modelos de IA, a versão do DevOps se chama **MLOps**: além de entregar código, é preciso monitorar o modelo em produção e retreiná-lo quando os dados mudam.
+O PDF dá uma ou duas frases a cada metodologia. A seção [As metodologias em detalhe](#as-metodologias-em-detalhe), logo abaixo, explica as três com exemplos e acrescenta o MLOps, que o PDF não cita.
 
 As boas práticas do PDF são:
 
@@ -1209,6 +1200,145 @@ As boas práticas do PDF são:
 - **Escalabilidade:** prever o aumento de dispositivos e a complexidade crescente dos modelos.
 - **Treinamento e capacitação** contínuos da equipe.
 - **Documentação abrangente:** especificações, arquitetura e processos de integração.
+
+### As metodologias em detalhe
+
+> **Nota do resumo:** esta seção inteira é complemento. O PDF não detalha as metodologias e não cita o MLOps. Para comparar as quatro, os exemplos usam o mesmo projeto: sensores IoT de vibração e temperatura nos motores de uma fábrica, com IA para avisar a manutenção antes da falha. É a continuação natural da [somativa da Unidade 4](Atividade_somativa_1/relatorio.md), em que o sistema especialista do motor vira uma peça de um sistema conectado. Os limites de vibração vêm da base da somativa; os tempos e as quantidades dos exemplos são ilustrativos.
+
+#### Ágil
+
+Vem do Manifesto Ágil, de 2001, que prefere software funcionando e resposta às mudanças a seguir um plano fechado. Em vez de especificar tudo e entregar só no fim, a equipe entrega um pedaço que funciona a cada 1 a 4 semanas, mostra a quem vai usar e replaneja. O framework mais usado é o **Scrum**:
+
+| Elemento | O que é |
+|---|---|
+| Product Backlog | Lista priorizada do que o produto pode ter, em geral escrita como histórias de usuário |
+| Sprint | Ciclo fixo de até um mês, que termina com algo utilizável (o incremento) |
+| Sprint Planning | Reunião que escolhe o que entra no sprint |
+| Daily Scrum | 15 minutos por dia para a equipe se sincronizar |
+| Sprint Review | Demonstração do incremento para quem vai usar, para colher feedback |
+| Retrospectiva | A equipe discute como melhorar o próprio jeito de trabalhar |
+| Papéis | Product Owner (decide as prioridades), Scrum Master (tira obstáculos do caminho) e desenvolvedores |
+
+O **Kanban** é a alternativa sem sprints: um quadro (a fazer → fazendo → feito) com limite de tarefas em andamento. Ele serve bem a equipes que recebem demanda contínua, como a própria manutenção.
+
+**No projeto.** Uma história de usuário: "Como técnico de manutenção, quero receber um aviso quando a vibração de um motor passar de 4,5 mm/s, para parar o motor antes que ela cause dano."
+
+1. **Sprint 1:** um sensor num único motor manda a vibração para um painel. Ainda não há IA.
+2. **Sprint 2:** entram alarmes por limite, que são regras como as da somativa.
+3. **Sprint 3:** na revisão, os técnicos reclamam que o alarme dispara em toda partida do motor. Entra no backlog uma história nova: ignorar os primeiros 30 s depois da partida. Ninguém tinha previsto isso, e o ágil absorve a mudança sem refazer o plano inteiro.
+4. **Sprint 4:** piloto em 5 motores.
+
+**Limites:** hardware tem prazos longos, como o de fabricar uma placa, que não cabem num sprint de duas semanas, e o ágil sozinho não gera a documentação rastreável que sistemas de segurança exigem. Ágil não quer dizer "sem planejamento", e sim planejamento refeito a cada ciclo.
+
+#### Modelo V
+
+O lado esquerdo do V desce, detalhando o sistema. O lado direito sobe, testando-o. Cada nível da esquerda já define, na hora em que é escrito, o teste que vai verificá-lo na direita:
+
+```text
+requisitos do usuário ───────────────────────────► teste de aceitação
+   requisitos do sistema ────────────────────► teste de sistema
+      arquitetura ───────────────────────► teste de integração
+         projeto dos módulos ──────► teste de unidade
+                       codificação
+```
+
+O lado direito responde a duas perguntas:
+
+- **Verificação:** o sistema foi construído do jeito certo? Ela compara o sistema com a especificação.
+- **Validação:** foi construída a coisa certa? Ela compara o sistema com o que o usuário precisa.
+
+Uma **matriz de rastreabilidade** liga cada requisito ao teste que o comprova. O V é o modelo de referência das normas de segurança funcional, como a ISO 26262 (automotiva) e a IEC 61508 (sistemas eletrônicos de segurança em geral).
+
+**No projeto.** Na somativa, a ação A9 só *recomenda* parar o motor. Suponha que a fábrica queira que o sistema desligue o motor sozinho quando a vibração chegar à zona D da ISO 10816-3 (acima de 4,5 mm/s). Agora uma falha custa caro nos dois sentidos: um desligamento indevido interrompe a produção, e um desligamento que não acontece deixa o motor se danificar. Nesse caso, o modelo V é a escolha certa:
+
+| Nível | Lado esquerdo (definição) | Lado direito (teste, planejado junto) |
+|---|---|---|
+| Usuário | "O motor deve ser desligado quando a vibração indicar risco de dano" | Aceitação: com o cliente, simular vibração alta numa bancada e ver o motor parar |
+| Sistema | "Desligar em até 2 s depois de 3 leituras seguidas acima de 4,5 mm/s, e nunca por uma leitura isolada" | Sistema: injetar sequências de leituras e medir o tempo até o desligamento |
+| Arquitetura | Sensor → gateway → relé que comanda o contator | Integração: cortar a comunicação no meio e conferir que o sistema vai para um estado seguro |
+| Módulo | Função que conta leituras seguidas acima do limite | Unidade: casos com 2, 3 e 4 leituras, no estilo do [testes.py](Atividade_somativa_1/testes.py) da somativa |
+
+**Limites:** mudar um requisito no meio do projeto custa caro, porque a mudança desce e sobe o V inteiro. Além disso, o produto só aparece funcionando no fim.
+
+#### DevOps
+
+Antes, quem desenvolvia entregava um pacote, e quem operava se virava para colocá-lo no ar. O DevOps junta as duas equipes e automatiza o caminho do código até a produção, num ciclo que não termina:
+
+```text
+planejar → codificar → compilar → testar → liberar → implantar → operar → monitorar ─┐
+   ▲                                                                                 │
+   └──────────────────────────────── feedback ───────────────────────────────────────┘
+```
+
+| Prática | O que faz |
+|---|---|
+| Integração contínua (CI) | Cada alteração enviada ao repositório dispara a compilação e os testes automáticos |
+| Entrega contínua (CD) | O que passou nos testes fica pronto para ir à produção com um clique. Na implantação contínua, vai sozinho |
+| Infraestrutura como código | Servidores e configurações ficam descritos em arquivos versionados, com ferramentas como Terraform e Ansible |
+| Monitoramento | Métricas e logs da produção voltam para a equipe e alimentam o próximo ciclo |
+
+O desempenho costuma ser medido pelas quatro **métricas DORA**: quantas vezes se implanta, quanto tempo uma alteração leva até a produção, que fração das implantações falha e quanto tempo se leva para restaurar o serviço.
+
+**No projeto.** O firmware dos sensores e o software do gateway mudam toda semana. Um pipeline típico seria assim:
+
+1. Cada alteração enviada ao repositório dispara o CI, que compila o firmware e roda os testes.
+2. Uma bancada com sensores reais (*hardware-in-the-loop*) roda os testes de integração.
+3. O firmware aprovado vai por atualização remota (OTA) para 5 % dos sensores primeiro. Essa liberação parcial se chama **implantação canário**.
+4. Se a taxa de erros desses sensores subir, a atualização é desfeita sozinha. Se não subir, segue para o resto da frota.
+
+A somativa da Unidade 4 já está pronta para CI. O [testes.py](Atividade_somativa_1/testes.py) termina com código 1 quando algum caso falha, que é o sinal que um serviço como o GitHub Actions usa para barrar a mudança. Se alguém editar uma regra do [base_conhecimento.json](Atividade_somativa_1/base_conhecimento.json) e quebrar um diagnóstico, o pipeline avisa antes de a mudança ser aceita.
+
+**Limites:** DevOps é mais cultura do que ferramenta. Um servidor de CI sem testes automáticos e sem as equipes trabalhando juntas não muda nada. Em IoT, uma atualização com erro pode derrubar milhares de dispositivos, por isso a liberação gradual e a reversão automática são obrigatórias.
+
+#### MLOps
+
+Num software comum, se o código não mudou, o comportamento também não muda. Num modelo de aprendizado de máquina, o comportamento depende dos dados, e os dados mudam sem ninguém mexer no código:
+
+- **Desvio dos dados** (*data drift*): muda a distribuição das entradas. Por exemplo, a fábrica troca os sensores por outros, com outro nível de ruído.
+- **Desvio de conceito** (*concept drift*): muda a relação entre a entrada e a resposta. Por exemplo, um rolamento de outro fornecedor passa a falhar com menos vibração do que o antigo.
+
+O **MLOps** é o DevOps com três acréscimos: versionar os dados e os modelos, além do código; treinar de novo de forma contínua (CT, *continuous training*); e monitorar a qualidade das previsões em produção.
+
+| Peça | Para que serve | Ferramentas comuns |
+|---|---|---|
+| Versionamento de dados | Saber com que dados cada modelo foi treinado | DVC |
+| Registro de experimentos | Guardar os parâmetros e as métricas de cada treino | MLflow, Weights & Biases |
+| Registro de modelos | Guardar as versões do modelo e marcar qual está em produção | MLflow Model Registry |
+| Pipeline de treino | Refazer preparação, treino e avaliação sem nenhum passo manual | Airflow, Kubeflow |
+| Monitoramento | Acompanhar o desvio dos dados e o desempenho das previsões | Evidently, Grafana |
+
+O Google descreve três níveis de maturidade:
+
+- **Nível 0:** tudo é manual, em notebooks.
+- **Nível 1:** o pipeline de treino é automático e roda sozinho quando chegam dados novos.
+- **Nível 2:** o próprio pipeline de treino também passa por CI/CD.
+
+**No projeto, com a árvore da Unidade 5.** A [árvore do resumo](#código-a-mesma-árvore-em-python) aprendeu que "HS2 fabricado entre 1994 e 1996 → manutenção" e encontra 24 % dos casos YES no teste. Colocá-la em produção com MLOps seria assim:
+
+1. **Versionar:** guardar a árvore v1 junto com a cópia do [HeatingSystem.csv](HeatingSystem.csv) usada no treino e os parâmetros (`max_depth=4` etc.).
+2. **Monitorar as entradas:** a base só tem aquecedores fabricados de 1980 a 2007, e, pela árvore, qualquer um fabricado depois de 1996 recebe NO, seja qual for o modelo. Um aquecedor fabricado hoje está fora de tudo o que o modelo viu: se os aparelhos novos começarem a falhar, a árvore não vai perceber sozinha. Por isso o monitoramento conta quantos aquecedores chegam com o ano fora da faixa do treino.
+3. **Monitorar os resultados:** à medida que as manutenções acontecem, comparar com o que a árvore previu e recalcular, todo mês, a fração dos casos YES que ela encontrou (o *recall*).
+4. **Disparar o retreino:** se essa fração cair abaixo de um limite combinado, ou se crescer o número de aquecedores fora da faixa de anos, o pipeline treina uma v2.
+5. **Promover com cuidado:** a v2 só substitui a v1 se for melhor num mesmo conjunto de teste fixo (o modelo campeão contra o desafiante), e fica registro de tudo para poder voltar atrás.
+
+As regras do sistema especialista da somativa não aprendem com dados, então não mudam sozinhas. Se a realidade mudar, como na troca dos motores por outros que pedem outros limites, quem corrige as regras é um especialista, editando o JSON. Para isso, o DevOps basta: versionar o arquivo e rodar o [testes.py](Atividade_somativa_1/testes.py) a cada mudança. O MLOps entra quando um modelo treinado substitui ou complementa as regras.
+
+#### Comparação e como combinar
+
+| | Ágil | Modelo V | DevOps | MLOps |
+|---|---|---|---|---|
+| **Problema que resolve** | Requisitos incertos | Falha cara, que exige provar que o sistema funciona | Entregar com frequência e segurança | Modelo que piora com o tempo |
+| **Quando testa** | A cada sprint | Planeja no início e executa no fim | A cada alteração, automaticamente | A cada alteração e o tempo todo em produção |
+| **Mudança de requisito** | Bem-vinda | Cara | Pequena e frequente | Os dados mudam mesmo sem ninguém pedir |
+| **Peça central** | Backlog e incremento | Matriz de rastreabilidade | Pipeline de CI/CD | Pipeline de treino e monitoramento |
+| **Exemplo no projeto** | Painel e alertas para a manutenção | Desligamento automático do motor | Atualização remota do firmware | Retreino do modelo de falhas |
+
+As quatro não competem entre si. Num projeto que junta IoT e IA, como o que a [Unidade 8](#unidade-8-tendências-integração-e-aprendizado-federado) propõe para a última somativa, é comum usar todas ao mesmo tempo, cada uma numa parte:
+
+- o modelo V na parte que mexe com segurança, como o desligamento automático;
+- o ágil para descobrir, junto com os técnicos, o que o painel e os alertas devem fazer;
+- o DevOps para entregar firmware, gateway e nuvem sem parar a fábrica;
+- o MLOps para manter o modelo bom à medida que motores, sensores e condições de operação mudam.
 
 ### Estudos de caso (pp. 11–12)
 
@@ -1253,6 +1383,18 @@ Quando os requisitos são estáveis e bem definidos desde o início, e cada fase
 <summary>5. Por que a segurança deve entrar desde o início do projeto?</summary>
 
 Porque cada dispositivo conectado amplia a superfície de ataque, e corrigir a segurança depois é mais caro e menos eficaz. Ela precisa cobrir os dispositivos, as comunicações e o processamento dos dados.
+</details>
+
+<details>
+<summary>6. Um modelo de ML em produção acerta cada vez menos, mas ninguém mudou o código. Como isso é possível, e o que o MLOps faz a respeito?</summary>
+
+Os dados mudaram: a distribuição das entradas (desvio dos dados) ou a relação entre entrada e resposta (desvio de conceito). O DevOps testa o código, que continua igual, e não percebe nada. O MLOps acrescenta o monitoramento das previsões em produção e o retreino, com dados e modelos versionados, para trocar o modelo quando ele piorar e poder voltar atrás.
+</details>
+
+<details>
+<summary>7. Por que liberar uma atualização de firmware primeiro para uma pequena parte dos sensores?</summary>
+
+É a implantação canário. Se a atualização tiver um erro, ela afeta poucos dispositivos, e a reversão automática a desfaz antes que chegue à frota inteira. Em IoT, uma atualização ruim enviada de uma vez pode derrubar milhares de sensores.
 </details>
 
 ---
@@ -1446,6 +1588,8 @@ Em todas, vale a mesma ressalva da Unidade 2: a técnica precisa ser justa, tran
 - **Conjunto difuso (fuzzy):** conjunto em que cada elemento pertence com um grau entre 0 e 1.
 - **Convolução:** operação em que um kernel desliza sobre a imagem e cada pixel vira a soma ponderada dos vizinhos.
 - **Defuzzificação:** conversão do resultado fuzzy num número nítido, por exemplo pelo centro de gravidade.
+- **Desvio dos dados (*data drift*):** mudança na distribuição das entradas de um modelo em produção. Pode piorar as previsões sem nenhuma mudança no código.
+- **DevOps:** prática que junta desenvolvimento e operação e automatiza o caminho do código até a produção, com integração e entrega contínuas.
 - **Edge computing (computação de borda):** processamento perto dos dispositivos, para reduzir a latência.
 - **Encadeamento para frente / para trás:** raciocínio dos fatos para as conclusões / da hipótese para os fatos que a confirmam.
 - **Entropia:** medida da incerteza de um grupo de exemplos. É máxima quando as classes estão misturadas meio a meio.
@@ -1456,11 +1600,14 @@ Em todas, vale a mesma ressalva da Unidade 2: a técnica precisa ser justa, tran
 - **Gateway:** dispositivo que liga os sensores IoT aos sistemas de processamento.
 - **GLCM:** matriz de coocorrência de níveis de cinza. Descreve a textura pela frequência de pares de tons vizinhos.
 - **HOG:** histograma de gradientes orientados. Descreve a forma pelas direções das bordas em cada célula da imagem.
+- **Integração e entrega contínuas (CI/CD):** cada alteração enviada ao repositório é compilada e testada automaticamente (CI) e, se passar, fica pronta para ir à produção (CD).
 - **Interoperabilidade:** capacidade de componentes de fabricantes diferentes trabalharem juntos.
 - **Kernel:** matriz pequena de pesos usada na convolução.
 - **Label (rótulo):** a variável de resposta no aprendizado supervisionado. No HeatingSystem, `Maintenance` (`MANUTENCAO` nas capturas do PDF).
 - **Limiarização:** segmentação que separa os pixels em duas classes por um valor limite. O método de Otsu escolhe o limite sozinho.
 - **Manutenção preditiva:** intervenção baseada na condição medida da máquina, antes da falha.
+- **Metodologia ágil:** desenvolvimento em iterações curtas, os *sprints*, cada uma terminando com algo que funciona, com o plano refeito a partir do feedback.
+- **MLOps:** DevOps aplicado a modelos de aprendizado de máquina. Versiona dados e modelos, treina de novo continuamente e monitora as previsões em produção.
 - **Modelo V:** metodologia em que cada fase de desenvolvimento tem uma fase de teste correspondente.
 - **Módulo de explicação:** componente do sistema especialista que justifica as conclusões. O PDF o chama de "sistema de explicação" ou "módulo explanador".
 - **Motor de inferência:** parte do sistema especialista que aplica as regras aos fatos para chegar a conclusões.
@@ -1470,6 +1617,7 @@ Em todas, vale a mesma ressalva da Unidade 2: a técnica precisa ser justa, tran
 - **SIFT:** algoritmo que encontra pontos de interesse robustos a rotação e escala e descreve cada um com 128 números.
 - **Sobel / Laplaciano:** filtros de borda: o Sobel mede a primeira derivada numa direção; o laplaciano mede a segunda derivada em todas as direções.
 - **Sobreajuste:** quando o modelo decora os dados de treino e erra com dados novos.
+- **Sprint:** na metodologia ágil, ciclo fixo de até um mês que termina com um incremento utilizável do produto.
 - **Transfer learning:** reaproveitar um modelo pré-treinado numa tarefa nova, treinando só a parte final.
 - **Variável linguística:** variável descrita por termos como baixa, média e alta, cada um associado a um conjunto difuso.
 - **Viés:** distorção nos dados ou no algoritmo que leva a decisões injustas ou sistematicamente erradas.

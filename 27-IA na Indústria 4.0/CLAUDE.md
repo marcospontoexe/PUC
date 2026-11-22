@@ -148,6 +148,7 @@ A disciplina usa o Spyder pelo Anaconda (Unidade 3, p. 2). O "python 3.1 (ou sup
 - **Classificação (Unidade 5, p. 2):** o PDF define classificação como atribuir categorias "sem orientação explícita", o que soa como aprendizado não supervisionado. Classificação é supervisionada, e é assim que a própria unidade a usa, com a árvore e o rótulo `MANUTENCAO`.
 - **Redes neurais:** a Unidade 8 (p. 3) diz que a disciplina não as estudou. Nas Unidades 3 e 4 elas são só citadas. Para CNN e transfer learning, a Unidade 8 remete a disciplinas anteriores. Os scripts de CNN do usuário estão em [../23-Redes Neurais/](../23-Redes%20Neurais/).
 - **Regulação (Unidade 2, p. 4):** o PDF cita ISO/IEC 27001, NIST e GDPR, mas não a LGPD (Lei 13.709/2018). Se usar a LGPD, deixe claro que ela não está no material.
+- **Metodologias (Unidade 7, pp. 9–10):** o PDF dá uma ou duas frases ao ágil, ao modelo V e ao DevOps, e não cita o MLOps. A seção "As metodologias em detalhe" do resumo é toda nota. O workflow do GitHub Actions mostrado no chat ficou fora do resumo, porque não pôde ser testado.
 
 ## Atividade somativa da Unidade 8
 

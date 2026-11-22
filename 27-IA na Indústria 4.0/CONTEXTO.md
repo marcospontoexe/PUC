@@ -1,6 +1,6 @@
 # CONTEXTO DA SESSÃO
 
-- **Última atualização:** 2026-11-08 20:04
+- **Última atualização:** 2026-11-22 18:50
 - **Sessão nº:** 7
 - **Status geral:** pronto para revisão
 
@@ -22,6 +22,8 @@ Estudar a disciplina **IA na Indústria 4.0** (PUCPR EAD) e fazer as atividades.
 - Sessão 6: criado o [relatorio.docx](Atividade_somativa_1/relatorio.docx), a versão de entrega do relatório, com o nome do aluno (Marcos Daniel Santana), o índice com links internos e o diagrama como imagem. Ele passou no validador do skill docx, foi exportado para PDF pelo Word (9 páginas) e conferido página a página.
 
 - Sessão 7: criado o post do LinkedIn em inglês sobre a somativa, com a skill criar-doc: [instructions/post-linkedin-motor.md](instructions/post-linkedin-motor.md) e [a imagem de 1200 × 1200 px](instructions/post-linkedin-motor.png).
+- Sessão 7: explicados no chat incerteza, entropia, ganho de informação e gain ratio (com números do HeatingSystem) e as metodologias da Unidade 7.
+- Sessão 7: a pedido, o [resumo.md](resumo.md) ganhou na Unidade 7 a seção "As metodologias em detalhe" (ágil, modelo V, DevOps e MLOps, com um projeto de exemplo comum e uma tabela comparativa), as perguntas 6 e 7 do "Para fixar" e 6 termos no glossário. A nota antiga do modelo V foi absorvida pela seção nova. A afirmação sobre a árvore no exemplo de MLOps foi conferida por script.
 
 ## 3. Em andamento 🔧
 - nenhum
@@ -42,10 +44,11 @@ Estudar a disciplina **IA na Indústria 4.0** (PUCPR EAD) e fazer as atividades.
 - O nome do aluno veio do [perfil.pdf](../../perfil.pdf) (exportação do LinkedIn). Ele só foi posto no .docx, a pedido; o relatorio.md continua sem nome.
 - O .docx foi gerado com o `python-docx` do Python do PATH, porque a máquina não tem pandoc, LibreOffice nem o pacote `docx` do npm. O conversor e o script do diagrama ficaram no scratchpad da sessão 6, fora do repositório.
 - Entre as sessões 3 e 4, o usuário tirou do resumo a nota "Preparando o ambiente" da Unidade 3. Não a recoloque.
+- Na seção de metodologias do resumo, os exemplos usam um único projeto (sensores nos motores), que continua a somativa da Unidade 4, para as quatro metodologias ficarem comparáveis. O workflow do GitHub Actions mostrado no chat ficou de fora, porque o resumo só traz código testado.
 
 ## 6. Estado do projeto / ambiente
 - Pasta dentro do repositório `PUC` (github.com/marcospontoexe/PUC), branch `main`.
-- Em 2026-11-08, o repositório estava público, e o código, a base e o relatorio.md de [Atividade_somativa_1/](Atividade_somativa_1/) já estavam no GitHub. O [relatorio.docx](Atividade_somativa_1/relatorio.docx) ainda não (404). A pasta [instructions/](instructions/) e as últimas mudanças do [CLAUDE.md](CLAUDE.md) e deste CONTEXTO.md são novas e ainda não foram enviadas.
+- Em 2026-11-08, o repositório estava público, e o código, a base e o relatorio.md de [Atividade_somativa_1/](Atividade_somativa_1/) já estavam no GitHub. O [relatorio.docx](Atividade_somativa_1/relatorio.docx) ainda não (404). A pasta [instructions/](instructions/), a seção nova do [resumo.md](resumo.md) e as últimas mudanças do [CLAUDE.md](CLAUDE.md) e deste CONTEXTO.md são novas e, até onde se sabe, ainda não foram enviadas.
 - Ambiente Python: ver a seção "Ambiente Python" do [CLAUDE.md](CLAUDE.md).
 
 ## 7. Bloqueios e pendências ⚠️
