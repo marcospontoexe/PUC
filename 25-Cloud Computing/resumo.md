@@ -1,6 +1,6 @@
-# Resumo — Cloud Computing
+# Resumo de Cloud Computing
 
-Resumo de estudo das 8 unidades da disciplina **Cloud Computing** (PUCPR EAD). Ele segue a ordem do material e usa os mesmos exemplos do professor.
+Resumo de estudo das 8 unidades da disciplina **Cloud Computing** (PUCPR EAD), feito para quem cursa a disciplina revisar o conteúdo sem reabrir os PDFs. Ele segue a ordem do material e usa os mesmos exemplos do professor. Ao final, você deve conseguir explicar os modelos de serviço, planejar e dimensionar um projeto no Azure e justificar as escolhas de custo, segurança e disponibilidade.
 
 **Como usar este resumo**
 
@@ -8,7 +8,7 @@ Resumo de estudo das 8 unidades da disciplina **Cloud Computing** (PUCPR EAD). E
 - Os trechos marcados com **Nota do resumo** não estão nos PDFs. São complementos que explicam termos que o material só cita ou que ligam uma unidade à outra.
 - Os vídeos não fazem parte dos PDFs. Quando um tema só aparece no vídeo, o resumo avisa.
 
-## Sumário
+## Índice
 
 | Unidade | Tema | PDF |
 |---|---|---|
@@ -28,7 +28,7 @@ Resumo de estudo das 8 unidades da disciplina **Cloud Computing** (PUCPR EAD). E
 
 ## A ideia central da disciplina
 
-A disciplina tem três fios que atravessam todas as unidades:
+Três ideias se repetem ao longo da disciplina:
 
 1. **Tudo na nuvem custa.** O professor repete em quase toda aula: cada recurso criado, cada opção marcada e cada recurso esquecido ligado viram cobrança. Mais adiante aparece o outro lado, o custo de ficar fora do ar (Unidade 8).
 2. **Não existe receita pronta.** Região, tamanho de VM, redundância e segurança dependem das necessidades do negócio. O trabalho é levantar essas necessidades, montar um raciocínio e comprová-lo, com um piloto ou com métricas.
@@ -85,7 +85,7 @@ IaaS, PaaS e SaaS são os mais famosos por terem sido os primeiros, mas há outr
 
 Optar por PaaS não prende você a ele. Dá para usar PaaS e mandar uma função pesada para um FaaS, por exemplo. A computação em nuvem é um "mar vasto" de recursos que se combinam conforme o que você realmente precisa consumir. Para soluções avançadas existem **certificações** dos provedores, que muitas empresas exigem, principalmente para quem trabalha como DevOps.
 
-Esses três modelos são conceitos mundiais: valem em qualquer lugar e em qualquer provedor.
+IaaS, PaaS e SaaS são conceitos mundiais: valem em qualquer lugar e em qualquer provedor.
 
 ### Exercício comentado da unidade
 
@@ -248,6 +248,8 @@ flowchart LR
     I --> A
 ```
 
+Leia da esquerda para a direita. O losango é a decisão: se o crédito é aprovado, os dados vão para o Sistema X e o contrato é gerado; se não, o pedido fica registrado no histórico, o cliente é avisado e o fluxo volta ao início.
+
 A arquitetura básica (p. 5):
 
 ```mermaid
@@ -256,11 +258,11 @@ flowchart LR
     Atendente[Atendente da empresa] --> Web
     Front[VM Linux front-end] -- disponibiliza --> Web
     Front <--> Back[VM Linux back-end]
-    Back <--> DB[(Banco SQL)]
+    Back <--> DB[(Banco de dados<br/>SQL Data Warehouse)]
     Back <--> X[Sistema X - externo]
 ```
 
-Logo de início, são **três VMs**: front-end, back-end e banco de dados.
+Cliente e atendente usam a mesma página web, servida pela VM de front-end. O front-end conversa com o back-end, e só o back-end acessa o banco de dados e o Sistema X, que é externo. O desenho mostra o banco como um serviço (SQL Data Warehouse), mas o texto da p. 5 fala em **três VMs** logo de início: front-end, back-end e uma terceira para o banco de dados.
 
 ### Região, imagem e arquitetura da VM
 
@@ -275,14 +277,16 @@ Na tela **Criar uma máquina virtual** do Azure, três campos pesam muito no pro
 - Mesmo com poucos acessos, aplicação numa região e banco em outra causam lentidão. **A distância entre servidores importa, qualquer que seja o volume.**
 - A região não é a única causa de lentidão, só a que a unidade analisa aqui.
 
-**Preço da mesma VM em duas regiões** (prints das pp. 11–13):
+**Preço da mesma VM em duas regiões.** A tabela mostra o custo mensal da mesma VM nas regiões dos EUA e do Brasil, como aparece nos prints da p. 11:
 
 | VM Standard_B1s (1 vCPU, 1 GiB) | Custo/mês |
 |---|---|
 | (US) West US 2 | US$ 7,59 |
 | (South America) Brazil South | US$ 12,26 |
 
-O material diz que o preço no Brasil é "quase o dobro" (pelas contas, cerca de 60% a mais), por causa dos impostos.
+Fonte: Unidade 3, p. 11, prints da tela de criação de VM no portal do Azure — valores mensais copiados dos prints, sem cálculo.
+
+O material diz que o preço no Brasil é "quase o dobro", por causa dos impostos. Pelas contas, a diferença é menor que isso: 12,26 ÷ 7,59 ≈ 1,62, ou seja, cerca de 62% a mais.
 
 - **Quando vale pagar o Brasil?** Quando é preciso a menor latência possível. Exemplo: um equipamento industrial com software local, integrado a uma aplicação em tempo real.
 - **Mover de região** é possível, mas não basta editar o recurso. No Azure, usa-se o **Resource Mover**.
@@ -290,12 +294,16 @@ O material diz que o preço no Brasil é "quase o dobro" (pelas contas, cerca de
 
 **Imagem (sistema operacional)**
 
-Escolha o SO e a versão com o time de desenvolvimento. A pegadinha é a **licença**: Windows custa mais, mesmo nas imagens marcadas como gratuitas.
+Escolha o SO e a versão com o time de desenvolvimento. A pegadinha é a **licença**: Windows custa mais, mesmo nas imagens marcadas como gratuitas. Os prints das pp. 12 e 13 mostram a diferença com a mesma VM:
 
 | Imagem, VM Standard_B1s em West US 2 | Custo/mês |
 |---|---|
 | Linux Ubuntu Server | US$ 7,59 |
 | Windows Server 2022 | US$ 10,51 |
+
+Fonte: Unidade 3, pp. 12–13, prints da tela de criação de VM no portal do Azure — valores mensais copiados dos prints, sem cálculo.
+
+A licença do Windows acrescenta US$ 2,92 por mês (10,51 − 7,59), cerca de 38% a mais (10,51 ÷ 7,59 ≈ 1,38).
 
 **Arquitetura da VM**
 
@@ -315,7 +323,7 @@ A tabela segue a ordem do infográfico (15 perguntas, sendo 7 na primeira págin
 | 1 | Quantidade de usuários | Quantos usuários simultâneos diários acessarão a aplicação? | É a base do dimensionamento |
 | 2 | Pico de acessos | Qual o pico de usuários simultâneos diários? | A infraestrutura precisa aguentar o pico, não só a média |
 | 3 | Tempo de aplicação | Quanto tempo levará cada etapa do fluxo da aplicação? | Mostra onde está o processamento pesado. Ex.: no caminho feliz, quanto demora do cadastro até a entrega do contrato? |
-| 4 | Processamento | O que será processado pelo front-end, pelo back-end ou pelo banco de dados? | As VMs não precisam ser iguais. Se o peso está no banco, front e back podem ser mais simples e a VM do banco mais robusta |
+| 4 | Processamento | O que será processado pelo front-end, pelo back-end ou pelo banco de dados? | As VMs não precisam ser iguais. Se o peso está no banco, front e back podem ser mais simples e a VM do banco mais potente |
 | 5 | Funcionamento do sistema | O sistema é crítico e precisa funcionar 24 horas por dia? | Define se é preciso redundância e um plano de *disaster recovery*, ou se basta o horário comercial |
 | 6 | Funcionalidades síncronas e assíncronas | Quais funcionalidades serão síncronas e quais serão assíncronas? | Ex.: "Agora vamos processar o seu crédito. Avisaremos quando terminar." Pode justificar uma VM de back-end só para a análise (conceito de **mensageria**) |
 | 7 | *Big data* | Terá alguma aplicação de *big data*? | Consultas pesadas de BI, como a detecção de fraude, podem derrubar a aplicação no horário de uso e exigir um banco mais forte |
@@ -342,14 +350,16 @@ Determinar as características de cada recurso, como a memória de uma VM, é a 
 
 **1. Recursos mínimos e projeto-piloto.** Crie as VMs com o mínimo padrão da empresa e meça o comportamento num piloto interno. O piloto não reproduz o uso real, mas dá uma base.
 
-**2. Processamento, memória e IOPS.** Se há cálculos pesados, não use uma VM de 1 vCPU. Escolha uma maior e, talvez, de outra **série**, já que cada série é especializada (no AWS, o equivalente à série é a **instância**). Comparação do material (p. 24):
+**2. Processamento, memória e IOPS.** Se há cálculos pesados, não use uma VM de 1 vCPU. Escolha uma maior e, talvez, de outra **série**, já que cada série é especializada (na AWS, o equivalente à série é a **instância**). O material compara dois tamanhos de séries diferentes:
 
 | Tamanho | Tipo | vCPUs | RAM | IOPS máx. | Custo/mês |
 |---|---|---|---|---|---|
 | B2as_v2 | Uso geral | 2 | 8 GiB | 3.750 | US$ 54,90 |
 | F2s_v2 | Computação otimizada | 2 | 4 GiB | 3.200 | US$ 61,76 |
 
-Mesmo com menos RAM, a F2s_v2 custa mais, porque o processador é mais potente. Se a aplicação usa muita RAM, existem séries de **memória otimizada**.
+Fonte: Unidade 3, p. 24, print da lista de tamanhos de VM do portal do Azure (vCPUs, RAM e preços também estão no texto da p. 23) — valores copiados, sem cálculo.
+
+Mesmo com metade da RAM, a F2s_v2 custa US$ 6,86 a mais por mês (61,76 − 54,90), porque o processador é mais potente. Se a aplicação usa muita RAM, existem séries de **memória otimizada**.
 
 **IOPS** é a quantidade de leituras e gravações por segundo que o recurso consegue fazer. Quanto maior, melhor, e mais caro. Uma função leve, mas com bilhões de requisições por segundo, pode precisar de mais IOPS, e não de mais CPU ou memória.
 
@@ -363,7 +373,7 @@ Mesmo com menos RAM, a F2s_v2 custa mais, porque o processador é mais potente. 
 
 **6. Imagem da empresa.** Num lançamento importante, sem saber quantos usuários virão, a abordagem de mercado é **superdimensionar no início** e ajustar depois. Falhar no lançamento pode destruir o diferencial competitivo. Alinhe essa decisão com o time e a gerência; nunca a tome sozinho.
 
-**7. Quantidade de usuários.** Às vezes é melhor ter **várias VMs menores com balanceador** do que uma VM gigante. Exemplo do material: se cada usuário conectado gera um processo de 100 MB de RAM, 10.000 usuários pedem 1 TB de RAM. Uma única VM assim exige as séries mais caras, e se ela cair, os 10.000 caem juntos. Com **20 VMs de 50 GB**, o custo é menor, e se uma ou duas falharem, 18 continuam no ar.
+**7. Quantidade de usuários.** Às vezes é melhor ter **várias VMs menores com balanceador** do que uma VM gigante. Exemplo do material: se cada usuário conectado gera um processo de 100 MB de RAM, 10.000 usuários pedem 1 TB de RAM (100 MB × 10.000 = 1.000.000 MB). Uma única VM assim exige as séries mais caras, e se ela cair, os 10.000 caem juntos. Com **20 VMs de 50 GB**, a memória total é a mesma (20 × 50 GB = 1.000 GB = 1 TB), mas o custo é menor, e se uma ou duas falharem, 18 continuam no ar.
 
 **Conclusão do sizing:** não existe receita mágica. O tamanho ideal só aparece com o uso real. Mas planejar não é perda de tempo: criar recursos de qualquer jeito gasta tempo e dinheiro e pode impedir que a aplicação escale.
 
@@ -373,8 +383,8 @@ Novas regras de negócio (pp. 28–29) e como interpretá-las (pp. 30–31):
 
 | Regra | Consequência na arquitetura |
 |---|---|
-| 1. O sistema não é mais aberto ao público: o cliente vai até o atendente | O acesso é controlado pelo número de atendentes (no máximo 30). Não há surpresas de acesso nem necessidade de arquitetura robusta |
-| 2. A análise de crédito pode demorar e passar por avaliação manual: o cliente não espera junto ao atendente | É preciso **assincronia**, talvez com uma VM de back-end extra, mais robusta, só para a análise |
+| 1. O sistema não é mais aberto ao público: o cliente vai até o atendente | O acesso é controlado pelo número de atendentes (no máximo 30). Não há surpresas de acesso nem necessidade de uma arquitetura para grandes volumes |
+| 2. A análise de crédito pode demorar e passar por avaliação manual: o cliente não espera junto ao atendente | É preciso **assincronia**, talvez com uma VM de back-end extra, mais potente, só para a análise |
 | 3. Só versão web, sem mobile ou tablet | Só VM(s) de front-end web |
 | 4. API para 3 sistemas externos consultarem cadastros e resultados, com 100 requisições/dia cada | Aumenta a carga do back-end. Opção: uma **terceira VM de back-end só para integrações**, para que uma falha de um lado não derrube o outro |
 | 5. Cada um dos 30 atendentes atende 20 clientes/dia, com pico de 40 (turnos estendidos, Natal) | Não precisa de mais VMs: são os mesmos 30 atendentes, cada um com um cliente por vez. Só mudaria se o número de atendentes simultâneos aumentasse |
@@ -449,20 +459,26 @@ As abas de criação da VM:
 - Para testar a comunicação entre VMs, o material usa **`telnet`**. Quando dá certo, aparece uma mensagem de confirmação (no print, o banner do OpenSSH).
 - Uma API no back-end pode ser chamada pelo front-end via IP privado. Expor a API ao público exige o IP público e regras de acesso. Nas aulas isso é aceitável, mas **em uma empresa não é recomendado**: coloque um **WAF** ou outro firewall entre a VM e o público.
 
-> **Nota do resumo:** exemplo de como seriam esses testes num terminal. Os IPs privados são os dos prints; o usuário `azureuser` e o nome do arquivo `.pem` seguem o padrão do portal do Azure.
+> **Nota do resumo:** exemplo de como seriam esses testes num terminal Linux, macOS ou WSL.
+>
+> - `10.0.0.4` é o IP privado do front-end que aparece no print.
+> - `203.0.113.10` é só um IP de exemplo: troque-o pelo IP público da sua VM, que aparece na **Visão geral** dela.
+> - O usuário `azureuser` e o nome do arquivo `.pem` seguem o padrão do portal do Azure.
+>
+> Os comandos não foram testados aqui, porque dependem de VMs criadas no Azure.
 >
 > ```bash
 > # Restringe a permissão da chave privada (o SSH recusa chaves com permissão aberta)
 > chmod 400 VM-front-linux_key.pem
-> # Conecta na VM pelo IP público usando a chave baixada na criação
-> ssh -i VM-front-linux_key.pem azureuser@<ip-publico-do-front>
+> # Conecta na VM de front-end pelo IP público, usando a chave baixada na criação
+> ssh -i VM-front-linux_key.pem azureuser@203.0.113.10
 >
-> # Dentro da VM de back-end: o ping no IP privado do front-end responde
-> ping 10.0.0.4
+> # Dentro da VM de back-end: o ping no IP privado do front-end responde (-c 4 envia 4 pacotes e para)
+> ping -c 4 10.0.0.4
 > # O ping no IP público fica sem resposta (o Azure bloqueia por padrão)
-> ping <ip-publico-do-front>
+> ping -c 4 203.0.113.10
 > # O telnet na porta 22 (SSH) confirma a comunicação: aparece o banner do OpenSSH
-> telnet <ip-publico-do-front> 22
+> telnet 203.0.113.10 22
 > ```
 
 ### Banco de Dados SQL
@@ -647,6 +663,8 @@ flowchart LR
     G -. bloqueia .-> B[IP bloqueado / acesso indevido<br/>HTTP 403]
 ```
 
+O usuário nunca chega direto à aplicação: ele acessa o gateway, que aplica a política do WAF. O que passa pelas regras segue para o `LiberacaoCredito`. A linha pontilhada é o caminho barrado: quem cai numa regra, como o IP bloqueado no vídeo, recebe o erro HTTP 403.
+
 **Desligue o gateway** quando não estiver usando, de um dia para o outro. Há um vídeo extra mostrando como parar e reativar. "Ah, mas tem que ficar ligando e desligando…" Sim, leva pouco tempo e economiza bastante.
 
 ### Equilíbrio entre segurança e custo
@@ -698,6 +716,15 @@ Usando o Gateway de Aplicativo com WAF da Unidade 6, monta-se o primeiro nível 
 
 > **Nota do resumo:** no Application Gateway, a "integridade" corresponde às *health probes* (investigações de integridade). O gateway testa periodicamente cada servidor do pool e só manda tráfego para os que respondem. É isso que faz a redundância funcionar: se um cai, o outro assume.
 
+```mermaid
+flowchart LR
+    U[Usuário] --> G[Gateway de Aplicativo<br/>com WAF]
+    G --> A[LiberacaoCredito]
+    G --> B[LiberacaoCredito3]
+```
+
+O usuário acessa só o gateway, que reparte as requisições entre os dois servidores. Se um deles para de responder ao teste de integridade, o gateway manda todo o tráfego para o outro.
+
 **Lembrete:** se tudo está num único grupo de recursos e você o exclui, **perde tudo, inclusive os backups**.
 
 ### Escalabilidade
@@ -728,9 +755,9 @@ Boa parte da resiliência depende da **aplicação**: como ela lida com falhas, 
 
 É o plano que mostra, **passo a passo e em ordem**, como recolocar no ar um recurso, uma aplicação ou uma funcionalidade crítica, em caso de indisponibilidade total ou parcial. Ele inclui:
 
-- **tempos estimados**, **pessoas responsáveis** e **ações específicas**;
-- **ações de contingência** enquanto o sistema está fora: tarefas manuais temporárias, comunicação proativa com os usuários etc.;
-- **validação periódica**: revisar se os passos continuam válidos e **testar na prática**, num cenário controlado.
+- tempos estimados, pessoas responsáveis e ações específicas;
+- ações de contingência enquanto o sistema está fora: tarefas manuais temporárias, comunicação proativa com os usuários etc.;
+- validação periódica: revisar se os passos continuam válidos e **testar na prática**, num cenário controlado.
 
 Exemplo do material: não é preciso derrubar a `LiberacaoCredito` para testar o plano. Crie uma `LiberacaoCredito2` em paralelo e veja se ela sobe 100% seguindo o plano. Funciona como um **simulado de incêndio**: quando o problema for real, todos sabem o que fazer.
 
@@ -777,13 +804,15 @@ A videoaula revisa os pontos críticos da nuvem e apresenta o **tagueamento**, q
 - Em **19/07/2024**, servidores **Windows** com o Falcon instalado, em grandes empresas como companhias aéreas, mostraram a **tela azul**.
 - A Microsoft foi a primeira acionada, mas a análise mostrou que só caíam os servidores com o Falcon. A causa foi **um update malsucedido**.
 
-**Impacto:**
+**Impacto.** Os números são os que o material apresenta:
 
 | Item | Valor |
 |---|---|
 | Prejuízo estimado das empresas afetadas | **US$ 5 bilhões**, além do dano de imagem |
 | Perda da CrowdStrike em ações num só dia | **US$ 2 bilhões** |
 | Exemplos | American Airlines e Delta Airlines cancelaram voos |
+
+Fonte: Unidade 8, p. 4 (prejuízo das empresas, que o material chama de estimativa) e p. 5 (queda das ações e voos cancelados) — valores citados pelo material, sem cálculo.
 
 - O cliente final não quer saber que o erro foi da CrowdStrike: ele fica bravo com a **sua** empresa.
 - A correção veio por uma nova atualização do Falcon, que consertou só parte dos servidores. O resto teve de ser corrigido **à mão, servidor por servidor**, com equipes trabalhando em regime de emergência.
@@ -808,10 +837,10 @@ A proposta é deixar a imaginação fluir: mesmo sem saber implementar, **expres
 
 Não há como contratar uma garantia contra esse tipo de problema, mas existe a **ISO 27017**:
 
-- guia de **boas práticas de segurança na nuvem**, principalmente para os **dados em trânsito** nos recursos de nuvem;
-- aborda a existência de **backup** e a possibilidade de **restauração**, entre outros pontos;
+- guia de **boas práticas de segurança na nuvem**, principalmente para os dados em trânsito nos recursos de nuvem;
+- aborda a existência de backup e a possibilidade de restauração, entre outros pontos;
 - **não é obrigatória**: empresas que oferecem serviços na internet buscam a certificação para mostrar confiança ao mercado;
-- a certificação é feita por um **auditor certificado pela ISO**, com validação presencial.
+- a certificação é feita por um auditor certificado pela ISO, com validação presencial.
 
 A CrowdStrike **tinha** a ISO 27017. A norma é de segurança, não uma garantia de que nunca haverá falha.
 
@@ -837,7 +866,7 @@ Não. Ela comprova boas práticas de segurança na nuvem (dados em trânsito, ba
 
 ## Tudo na nuvem custa: as lições de custo
 
-As lições de custo espalhadas pelas 8 unidades, reunidas para revisão:
+As lições de custo espalhadas pelas 8 unidades, reunidas para revisão. A coluna "Unidade" diz onde cada lição aparece, e os valores em dólar são os das tabelas dessas seções:
 
 | Lição | Unidade |
 |---|---|
@@ -861,6 +890,8 @@ As lições de custo espalhadas pelas 8 unidades, reunidas para revisão:
 | Ficar fora do ar também custa (US$ 5 bilhões no caso CrowdStrike) | 8 |
 | Tags permitem separar a fatura por projeto e ambiente (Nota do resumo) | 8 |
 
+Fonte: as seções de cada unidade neste resumo, que citam a página de origem de cada valor (Unidade 3, pp. 11–13 e 24; Unidade 8, p. 4).
+
 ---
 
 ## Glossário
@@ -871,7 +902,7 @@ As lições de custo espalhadas pelas 8 unidades, reunidas para revisão:
 | **Alta disponibilidade** | Conjunto de redundância, escalabilidade, resiliência, backup/restore e plano de DR | 7 |
 | **Aplicativo de Funções** | FaaS do Azure: agrupador de funções disparadas por gatilhos | 4 |
 | **Aplicativo Web** | PaaS do Azure para publicar aplicações (Node, Python, PHP, .NET) sem gerenciar VM | 4 |
-| **Arm64 / x64** | Arquiteturas de processador; Arm64 é mais econômica, mas exige aplicação compatível | 3 |
+| **Arm64 / x64** | Arquiteturas de processador; Arm64 costuma ser mais barata na nuvem, mas exige aplicação compatível | 3 |
 | **Backup / restore** | Cópia de segurança dos dados e sua recuperação | 4, 7 |
 | **Balanceador de carga** | Distribui os usuários entre várias VMs, mandando cada um para a menos ocupada | 3, 6 |
 | **Disaster recovery** | Plano passo a passo, com tempos e responsáveis, para recuperar recursos após uma falha | 3, 7, 8 |
