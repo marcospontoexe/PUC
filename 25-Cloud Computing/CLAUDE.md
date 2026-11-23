@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Visão geral
 
-Pasta do repositório `PUC` (github.com/marcospontoexe/PUC) com o material da disciplina **Cloud Computing** (PUCPR EAD). Há os PDFs das 8 unidades, o resumo de estudo [resumo.md](resumo.md) e a pasta [atividade forrmativa/](atividade%20forrmativa/) (o nome tem "rr" mesmo). Nela, cada atividade é um `.md` com o enunciado em "# Proposta" e a resposta em "# Solução". Não há código, build nem testes. Escrever sempre em pt-BR. O estado da sessão fica em [CONTEXTO.md](CONTEXTO.md).
+Pasta do repositório `PUC` (github.com/marcospontoexe/PUC) com o material da disciplina **Cloud Computing** (PUCPR EAD). Há os PDFs das 8 unidades, o resumo de estudo [resumo.md](resumo.md) e a pasta [atividade forrmativa/](atividade%20forrmativa/) (o nome tem "rr" mesmo). Nela, cada atividade é um `.md` com o enunciado em "# Proposta" e a resposta em "# Solução". A pasta [atividade_somativa_2/](atividade_somativa_2/) tem o enunciado da somativa 2 (`Orientação.pdf`) e a entrega: documento de justificativas, guia para montar o protótipo gratuito no portal, roteiro do vídeo de 3 minutos, o desenho da arquitetura (`arquitetura.html`, gravável em tela cheia, e `arquitetura.png`) e o script `criar_prototipo.sh`, para o Azure Cloud Shell. Não há código, build nem testes. Escrever sempre em pt-BR. O estado da sessão fica em [CONTEXTO.md](CONTEXTO.md).
 
 No [resumo.md](resumo.md), o que não está nos PDFs fica marcado como **Nota do resumo**. Mantenha essa marcação ao editar, para separar o conteúdo da disciplina dos complementos.
 
@@ -61,3 +61,21 @@ Da Unidade 3 em diante, tudo gira em torno de um **sistema web de liberação de
   - Unidade 3: os tamanhos que entram no gratuito são Standard_B1s e Standard_B2ats_v2, marcados como "serviços gratuitos qualificados".
   - Unidades 4 e 6: o Aplicativo Web, o gateway, o WAF e os IPs desses recursos não são gratuitos.
   - Unidade 8: as empresas afetadas pela CrowdStrike tiveram US$ 5 bilhões de prejuízo, e a própria CrowdStrike perdeu US$ 2 bilhões em ações num só dia.
+
+## Conta Azure do usuário (Azure for Students)
+
+Conferido em 23/11/2026:
+- **Regiões permitidas:** uma política da assinatura ("Allowed resource deployment regions") só permite cinco regiões: `chilecentral`, `italynorth`, `canadacentral`, `spaincentral` e `francecentral`. Brazil South e West US 2, as regiões do material, não estão entre elas.
+- **Tamanho de VM:** a Standard_B1s não existe em `chilecentral`. Lá, o tamanho gratuito disponível é a Standard_B2ats_v2.
+- **Banco gratuito:** a oferta gratuita do Banco de Dados SQL é recusada em `chilecentral` e funciona em `canadacentral`.
+- **Azure CLI:** a versão 2.93 está instalada neste Windows, com login pela conta da PUCPR. No PowerShell, chame o Python dele em vez do `az.cmd`, para evitar problemas de aspas. Um valor vazio se passa como `'""'`:
+
+```powershell
+# Chama o Azure CLI direto pelo Python que vem com ele
+$env:AZ_INSTALLER = "MSI"
+$py = "C:\Program Files\Microsoft SDKs\Azure\CLI2\python.exe"
+function az { & $py -IBm azure.cli @args }
+```
+
+- **SQL pela linha de comando:** o PowerShell 5.1 conecta ao banco sem instalar nada. Use `System.Data.SqlClient.SqlConnection`, com a propriedade `AccessToken` preenchida por `az account get-access-token --resource https://database.windows.net/` (login Entra ID). Leia o `.sql` com `[IO.File]::ReadAllText(..., [Text.Encoding]::UTF8)`, para não estragar os acentos. Se o banco serverless estiver pausado, a primeira conexão falha com "is not currently available" e o banco acorda. Espere uns 20 s e tente de novo.
+- **Protótipo da somativa 2:** está nos grupos `rg-matricula-pucpr` e `rg-matricula-backup`. O estado atual está no [CONTEXTO.md](CONTEXTO.md).

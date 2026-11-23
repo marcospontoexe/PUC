@@ -10,10 +10,9 @@ Pasta do repositório `PUC` (github.com/marcospontoexe/PUC) com o material da di
 - o resumo de estudo delas, [resumo.md](resumo.md);
 - a base da Unidade 5, [HeatingSystem.csv](HeatingSystem.csv);
 - [atividade_formativa_1/](atividade_formativa_1/), com o exemplo de sistema especialista da Unidade 3 e a planilha que serve de base de conhecimento;
-- [Atividade_somativa_1/](Atividade_somativa_1/), com o enunciado da somativa da Unidade 4 e a solução (sistema especialista para um motor de indução trifásico);
-- [instructions/](instructions/), com o post do LinkedIn sobre essa somativa, em inglês, e a imagem dele.
+- [instructions/](instructions/), com o post do LinkedIn sobre a somativa da Unidade 4, em inglês, e a imagem dele.
 
-Não há build. Os únicos testes são os da somativa da Unidade 4 (ver "Somativa da Unidade 4" abaixo). Escreva sempre em pt-BR. O estado da sessão fica em [CONTEXTO.md](CONTEXTO.md).
+As duas somativas, com enunciado, solução e relatório, foram transferidas em 2026-11-23 para o repositório `IA` (seção "Somativas" abaixo). Não há build nem testes nesta pasta. Os testes das somativas ficam nos projetos de lá. Escreva sempre em pt-BR. O estado da sessão fica em [CONTEXTO.md](CONTEXTO.md).
 
 No resumo, o que não está nos PDFs fica marcado como **Nota do resumo**, e cada unidade termina com perguntas "Para fixar" de resposta escondida (`<details>`). Os códigos do resumo também são notas, escritos para ele e testados. A árvore usa o HeatingSystem.csv real, e o script de OpenCV foi testado com uma imagem sintética, porque as imagens da disciplina não estão na pasta. Mantenha esse padrão ao editar e teste de novo qualquer código que mudar.
 
@@ -25,16 +24,16 @@ Desde a revisão de 2026-11-22, feita com a skill criar-doc, o resumo também te
 
 Os diagramas Mermaid passaram no parser oficial (mermaid 11.4.1 com jsdom, no Node, instalados só no scratchpad). A pré-visualização do VS Code só desenha Mermaid com uma extensão; o GitHub desenha sem nada.
 
-Só o enunciado da somativa da Unidade 4 está na pasta. Para as outras atividades, o enunciado tem de vir do usuário. Pelos PDFs, as atividades são estas:
+Os enunciados das duas somativas estão junto das soluções, no repositório `IA`. Para as formativas, o enunciado tem de vir do usuário. Pelos PDFs, as atividades são estas:
 
 | Unidade | Tipo | O que se sabe |
 |---|---|---|
 | 3 | formativa | SE em Python com a base de conhecimento num arquivo à parte (p. 8). O material está em [atividade_formativa_1/](atividade_formativa_1/), mas o enunciado não |
-| 4 | somativa | SE para diagnóstico e manutenção de um equipamento industrial, com pelo menos 6 sintomas e 3 diagnósticos. Enunciado em [Atividade_somativa_1/instruções.md](Atividade_somativa_1/instru%C3%A7%C3%B5es.md). Feita em 2026-11-04, com o relatório em [Atividade_somativa_1/relatorio.md](Atividade_somativa_1/relatorio.md) |
+| 4 | somativa | SE para diagnóstico e manutenção de um equipamento industrial, com pelo menos 6 sintomas e 3 diagnósticos. Feita em 2026-11-04; hoje em [IA/sistemas especialistas/diagnostico-motor-inducao/](../../IA/sistemas%20especialistas/diagnostico-motor-inducao/) |
 | 5 | formativa | Árvore de decisão no RapidMiner com a base [HeatingSystem.csv](HeatingSystem.csv). A montagem do processo só aparece na videoaula (p. 10) |
 | 6 | formativa | Nada além do convite (p. 9) |
 | 7 | formativa | Nada além do convite (p. 13) |
-| 8 | somativa | Projeto integrado de IA e processamento de imagens na manutenção industrial, com OpenCV (ver a última seção) |
+| 8 | somativa | Projeto integrado de IA e processamento de imagens na manutenção industrial, com OpenCV (ver a última seção). O enunciado da somativa 2 não diz a unidade, mas o tema bate; ele é mais estreito que as diretrizes do PDF: um código com 3 ou mais técnicas da Unidade 6 em sequência e um relatório técnico. Feita em 2026-11-22; hoje em [IA/visão computacional/deteccao-trincas-disco-freio/](../../IA/vis%C3%A3o%20computacional/deteccao-trincas-disco-freio/) |
 
 ## Como ler os PDFs
 
@@ -91,22 +90,22 @@ python -c "import pypdf,sys; open(sys.argv[2],'w',encoding='utf-8').write('\n===
 - Para refazer a árvore em Python, use o `DecisionTreeClassifier` com `max_depth` (Maximal Depth), `min_samples_leaf` (Minimal Leaf Size) e `min_impurity_decrease` (parecido com Minimal Gain). O critério padrão do RapidMiner é `gain_ratio`, que o scikit-learn não tem, então as árvores podem não bater exatamente.
 - O RapidMiner foi comprado pela Altair e hoje se chama Altair AI Studio. O link de download da p. 3 pode não funcionar mais.
 
-### Somativa da Unidade 4 ([Atividade_somativa_1/](Atividade_somativa_1/))
+### Somativas (no repositório IA)
 
-- SE para um motor de indução trifásico de 30 kW que aciona uma bomba centrífuga. O equipamento foi escolhido pelo Claude, porque o usuário não indicou nenhum.
-- A base de conhecimento fica em [base_conhecimento.json](Atividade_somativa_1/base_conhecimento.json): 12 entradas, 13 sintomas, 7 diagnósticos, 9 ações e 19 regras. A negação nas regras é escrita `"NAO S03"`.
-- [sistema_especialista.py](Atividade_somativa_1/sistema_especialista.py) faz encadeamento para frente com lógica de três valores e lista hipóteses quando faltam dados. Só usa a biblioteca padrão e roda nos dois Pythons e num kernel IPython, como o do Spyder.
-- [testes.py](Atividade_somativa_1/testes.py) roda 13 casos e 3 verificações de validação, e confere se todas as regras disparam. Termina com código 1 se algo falhar.
-- O [relatorio.md](Atividade_somativa_1/relatorio.md) reproduz as tabelas da base (seção 3), os resultados dos testes (seção 6) e a saída de `python sistema_especialista.py leitura_exemplo.json`, que precisa ser idêntica. Se a base ou o código mudarem, rode os dois comandos de novo e atualize o relatório.
-- O [relatorio.docx](Atividade_somativa_1/relatorio.docx) é a versão de entrega, gerada do relatorio.md em 2026-11-07 com o `python-docx`.
-  - Ele acrescenta o nome do aluno, Marcos Daniel Santana (tirado do perfil.pdf do LinkedIn), abaixo do título e no rodapé.
-  - O diagrama Mermaid foi redesenhado como imagem com o matplotlib, porque o Word não desenha Mermaid.
-  - Na tabela de arquivos, "relatorio.md" foi trocado por "relatorio.docx".
-  - O conversor ficou só no scratchpad daquela sessão. Se o .md mudar, o .docx precisa ser gerado de novo.
-  - Não há pandoc nem LibreOffice. Para conferir o visual, exporte para PDF com o Word 2013 instalado (COM, `SaveAs2(<pdf>, 17)`) e gere imagens com o `pdftoppm`.
-- Origem dos limites: S01 e S02 vêm da ISO 10816-3, S11 da NEMA MG 1 e S13 da IEEE 43. S08 e S09 foram adotados (o S09 parte dos 155 °C da classe F, IEC 60085). S03 e S12 são regras práticas, e S10 é a corrente de placa.
-- A frase "Três limites não vêm de norma: os de S08, S09 e S12", na seção 2 do relatório e do .docx, está imprecisa, porque S03 e S10 também não vêm de norma. Ela não foi corrigida, para não mexer no que já pode ter sido entregue, e o usuário foi avisado.
-- Para ver a saída com acentos e Ω, redirecione pelo `cmd`, porque o script grava em UTF-8: `cmd /c "python testes.py > <scratchpad>\saida.txt"`. O redirecionamento do PowerShell estraga os caracteres.
+As soluções foram transferidas em 2026-11-23 para o repositório `IA` (github.com/marcospontoexe/IA), com novos nomes. No mesmo dia, a pedido do usuário, viraram projetos de portfólio:
+
+- O `relatorio.md` virou `README.md`, reescrito sem menções a curso, atividade, unidade ou enunciado.
+- O `instruções.md` (enunciado) e o `relatorio.docx` (versão de entrega) foram apagados. O conteúdo dos enunciados continua resumido no [resumo.md](resumo.md), nas Unidades 4 e 8.
+
+Cada projeto tem o próprio `CLAUDE.md`, com arquivos, comandos, decisões e como manter o README sincronizado com o código.
+
+| Antes | Agora | O que é |
+|---|---|---|
+| `Atividade_somativa_1` | [IA/sistemas especialistas/diagnostico-motor-inducao/](../../IA/sistemas%20especialistas/diagnostico-motor-inducao/) | Somativa da Unidade 4: sistema especialista para um motor de indução trifásico |
+| `Atividade_somativa_2` | [IA/visão computacional/deteccao-trincas-disco-freio/](../../IA/vis%C3%A3o%20computacional/deteccao-trincas-disco-freio/) | Somativa 2: detecção de trincas num disco de freio com OpenCV |
+
+- O [resumo.md](resumo.md) e o [post do LinkedIn](instructions/post-linkedin-motor.md) apontam para os endereços novos no GitHub, que só funcionam depois que o repositório `IA` for enviado.
+- O post do LinkedIn tinha o endereço antigo, no repositório PUC, no próprio texto. Se ele já tiver sido publicado, o link do post quebra quando a remoção da pasta for enviada ao GitHub.
 
 ### Ainda fora da pasta
 
@@ -160,7 +159,7 @@ A disciplina usa o Spyder pelo Anaconda (Unidade 3, p. 2). O "python 3.1 (ou sup
 
 ## Atividade somativa da Unidade 8
 
-O PDF não traz o enunciado, só estas diretrizes (pp. 7–9):
+O PDF não traz o enunciado. O da somativa 2, hoje em [IA/visão computacional/deteccao-trincas-disco-freio/](../../IA/vis%C3%A3o%20computacional/deteccao-trincas-disco-freio/), provavelmente é desta atividade. O PDF só traz estas diretrizes (pp. 7–9):
 
 - O tema é IA e processamento de imagens na **manutenção industrial**. Primeiro, liste as etapas do projeto e defina o escopo de cada componente.
 - Implemente integrando técnicas de todo o curso, não só desta disciplina.

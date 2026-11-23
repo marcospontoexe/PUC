@@ -6,7 +6,7 @@ Como ler este resumo:
 
 - Cada unidade termina com perguntas de fixação. A resposta fica escondida: tente responder antes de abrir.
 - Os trechos marcados com **Nota do resumo** não estão nos PDFs. São complementos que explicam o que o material só cita, dão um exemplo numérico ou ligam uma unidade à outra.
-- Os códigos também são complementos, escritos para este resumo e testados. Três arquivos de trabalho estão na pasta, e o resumo usa todos: o exemplo de sistema especialista da Unidade 3, a base [HeatingSystem.csv](HeatingSystem.csv) da Unidade 5 e a solução da somativa da Unidade 4. Os scripts de OpenCV da Unidade 6 e as imagens da disciplina não estão, então o código dessa unidade foi testado com uma imagem sintética.
+- Os códigos também são complementos, escritos para este resumo e testados. O resumo usa quatro materiais de trabalho. Dois estão na pasta: o exemplo de sistema especialista da Unidade 3 e a base [HeatingSystem.csv](HeatingSystem.csv) da Unidade 5. Os outros dois são as soluções das somativas (Unidade 4 e processamento de imagens), que ficam no repositório [IA](https://github.com/marcospontoexe/IA). Os scripts de OpenCV da Unidade 6 e as imagens da disciplina não estão, então o código dessa unidade foi testado com uma imagem sintética.
 - As videoaulas não fazem parte dos PDFs. Quando um tema só aparece nelas, o resumo avisa.
 
 ## Índice
@@ -623,7 +623,7 @@ A saída é `76.7` e `10.0`. No segundo caso, a qualidade 9 é totalmente "alta"
 
 ### Atividade somativa
 
-O enunciado está em [Atividade_somativa_1/instruções.md](Atividade_somativa_1/instru%C3%A7%C3%B5es.md). Ele pede um sistema especialista para **diagnóstico e manutenção de um equipamento industrial**, como um robô, um motor elétrico ou um sensor:
+O enunciado pede um sistema especialista para **diagnóstico e manutenção de um equipamento industrial**, como um robô, um motor elétrico ou um sensor:
 
 1. escolher o equipamento;
 2. definir pelo menos **seis sintomas** ou indicadores de desempenho;
@@ -638,12 +638,12 @@ O enunciado está em [Atividade_somativa_1/instruções.md](Atividade_somativa_1
 >
 > Com seis sintomas, uma tabela com todas as combinações teria 64 linhas, então o formato de regras da impressora escala melhor.
 
-A solução está em [Atividade_somativa_1/](Atividade_somativa_1/), com o relatório em [relatorio.md](Atividade_somativa_1/relatorio.md). O equipamento é um motor de indução trifásico de 30 kW que aciona uma bomba centrífuga. A solução segue o formato da impressora, com as regras num arquivo à parte:
+A solução está no repositório IA, em [sistemas especialistas/diagnostico-motor-inducao](https://github.com/marcospontoexe/IA/tree/main/sistemas%20especialistas/diagnostico-motor-inducao), com a documentação no [README.md](https://github.com/marcospontoexe/IA/blob/main/sistemas%20especialistas/diagnostico-motor-inducao/README.md). O equipamento é um motor de indução trifásico de 30 kW que aciona uma bomba centrífuga. A solução segue o formato da impressora, com as regras num arquivo à parte:
 
-- A base, [base_conhecimento.json](Atividade_somativa_1/base_conhecimento.json), tem 13 sintomas, 7 diagnósticos, 9 ações de manutenção e 19 regras. Alguns limites dos sintomas vêm de normas técnicas; os outros são regras práticas ou valores adotados no trabalho. A base registra a origem de cada um.
-- O motor de inferência, em [sistema_especialista.py](Atividade_somativa_1/sistema_especialista.py), faz encadeamento para frente e aceita leituras desconhecidas. Quando falta um dado, ele lista as hipóteses e diz o que medir, e cada conclusão vem com a regra que a gerou.
+- A base, [base_conhecimento.json](https://github.com/marcospontoexe/IA/blob/main/sistemas%20especialistas/diagnostico-motor-inducao/base_conhecimento.json), tem 13 sintomas, 7 diagnósticos, 9 ações de manutenção e 19 regras. Alguns limites dos sintomas vêm de normas técnicas; os outros são regras práticas ou valores adotados no trabalho. A base registra a origem de cada um.
+- O motor de inferência, em [sistema_especialista.py](https://github.com/marcospontoexe/IA/blob/main/sistemas%20especialistas/diagnostico-motor-inducao/sistema_especialista.py), faz encadeamento para frente e aceita leituras desconhecidas. Quando falta um dado, ele lista as hipóteses e diz o que medir, e cada conclusão vem com a regra que a gerou.
 - Uma das ações, a **A9**, recomenda ao operador parar o motor assim que possível quando a vibração radial passa de 4,5 mm/s, o início da zona D da norma ISO 10816-3, em que a vibração já pode causar dano. A Unidade 7 volta a ela.
-- O [testes.py](Atividade_somativa_1/testes.py) roda 13 casos de diagnóstico e 3 verificações da base e das leituras, e todos passam.
+- O [testes.py](https://github.com/marcospontoexe/IA/blob/main/sistemas%20especialistas/diagnostico-motor-inducao/testes.py) roda 13 casos de diagnóstico e 3 verificações da base e das leituras, e todos passam.
 
 Os números vêm da contagem das seções do JSON e da saída de `python testes.py` ("13 de 13 passaram"), conferidas em 2026-11-22.
 
@@ -1067,6 +1067,8 @@ O teste usou uma imagem sintética: uma peça escura numa esteira clara, com 6 %
 
 Com os parâmetros do script, o HOG sempre devolve 3.780 valores para uma janela de 64 × 128 pixels. A conta é esta: com células de 8 × 8, a janela tem 8 × 16 células; os blocos de 2 × 2 células, deslocados uma célula por vez, dão 7 × 15 = 105 posições; cada bloco tem 4 células com 9 direções, então 105 × 4 × 9 = 3.780.
 
+A somativa de processamento de imagens aplica várias dessas técnicas em sequência a uma foto real, a de um disco de freio trincado. O relatório dela descreve cada técnica da unidade e explica por que umas foram usadas e outras não (ver a [somativa na Unidade 8](#atividade-somativa-pp-79)).
+
 ### Para fixar
 
 <details>
@@ -1221,7 +1223,7 @@ As boas práticas do PDF são:
 
 ### As metodologias em detalhe
 
-> **Nota do resumo:** esta seção inteira é complemento. O PDF não detalha as metodologias e não cita o MLOps. Para comparar as quatro, os exemplos usam o mesmo projeto: sensores IoT de vibração e temperatura nos motores de uma fábrica, com IA para avisar a manutenção antes da falha. É a continuação natural da [somativa da Unidade 4](Atividade_somativa_1/relatorio.md), em que o sistema especialista do motor vira uma peça de um sistema conectado. Os limites de vibração vêm da base da somativa; os tempos e as quantidades dos exemplos são ilustrativos.
+> **Nota do resumo:** esta seção inteira é complemento. O PDF não detalha as metodologias e não cita o MLOps. Para comparar as quatro, os exemplos usam o mesmo projeto: sensores IoT de vibração e temperatura nos motores de uma fábrica, com IA para avisar a manutenção antes da falha. É a continuação natural da [somativa da Unidade 4](https://github.com/marcospontoexe/IA/blob/main/sistemas%20especialistas/diagnostico-motor-inducao/README.md), em que o sistema especialista do motor vira uma peça de um sistema conectado. Os limites de vibração vêm da base da somativa; os tempos e as quantidades dos exemplos são ilustrativos.
 
 #### Ágil
 
@@ -1274,7 +1276,7 @@ Uma **matriz de rastreabilidade** liga cada requisito ao teste que o comprova. O
 | Usuário | "O motor deve ser desligado quando a vibração indicar risco de dano" | Aceitação: com o cliente, simular vibração alta numa bancada e ver o motor parar |
 | Sistema | "Desligar em até 2 s depois de 3 leituras seguidas acima de 4,5 mm/s, e nunca por uma leitura isolada" | Sistema: injetar sequências de leituras e medir o tempo até o desligamento |
 | Arquitetura | Sensor → gateway → relé que comanda o contator | Integração: cortar a comunicação no meio e conferir que o sistema vai para um estado seguro |
-| Módulo | Função que conta leituras seguidas acima do limite | Unidade: casos com 2, 3 e 4 leituras, no estilo do [testes.py](Atividade_somativa_1/testes.py) da somativa |
+| Módulo | Função que conta leituras seguidas acima do limite | Unidade: casos com 2, 3 e 4 leituras, no estilo do [testes.py](https://github.com/marcospontoexe/IA/blob/main/sistemas%20especialistas/diagnostico-motor-inducao/testes.py) da somativa |
 
 **Limites.** Mudar um requisito no meio do projeto custa caro, porque a mudança desce e sobe o V inteiro. Além disso, o produto só aparece funcionando no fim.
 
@@ -1304,7 +1306,7 @@ O desempenho costuma ser medido pelas quatro **métricas DORA**: quantas vezes s
 3. O firmware aprovado vai por atualização remota (OTA) para 5 % dos sensores primeiro. Essa liberação parcial se chama **implantação canário**.
 4. Se a taxa de erros desses sensores subir, a atualização é desfeita sozinha. Se não subir, segue para o resto da frota.
 
-A somativa da Unidade 4 já está pronta para CI. O [testes.py](Atividade_somativa_1/testes.py) termina com código 1 quando algum caso falha, que é o sinal que um serviço como o GitHub Actions usa para barrar a mudança. Se alguém editar uma regra do [base_conhecimento.json](Atividade_somativa_1/base_conhecimento.json) e quebrar um diagnóstico, o pipeline avisa antes de a mudança ser aceita.
+A somativa da Unidade 4 já está pronta para CI. O [testes.py](https://github.com/marcospontoexe/IA/blob/main/sistemas%20especialistas/diagnostico-motor-inducao/testes.py) termina com código 1 quando algum caso falha, que é o sinal que um serviço como o GitHub Actions usa para barrar a mudança. Se alguém editar uma regra do [base_conhecimento.json](https://github.com/marcospontoexe/IA/blob/main/sistemas%20especialistas/diagnostico-motor-inducao/base_conhecimento.json) e quebrar um diagnóstico, o pipeline avisa antes de a mudança ser aceita.
 
 **Limites.** DevOps é mais cultura do que ferramenta. Um servidor de CI sem testes automáticos e sem as equipes trabalhando juntas não muda nada. Em IoT, uma atualização com erro pode derrubar milhares de dispositivos, por isso a liberação gradual e a reversão automática são obrigatórias.
 
@@ -1339,7 +1341,7 @@ O Google descreve três níveis de maturidade:
 4. **Disparar o retreino:** se essa fração cair abaixo de um limite combinado, ou se crescer o número de aquecedores fora da faixa de anos, o pipeline treina uma v2.
 5. **Promover com cuidado:** a v2 só substitui a v1 se for melhor num mesmo conjunto de teste fixo (o modelo campeão contra o desafiante), e fica registro de tudo para poder voltar atrás.
 
-As regras do sistema especialista da somativa não aprendem com dados, então não mudam sozinhas. Se a realidade mudar, como na troca dos motores por outros que pedem outros limites, quem corrige as regras é um especialista, editando o JSON. Para isso, o DevOps basta: versionar o arquivo e rodar o [testes.py](Atividade_somativa_1/testes.py) a cada mudança. O MLOps entra quando um modelo treinado substitui ou complementa as regras.
+As regras do sistema especialista da somativa não aprendem com dados, então não mudam sozinhas. Se a realidade mudar, como na troca dos motores por outros que pedem outros limites, quem corrige as regras é um especialista, editando o JSON. Para isso, o DevOps basta: versionar o arquivo e rodar o [testes.py](https://github.com/marcospontoexe/IA/blob/main/sistemas%20especialistas/diagnostico-motor-inducao/testes.py) a cada mudança. O MLOps entra quando um modelo treinado substitui ou complementa as regras.
 
 #### Comparação e como combinar
 
@@ -1512,7 +1514,14 @@ Os casos de uso citados são **saúde personalizada** (modelos treinados nos dis
 
 ### Atividade somativa (pp. 7–9)
 
-O enunciado desta somativa não está na pasta: a pasta `Atividade_somativa_1` é a da Unidade 4. O PDF traz só estas diretrizes:
+O PDF não traz o enunciado, só as diretrizes abaixo. O enunciado da somativa de processamento de imagens não diz a que unidade pertence, mas o tema é o mesmo: falhas em manutenção industrial, vistas por imagens. Ele é mais estreito que as diretrizes e pede quatro coisas:
+
+- um único código em Python que aplique em sequência três ou mais técnicas da Unidade 6, cada uma sobre a imagem gerada pela anterior;
+- a foto de um equipamento ou ferramenta com falha, como uma trinca ou desgaste;
+- a gravação de todas as imagens, da original à final;
+- um relatório técnico com introdução, descrição das técnicas da Unidade 6, explicação do código e análise dos resultados.
+
+As diretrizes do PDF são estas:
 
 1. **Definir o projeto:** listar todas as etapas necessárias, com aspectos de IA e de processamento de imagens, no contexto da **manutenção industrial**. Definir um escopo claro, com as metas e os requisitos de cada componente.
 2. **Implementar:** integrar técnicas aprendidas ao longo de todo o curso, não só nesta disciplina. Testar e validar cada componente separadamente antes da integração final.
@@ -1529,6 +1538,14 @@ O enunciado desta somativa não está na pasta: a pasta `Atividade_somativa_1` �
 > ```
 >
 > Pela Unidade 2, cabe perguntar: as câmeras filmam operadores? As imagens de treino cobrem todos os turnos, iluminações e fornecedores, ou o modelo vai errar mais com alguns deles?
+
+A solução desse enunciado está no repositório IA, em [visão computacional/deteccao-trincas-disco-freio](https://github.com/marcospontoexe/IA/tree/main/vis%C3%A3o%20computacional/deteccao-trincas-disco-freio), com a documentação no [README.md](https://github.com/marcospontoexe/IA/blob/main/vis%C3%A3o%20computacional/deteccao-trincas-disco-freio/README.md). O código [deteccao_trincas.py](https://github.com/marcospontoexe/IA/blob/main/vis%C3%A3o%20computacional/deteccao-trincas-disco-freio/deteccao_trincas.py) analisa a foto de um disco de freio com trincas térmicas, tirada do Wikimedia Commons:
+
+- A ideia central é a direção das linhas. O código "desenrola" a pista do disco numa faixa retangular, com uma transformação geométrica. Na faixa, as trincas, que são radiais, viram linhas horizontais, e os riscos de desgaste, que são circulares, viram linhas verticais. Um Sobel de segunda ordem numa direção só realça as trincas e ignora os riscos, mesmo onde os dois se cruzam.
+- A sequência tem 9 etapas: escala de cinza, equalização, filtro gaussiano, pista desenrolada, filtro de média ao longo do raio, Sobel, limiarização, classificação das manchas por forma e resultado de volta na foto. A elipse do disco vem de uma limiarização de Otsu.
+- Na foto, o código marcou 81 trincas e reprovou o disco na triagem. Um teste com um disco sintético confere que ele acha as 8 trincas desenhadas, sem confundi-las com os riscos.
+
+Os números vêm da saída de `python deteccao_trincas.py` e de `python deteccao_trincas.py --teste`, conferidas em 2026-11-22. O enunciado não pede a discussão ética das diretrizes, e o relatório não a inclui.
 
 ### Para fixar
 

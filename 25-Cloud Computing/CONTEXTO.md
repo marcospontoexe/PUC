@@ -1,8 +1,8 @@
 # CONTEXTO DA SESSÃO
 
-- **Última atualização:** 2026-11-22 20:03
+- **Última atualização:** 2026-11-23 (depois da criação da tabela)
 - **Sessão nº:** 4
-- **Status geral:** pronto para revisão
+- **Status geral:** em andamento (somativa 2: protótipo e tabela criados; faltam custo e vídeo)
 
 ## 1. Objetivo da tarefa
 Estudar a disciplina Cloud Computing (PUCPR EAD). O usuário quer **aprender** o conteúdo, então o material de apoio é um resumo detalhado das 8 unidades em PDF.
@@ -23,11 +23,27 @@ Estudar a disciplina Cloud Computing (PUCPR EAD). O usuário quer **aprender** o
   - cada diagrama ganhou uma explicação de como lê-lo, e a Unidade 7 ganhou um diagrama do gateway com dois servidores;
   - tabelas de preço e do caso CrowdStrike ganharam linha `Fonte:` com a página, e as diferenças de preço têm a conta;
   - correções: preços por região estão na p. 11 (e não pp. 11–13), "quase o dobro" é na verdade cerca de 62% a mais, o banco do diagrama da p. 5 é "SQL Data Warehouse", "robusto" trocado por palavras concretas, comandos da Nota da Unidade 4 com IP de exemplo copiável.
+- Sessão 4: preparada a entrega da [Atividade Somativa 2](atividade_somativa_2/Orientação.pdf) (sistema de matrícula PUCPR; vídeo de no máximo 3 min só com recursos gratuitos):
+  - [documento_justificativas.md](atividade_somativa_2/documento_justificativas.md): os 5 tópicos pedidos, com fontes nas Unidades 2 a 8; faltam o custo real e o link do vídeo (seções 7 e 8);
+  - [guia_passo_a_passo.md](atividade_somativa_2/guia_passo_a_passo.md): 15 passos no portal para montar o protótipo gratuito (VNet, NSG, VM base → imagem 1.0.0 na galeria → VMSS, SQL oferta gratuita, política WAF sem gateway, alertas, orçamento);
+  - [roteiro_video.md](atividade_somativa_2/roteiro_video.md): 12 trechos, 443 palavras (~2:57), cobrindo os 15 pontos que o usuário pediu;
+  - [arquitetura.html](atividade_somativa_2/arquitetura.html) e [arquitetura.png](atividade_somativa_2/arquitetura.png): desenho (azul = criado no protótipo; tracejado = pago, só produção);
+  - [criar_prototipo.sh](atividade_somativa_2/criar_prototipo.sh): script para o Cloud Shell (sintaxe conferida com `bash -n`), já com as correções descobertas na criação real.
+- Sessão 4: **protótipo criado no Azure** pelo Claude, com o Azure CLI instalado localmente (o usuário autorizou e fez login com código). Recursos, todos com tags `projeto=matricula` e `ambiente=prototipo`:
+  - `rg-matricula-pucpr` (Chile Central): `vnet-matricula`/`snet-web`, `nsg-web` (regras `Permitir-HTTP-da-VNet` 100 e `Negar-SSH-Internet` 110), `vmss-matricula-web` (Flexible, Standard_B2ats_v2, 1 instância `vmss-matricula-web_6e0097fb`, IP 10.0.1.5, site respondendo HTTP 200), `autoescala-matricula` (1–2, CPU >70%/<30%, e-mail), `wafpol-matricula` (Detecção, regra `BloquearIpSuspeito`), `ag-matricula-plantao`, `alerta-vmss-desalocado`;
+  - servidor `sql-matricula-f46844` em **Canadá Central** com `sqldb-matricula` na oferta gratuita (AutoPause, GP_S_Gen5_2, backup local, retenção de 7 dias), login só Entra ID, firewall `ip-administrador` com o IP do usuário;
+  - `rg-matricula-backup`: galeria `galmatricula`, definição `img-matricula-web` (Specialized, **TrustedLaunch**), versão 1.0.0;
+  - orçamento `orcamento-matricula` (US$ 5/mês, e-mail a 50% e 100%) na assinatura;
+  - VM base `vm-matricula-base` excluída depois de conferir a instância; 0 IPs públicos, balanceadores e gateways.
+- Sessão 4: desenho, documento, roteiro, guia e script atualizados com o que foi criado de fato (regiões, B2ats_v2, banco no Canadá, sem regra de rede virtual).
+- Sessão 4: a pedido do usuário, o Claude criou a tabela `dbo.matriculas` no `sqldb-matricula` pelo PowerShell, com login Entra ID (método no [CLAUDE.md](CLAUDE.md#conta-azure-do-usuário-azure-for-students)), usando o script do passo 10 do [guia](atividade_somativa_2/guia_passo_a_passo.md) em versão que pode ser repetida. O `SELECT` devolveu as 2 linhas esperadas: Ana Souza com "Gerar contrato" e Bruno Lima com "Aguardando validação". Uma segunda execução não duplicou nada, e o banco continua com `useFreeLimit: true`. O guia, o roteiro (aba 3) e o documento (seção 7) agora dizem que a tabela já existe e que, para o vídeo, basta rodar só o `SELECT`.
 
 ## 3. Em andamento 🔧
-- nenhum
+- Somativa 2: protótipo e tabela criados (ver seção 2). Falta o usuário conferir o custo no dia seguinte, gravar e publicar o vídeo.
 
 ## 4. Próximos passos (planejado) 📋
+- Somativa 2: preencher no [documento](atividade_somativa_2/documento_justificativas.md) o custo real (seção 7) e o link do vídeo (seção 8), e juntar com o documento da semana 3, se o usuário enviar.
+- Somativa 2, depois da gravação: escalar o VMSS para 0 instâncias (dimensionamento manual) para não gastar horas de VM; depois da nota, excluir `rg-matricula-pucpr`, `rg-matricula-backup` e o orçamento `orcamento-matricula`.
 - Aguardar a revisão do usuário sobre o [resumo.md](resumo.md), a solução da [atividade 1](atividade%20forrmativa/atividade_1.md) e o gabarito do questionário.
 - Se o usuário quiser o gabarito dentro do [questionario.docx](questionario.docx), refazer a edição: a cópia respondida ficou no scratchpad da sessão 3, que não persiste.
 - Se o usuário trocar mais PDFs por versões completas, reler as imagens e atualizar o resumo.
@@ -52,11 +68,14 @@ Estudar a disciplina Cloud Computing (PUCPR EAD). O usuário quer **aprender** o
 - O `git` não está no PATH; o usuário commita pelo GitHub Desktop.
 
 ## 7. Bloqueios e pendências ⚠️
-- nenhum
+- Somativa 2: a oferta gratuita do SQL foi confirmada pelo próprio Azure (`useFreeLimit: true`). As cotas de VM e disco (750 h de B2ats_v2, 2 discos P6) vêm do conhecimento do Claude, sem conferência na web; confirmar pela Análise de custo no dia seguinte (o único custo esperado são centavos do armazenamento da imagem 1.0.0).
+- Somativa 2: a atividade pede para revisar "o documento elaborado na semana 3", que não está no repositório; o documento de justificativas foi escrito do zero. Perguntar ao usuário se ele tem esse arquivo para juntar os dois.
+- Somativa 2: preencher no documento o custo real (Análise de custo, com até 24 h de atraso) e o link do vídeo.
 
 ## 8. Comandos úteis
 - Extrair o texto de um PDF: veja o comando `pypdf` em [CLAUDE.md](CLAUDE.md#como-ler-os-pdfs).
 - Infográfico com letra miúda: extrair a imagem embutida com `pypdf` (`page.images`), recortar e ampliar com o PIL (detalhes em [CLAUDE.md](CLAUDE.md#como-ler-os-pdfs)).
+- Azure CLI no PowerShell: veja o bloco em [CLAUDE.md](CLAUDE.md#conta-azure-do-usuário-azure-for-students). Conferir o site na instância: `az vm run-command invoke -g rg-matricula-pucpr -n vmss-matricula-web_6e0097fb --command-id RunShellScript --scripts "hostname -I; systemctl is-active matricula.service"`.
 
 ## 9. Como retomar
-Leia este arquivo e o [CLAUDE.md](CLAUDE.md). Depois, pergunte ao usuário o que achou do [resumo.md](resumo.md), da [atividade 1](atividade%20forrmativa/atividade_1.md) e do gabarito do questionário, e siga a seção 4.
+Leia este arquivo e o [CLAUDE.md](CLAUDE.md). Depois, pergunte ao usuário o que achou do [resumo.md](resumo.md), da [atividade 1](atividade%20forrmativa/atividade_1.md) e do gabarito do questionário, e siga a seção 4. Se o assunto for a Atividade Somativa 2, leia antes os arquivos da pasta [atividade_somativa_2/](atividade_somativa_2/).

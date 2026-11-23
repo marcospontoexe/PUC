@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arquitetura Matrícula PUCPR</title>
+<style>
+  /* Fundo branco e diagrama centralizado, para gravar a tela em tela cheia (F11) */
+  html, body { margin: 0; background: #ffffff; }
+  body { display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+  svg { width: 100%; max-width: 1280px; height: auto; font-family: "Segoe UI", Arial, sans-serif; }
+  /* Caixas: azul = criado no protótipo (gratuito); cinza tracejado = proposto para produção */
+  .criado { fill: #eaf3fc; stroke: #0f6cbd; stroke-width: 2; }
+  .producao { fill: #f5f5f5; stroke: #8a8886; stroke-width: 2; stroke-dasharray: 7 5; }
+  .ator { fill: #fff8e6; stroke: #c19c00; stroke-width: 2; }
+  .vnet { fill: none; stroke: #107c10; stroke-width: 2.5; }
+  .subrede { fill: #f6f0fb; stroke: #5c2e91; stroke-width: 2; }
+  .vmss { fill: #ffffff; stroke: #0f6cbd; stroke-width: 2.5; }
+  .titulo { font-size: 15px; font-weight: 700; fill: #201f1e; }
+  .texto { font-size: 12.5px; fill: #323130; }
+  .rotulo { font-size: 12px; fill: #605e5c; font-style: italic; }
+  .seta { stroke: #323130; stroke-width: 1.8; fill: none; }
+  .seta-producao { stroke: #8a8886; stroke-width: 1.8; fill: none; stroke-dasharray: 6 4; }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 1280 720" role="img" aria-label="Arquitetura proposta para o sistema de matrícula da PUCPR no Microsoft Azure">
+  <defs>
+    <!-- Pontas de seta: escura para caminhos criados, cinza para caminhos só de produção -->
+    <marker id="ponta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#323130"/>
+    </marker>
+    <marker id="ponta-cinza" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8a8886"/>
+    </marker>
+  </defs>
+
+  <!-- Título e legenda -->
+  <text x="30" y="44" font-size="24" font-weight="700" fill="#201f1e">Sistema de Matrícula PUCPR: arquitetura proposta</text>
+  <rect x="830" y="18" width="16" height="16" class="criado"/>
+  <text x="854" y="31" class="texto">Criado no protótipo (recursos gratuitos)</text>
+  <rect x="830" y="44" width="16" height="16" class="producao"/>
+  <text x="854" y="57" class="texto">Proposto para produção (pago, não criado)</text>
+
+  <!-- Coluna 1: quem usa o sistema -->
+  <rect x="30" y="120" width="170" height="70" rx="8" class="ator"/>
+  <text x="115" y="150" text-anchor="middle" class="titulo">Estudantes</text>
+  <text x="115" y="172" text-anchor="middle" class="texto">navegador (HTTPS)</text>
+
+  <rect x="30" y="220" width="170" height="80" rx="8" class="ator"/>
+  <text x="115" y="248" text-anchor="middle" class="titulo">Outros sistemas</text>
+  <text x="115" y="268" text-anchor="middle" class="texto">consultam o contrato</text>
+  <text x="115" y="286" text-anchor="middle" class="texto">pela API</text>
+
+  <!-- Coluna 2: porta de entrada com WAF -->
+  <rect x="240" y="110" width="200" height="200" rx="8" class="producao"/>
+  <text x="340" y="135" text-anchor="middle" class="titulo">Gateway de Aplicativo</text>
+  <text x="340" y="155" text-anchor="middle" class="texto">WAF_v2 + balanceador</text>
+  <text x="340" y="173" text-anchor="middle" class="texto">(produção)</text>
+  <rect x="255" y="190" width="170" height="108" rx="6" class="criado"/>
+  <text x="340" y="212" text-anchor="middle" class="titulo">Política WAF</text>
+  <text x="340" y="231" text-anchor="middle" class="texto">wafpol-matricula</text>
+  <text x="340" y="249" text-anchor="middle" class="texto">modo Detecção</text>
+  <text x="340" y="267" text-anchor="middle" class="texto">regra personalizada:</text>
+  <text x="340" y="285" text-anchor="middle" class="texto">BloquearIpSuspeito</text>
+
+  <!-- Coluna 3: rede virtual, sub-rede com NSG e o conjunto de dimensionamento -->
+  <rect x="480" y="90" width="400" height="340" rx="12" class="vnet"/>
+  <text x="495" y="112" class="titulo" fill="#107c10">Rede virtual vnet-matricula (10.0.0.0/16)</text>
+  <rect x="495" y="125" width="370" height="290" rx="10" class="subrede"/>
+  <text x="510" y="146" class="titulo">Sub-rede snet-web (10.0.1.0/24)</text>
+  <text x="510" y="165" class="texto">NSG nsg-web: HTTP só de dentro da rede, SSH negado</text>
+
+  <rect x="510" y="178" width="340" height="222" rx="8" class="vmss"/>
+  <text x="680" y="200" text-anchor="middle" class="titulo">Conjunto de dimensionamento (VMSS)</text>
+  <text x="680" y="219" text-anchor="middle" class="texto">vmss-matricula-web</text>
+  <text x="680" y="237" text-anchor="middle" class="texto">Standard_B2ats_v2 · disco SSD P6 de 64 GB</text>
+  <text x="680" y="255" text-anchor="middle" class="texto">autoescala de 1 a 2 instâncias</text>
+  <text x="680" y="273" text-anchor="middle" class="texto">(+1 se CPU &gt; 70%, −1 se CPU &lt; 30%)</text>
+  <rect x="530" y="292" width="145" height="90" rx="6" class="criado"/>
+  <text x="602" y="322" text-anchor="middle" class="titulo">Instância 1</text>
+  <text x="602" y="342" text-anchor="middle" class="texto">site da matrícula</text>
+  <text x="602" y="360" text-anchor="middle" class="texto">na porta 80</text>
+  <rect x="690" y="292" width="145" height="90" rx="6" class="criado"/>
+  <text x="762" y="322" text-anchor="middle" class="titulo">Instância 2</text>
+  <text x="762" y="342" text-anchor="middle" class="texto">criada quando</text>
+  <text x="762" y="360" text-anchor="middle" class="texto">a carga sobe</text>
+
+  <!-- Coluna 4: dados e processamento em segundo plano -->
+  <rect x="920" y="110" width="330" height="112" rx="8" class="criado"/>
+  <text x="1085" y="135" text-anchor="middle" class="titulo">Banco de Dados SQL</text>
+  <text x="1085" y="155" text-anchor="middle" class="texto">sqldb-matricula (oferta gratuita)</text>
+  <text x="1085" y="173" text-anchor="middle" class="texto">backup automático: restaura qualquer</text>
+  <text x="1085" y="191" text-anchor="middle" class="texto">momento dos últimos 7 dias</text>
+  <text x="1085" y="209" text-anchor="middle" class="texto">login Entra ID e só o IP do administrador</text>
+
+  <rect x="920" y="242" width="330" height="88" rx="8" class="producao"/>
+  <text x="1085" y="267" text-anchor="middle" class="titulo">Aplicativo de Funções (FaaS)</text>
+  <text x="1085" y="287" text-anchor="middle" class="texto">valida pagamento e documentos</text>
+  <text x="1085" y="305" text-anchor="middle" class="texto">em segundo plano e gera o contrato</text>
+
+  <rect x="920" y="350" width="330" height="70" rx="8" class="producao"/>
+  <text x="1085" y="378" text-anchor="middle" class="titulo">Armazenamento de documentos</text>
+  <text x="1085" y="398" text-anchor="middle" class="texto">arquivos enviados pelos estudantes</text>
+
+  <!-- Linha de baixo: monitoramento, imagem (backup do servidor) e custos -->
+  <rect x="30" y="460" width="410" height="112" rx="8" class="criado"/>
+  <text x="235" y="485" text-anchor="middle" class="titulo">Azure Monitor</text>
+  <text x="235" y="505" text-anchor="middle" class="texto">alerta do log de atividades (VMSS parado)</text>
+  <text x="235" y="523" text-anchor="middle" class="texto">e-mail a cada ação da autoescala</text>
+  <text x="235" y="541" text-anchor="middle" class="texto">alerta de CPU acima de 80% (opcional)</text>
+  <text x="235" y="559" text-anchor="middle" class="texto">grupo de ações ag-matricula-plantao</text>
+
+  <rect x="30" y="600" width="410" height="62" rx="8" class="ator"/>
+  <text x="235" y="626" text-anchor="middle" class="titulo">Equipe de TI (plantão)</text>
+  <text x="235" y="646" text-anchor="middle" class="texto">recebe o e-mail e segue o plano de ação</text>
+
+  <rect x="480" y="460" width="400" height="112" rx="8" class="criado"/>
+  <text x="680" y="485" text-anchor="middle" class="titulo">Galeria de Computação galmatricula</text>
+  <text x="680" y="505" text-anchor="middle" class="texto">grupo de recursos separado: rg-matricula-backup</text>
+  <text x="680" y="523" text-anchor="middle" class="texto">definição de imagem img-matricula-web</text>
+  <text x="680" y="541" text-anchor="middle" class="texto">versão 1.0.0 = cópia da VM base com o site</text>
+
+  <rect x="920" y="460" width="330" height="112" rx="8" class="criado"/>
+  <text x="1085" y="485" text-anchor="middle" class="titulo">Gerenciamento de Custos</text>
+  <text x="1085" y="505" text-anchor="middle" class="texto">orçamento com alerta por e-mail</text>
+  <text x="1085" y="523" text-anchor="middle" class="texto">análise de custo por grupo de recursos</text>
+  <text x="1085" y="541" text-anchor="middle" class="texto">tags: projeto=matricula, ambiente=prototipo</text>
+
+  <!-- Notas de rodapé -->
+  <text x="480" y="610" class="texto">Grupo de recursos do sistema: rg-matricula-pucpr</text>
+  <text x="480" y="632" class="texto">Região: Brazil South em produção (LGPD e latência). No protótipo, Chile Central,</text>
+  <text x="480" y="650" class="texto">a mais perto do Brasil entre as 5 regiões que a assinatura de estudante permite.</text>
+  <text x="480" y="668" class="texto">O banco ficou em Canadá Central: o banco gratuito não existe no Chile.</text>
+
+  <!-- Setas de produção (tracejadas): entrada pelo gateway e processamento em segundo plano -->
+  <line x1="200" y1="155" x2="238" y2="155" class="seta-producao" marker-end="url(#ponta-cinza)"/>
+  <line x1="200" y1="260" x2="238" y2="260" class="seta-producao" marker-end="url(#ponta-cinza)"/>
+  <line x1="440" y1="215" x2="508" y2="240" class="seta-producao" marker-end="url(#ponta-cinza)"/>
+  <text x="446" y="207" class="rotulo">HTTP</text>
+  <line x1="850" y1="300" x2="918" y2="286" class="seta-producao" marker-end="url(#ponta-cinza)"/>
+  <text x="886" y="318" class="rotulo">fila</text>
+  <line x1="1085" y1="242" x2="1085" y2="224" class="seta-producao" marker-end="url(#ponta-cinza)"/>
+  <line x1="1085" y1="330" x2="1085" y2="348" class="seta-producao" marker-end="url(#ponta-cinza)"/>
+
+  <!-- VMs para o banco: só em produção (no protótipo, rede e banco ficaram em regiões diferentes) -->
+  <line x1="850" y1="235" x2="918" y2="170" class="seta-producao" marker-end="url(#ponta-cinza)"/>
+  <text x="884" y="236" class="rotulo">SQL</text>
+
+  <!-- Setas do protótipo (contínuas): imagem, métricas e aviso à equipe -->
+
+  <line x1="680" y1="460" x2="680" y2="402" class="seta" marker-end="url(#ponta)"/>
+  <text x="690" y="447" class="rotulo">cria as instâncias</text>
+  <line x1="510" y1="385" x2="422" y2="458" class="seta" marker-end="url(#ponta)"/>
+  <text x="400" y="440" class="rotulo">métricas</text>
+  <line x1="235" y1="572" x2="235" y2="598" class="seta" marker-end="url(#ponta)"/>
+  <text x="245" y="590" class="rotulo">e-mail</text>
+</svg>
+</body>
+</html>
