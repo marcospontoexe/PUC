@@ -120,12 +120,12 @@ A atividade pede só recursos da licença de estudante que não gerem custo adic
 |---|---|---|
 | Grupos de recursos `rg-matricula-pucpr` e `rg-matricula-backup` | Tags `projeto=matricula` e `ambiente=prototipo` | Grupos e tags são gratuitos |
 | Rede `vnet-matricula`, sub-rede `snet-web` e NSG `nsg-web` | Regras personalizadas de HTTP e SSH | Redes virtuais e NSGs são gratuitos |
-| Galeria `galmatricula`, imagem `img-matricula-web` versão 1.0.0 | Uma réplica, armazenamento padrão | A galeria é gratuita. O armazenamento da versão custa centavos, conferidos no Gerenciamento de Custos |
+| Galeria `galmatricula`, imagem `img-matricula-web` versão 1.0.0 | Uma réplica, armazenamento padrão | A galeria é gratuita. O armazenamento da versão pode custar centavos, acompanhados no Gerenciamento de Custos |
 | VMSS `vmss-matricula-web` | Standard_B2ats_v2 (2 vCPUs, 1 GB de memória), disco SSD P6 de 64 GB, autoescala de 1 a 2 instâncias, sem IP público | A B2ats_v2 e até 2 discos P6 estão nos serviços gratuitos da conta de estudante |
 | Banco `sqldb-matricula` (servidor `sql-matricula-f46844`) | Oferta gratuita em Canadá Central, pausa automática ao atingir o limite, backup com restauração de 7 dias, firewall só para o IP do administrador e login só pelo Microsoft Entra ID. Tabela `dbo.matriculas` com 2 inscrições de teste | A oferta gratuita inclui o banco e os backups |
 | Política WAF `wafpol-matricula` | Modo detecção, regra personalizada `BloquearIpSuspeito` | A política sozinha não tem custo. O custo do WAF vem do Gateway de Aplicativo, que não foi criado |
 | Grupo de ações e alertas | E-mail, alerta do log de atividades, notificação da autoescala | Esses alertas e os e-mails do grupo de ações são gratuitos. O alerta de CPU, se criado, custa centavos por mês |
-| Orçamento no Gerenciamento de Custos | Alertas a 50% e 100% | Orçamentos são gratuitos |
+| Orçamento no Gerenciamento de Custos | R$ 5 por mês, com alertas a 50% e 100% | Orçamentos são gratuitos |
 
 Não foram criados, por terem custo: Gateway de Aplicativo, balanceador de carga, IPs públicos, Aplicativo de Funções, conta de armazenamento e cofre do Azure Backup. Eles aparecem tracejados no desenho.
 
@@ -139,11 +139,11 @@ A terceira restrição mostra na prática a lição da Unidade 3 de manter os re
 
 Fonte das restrições: política de regiões da assinatura e mensagens de erro do Azure durante a criação do protótipo, em 23/11/2026.
 
-Custo do protótipo até **[data]**: **US$ [valor]**, conforme a Análise de custo do Gerenciamento de Custos, filtrada pelos dois grupos de recursos. *(Pendente: preencher depois de conferir no portal.)*
+Custo do protótipo no mês, consultado em 23/11/2026: **R$ 0,00** em cada um dos dois grupos de recursos (a moeda de cobrança da conta é o real), conforme a Análise de custo do Gerenciamento de Custos, agrupada por grupo de recursos. Os R$ 5,00 por mês que aparecem na mesma tela são o limite do orçamento, e não o gasto.
 
 ## 8. Vídeo de overview
 
-Link do vídeo no YouTube (não listado): **[colar o link aqui]**
+Link do vídeo no YouTube (não listado): https://youtu.be/98xLZ7WZnnI
 
 ## 9. Fontes
 
@@ -155,4 +155,4 @@ Link do vídeo no YouTube (não listado): **[colar o link aqui]**
 - **Unidade 6:** WAF, modos de detecção e prevenção, regras personalizadas e Gateway de Aplicativo.
 - **Unidade 7:** redundância, VMSS, imagem personalizada, backup e restore e plano de disaster recovery.
 - **Unidade 8:** caso CrowdStrike, reflexão sobre a falha do gateway, ISO 27017 e tags.
-- **Microsoft Azure:** lista de serviços gratuitos da conta Azure for Students, conferida no portal, na página "Serviços gratuitos". Também a política de regiões permitidas da assinatura e as mensagens de erro recebidas ao criar o protótipo, em 23/11/2026.
+- **Microsoft Azure:** lista de serviços gratuitos da conta Azure for Students; Análise de custo da assinatura, que mostrou R$ 0,00 nos dois grupos de recursos em 23/11/2026; política de regiões permitidas da assinatura e mensagens de erro recebidas ao criar o protótipo, também em 23/11/2026.

@@ -33,6 +33,15 @@ Em ritmo de apresentação, a fala costuma ficar perto de 150 palavras por minut
 
 No vídeo não dá tempo de navegar pelo portal. Antes de gravar, abra uma aba do Chrome para cada tela, nesta ordem, da esquerda para a direita. Durante a gravação, passe para a próxima aba com **Ctrl + Tab**.
 
+Para abrir todas de uma vez, cole este comando no PowerShell. Ele roda o script [abrir_abas.ps1](abrir_abas.ps1):
+
+```powershell
+# Abre as 15 abas numa janela nova do Chrome, na ordem do roteiro
+powershell -ExecutionPolicy Bypass -File "C:\Users\marcos\Documents\GitHub\PUC\25-Cloud Computing\atividade_somativa_2\abrir_abas.ps1"
+```
+
+O script lê no Azure o nome atual da instância do VMSS e mostra no PowerShell o que conferir em cada aba. Os endereços das telas foram conferidos no portal em 23/11/2026. Se a Microsoft mudar o portal e alguma aba abrir na Visão geral do recurso, a lista diz onde clicar.
+
 1. O arquivo [arquitetura.html](arquitetura.html). Arraste o arquivo para o Chrome e aperte **F11** para tela cheia.
 2. `vmss-matricula-web`, **Instâncias**, a instância `vmss-matricula-web_6e0097fb`, **Executar comando**, com o resultado do script de conferência do passo 6 do guia já na tela. Rode o script uns minutos antes de gravar.
 3. `sqldb-matricula`, **Editor de consultas**, com as 2 linhas da tabela na tela. A tabela já está criada, então cole e execute só o `SELECT` do passo 10 do guia (as 5 últimas linhas do script). O script inteiro daria erro, porque tentaria criar a tabela de novo.
@@ -42,11 +51,11 @@ No vídeo não dá tempo de navegar pelo portal. Antes de gravar, abra uma aba d
 7. Servidor `sql-matricula-f46844`, **Rede**, mostrando a regra de firewall `ip-administrador` e a região Canadá Central.
 8. `wafpol-matricula`, **Regras personalizadas**.
 9. `vmss-matricula-web`, **Dimensionamento**, com as duas regras de CPU.
-10. `galmatricula`, `img-matricula-web`, **Versões**, mostrando a 1.0.0.
+10. A versão `1.0.0` da imagem `img-matricula-web`, na galeria `galmatricula` (**Visão geral**).
 11. `vmss-matricula-web`, **Instâncias**. Se você usou a opção A ou B do passo 8, devem ser 2.
 12. **Monitor**, **Alertas**, **Regras de alerta**, com a lista das regras.
 13. Servidor `sql-matricula-f46844`, **Backups**, mostrando as restaurações disponíveis. A retenção configurada é de 7 dias, conferida no Azure em 23/11/2026.
-14. **Gerenciamento de Custos**, **Análise de custo**, agrupada por grupo de recursos.
+14. **Análise de custo** da assinatura Azure for Students, com **Agrupar por** em **Resource group name**. Os valores aparecem em reais, e a linha tracejada é o orçamento de R$ 5.
 15. O arquivo [arquitetura.html](arquitetura.html) de novo, para fechar.
 
 Antes de gravar, confira o custo na análise de custo e troque o **[valor]** do trecho 11 pelo número que aparece.
@@ -75,7 +84,7 @@ Antes de gravar, confira o custo na análise de custo e troque o **[valor]** do 
 
 **Tela:** aba 4.
 
-> Cada instância é uma Standard_B2ats_v2, com 2 vCPUs, 1 GB de memória e disco SSD de 64 GB, que entram nos serviços gratuitos.
+> Cada instância é uma Standard_B2ats_v2, com 2 vCPUs amd, 1 GB de memória e disco SSD de 64 GB, segunda geração da série, que entram nos serviços gratuitos.
 
 ### 5. Conexões e firewall (1:02 a 1:24)
 

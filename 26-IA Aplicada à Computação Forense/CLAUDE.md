@@ -10,9 +10,16 @@ Pasta do repositório `PUC` (github.com/marcospontoexe/PUC) com o material da di
 - um laudo real anonimizado, [Modelo de Laudo Técnico.pdf](Modelo%20de%20Laudo%20T%C3%A9cnico.pdf);
 - o modelo de laudo a preencher, [Laudo pericial.docx](Laudo%20pericial.docx);
 - três notebooks do Colab em [Códigos/](C%C3%B3digos/);
-- o resumo de estudo das 8 unidades, [resumo.md](resumo.md). Nele, o que não está nos PDFs fica marcado como **Nota do resumo**, e cada unidade termina com perguntas "Para fixar" de resposta escondida (`<details>`). Mantenha esse padrão ao editar.
+- o resumo de estudo das 8 unidades, [resumo.md](resumo.md). Mantenha o padrão dele ao editar:
+  - cada unidade abre com uma linha **Fonte**, com o PDF e as páginas de cada tema;
+  - cada unidade fecha com perguntas "Para fixar" de resposta escondida (`<details>`);
+  - o que não está nos PDFs fica marcado como **Nota do resumo**, e exemplos inventados são ditos hipotéticos;
+  - os termos de forense e de direito são definidos entre parênteses na primeira vez que aparecem;
+  - os 5 fluxos (processo, coleta, árvore de decisão, sistema especialista e CNN) são diagramas Mermaid;
+  - o índice segue as âncoras do GitHub; ao renomear um título, atualize o link dele;
+- a Atividade Somativa 2, feita, em [atividade_somativa_2/](atividade_somativa_2/) (seção própria mais abaixo).
 
-Não há build, testes nem arquivo de dependências: os notebooks usam numpy, pandas, scikit-learn e matplotlib. Escreva sempre em pt-BR. A pasta não tem o enunciado da atividade avaliativa nem os dados de um caso. Se for preciso preencher o laudo, o caso, as datas e os nomes dos peritos vêm do usuário.
+Não há build, testes nem arquivo de dependências: os notebooks usam numpy, pandas, scikit-learn e matplotlib. Escreva sempre em pt-BR. Não há dados de um caso real na pasta: para preencher o [Laudo pericial.docx](Laudo%20pericial.docx), o caso, as datas e os nomes dos peritos vêm do usuário.
 
 ## Como ler os PDFs
 
@@ -96,6 +103,37 @@ Cuidados ao rodar:
 
   A causa provável é a taxa de aprendizado constante (alpha = 0,2) combinada com recompensas de alta variância, o que deixa a Q-table ruidosa. Não apresente essa política como correta sem essa ressalva.
 - **Supervisionado:** o notebook separa `X_test`/`y_test`, mas não calcula nenhuma métrica. As métricas para avaliar o modelo estão na Unidade 7 (pp. 16–20).
+
+## Atividade Somativa 2
+
+O enunciado é a [orientação.pdf](atividade_somativa_2/orienta%C3%A7%C3%A3o.pdf). Ele pede um plano teórico de investigação, com IA, de um vazamento de informações numa empresa de tecnologia, sem dados disponíveis. O plano precisa de pelo menos 3 técnicas, cada uma com utilidade, etapa e interpretação, mais um fluxo e um laudo hipotético. A entrega usa o [modelo_relatorio.docx](atividade_somativa_2/modelo_relatorio.docx) da PUCPR.
+
+- **Fonte do texto:** [relatorio.md](atividade_somativa_2/relatorio.md). Edite sempre o .md e gere o .docx de novo; não edite o .docx à mão.
+- **Entrega:** [Atividade_Somativa2.docx](atividade_somativa_2/Atividade_Somativa2.docx), com 15 páginas, o nome do aluno na capa e o sumário montado pelo Word.
+- **Figura:** [fluxo_investigacao.png](atividade_somativa_2/fluxo_investigacao.png) e a versão editável [fluxo_investigacao.drawio](atividade_somativa_2/fluxo_investigacao.drawio), geradas pelo mesmo script.
+- **Decisões:**
+  - As 4 técnicas são T1 (clusterização e anomalias), T2 (sistema especialista fuzzy), T3 (classificação de documentos com PLN) e T4 (mineração de processos).
+  - O plano testa 4 hipóteses (H1 a H4), para evitar o juízo de valor.
+  - O laudo hipotético usa identificadores fictícios (conta C-01, estação E-01).
+  - O nome do aluno, Marcos Daniel Santana, veio do perfil.pdf da raiz e já tinha sido usado na disciplina IA na Indústria 4.0.
+
+Para gerar de novo, a partir desta pasta da disciplina. O Word 2013 instalado faz o papel do LibreOffice, que não existe nesta máquina:
+
+```powershell
+$f = "atividade_somativa_2\ferramentas"
+python -I -X utf8 "$f\diagrama_fluxo.py" (Resolve-Path atividade_somativa_2).Path
+python -I -X utf8 "$f\md_para_docx.py" atividade_somativa_2\modelo_relatorio.docx atividade_somativa_2\relatorio.md atividade_somativa_2\Atividade_Somativa2.docx "Marcos Daniel Santana"
+& "$f\word_atualizar_exportar.ps1" (Resolve-Path atividade_somativa_2\Atividade_Somativa2.docx).Path "$env:TEMP\relatorio.pdf"
+```
+
+O conversor entende só o Markdown usado no relatório:
+
+- `## Sumário` vira o campo de índice;
+- `<!-- pagebreak -->` põe quebra de página antes do próximo título;
+- linhas "Tabela N – ..." e "Fonte: ..." viram legenda;
+- `![Figura N – ...](arquivo.png)` vira figura, com a legenda acima.
+
+Use sempre `python -I -X utf8`: com `-I`, o Python ignora o `PYTHONIOENCODING`.
 
 ## Arquivos citados nos PDFs que não estão na pasta
 

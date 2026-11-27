@@ -257,7 +257,8 @@ if ! az monitor activity-log alert show -g "$RG" -n "$ALERTA" -o none 2>/dev/nul
     --condition "category=Administrative and operationName=Microsoft.Compute/virtualMachineScaleSets/deallocate/action" \
     --action-group "$AG_ID" --description "Avisa a equipe quando o conjunto de VMs do site e parado" -o none
 fi
-# Orçamento mensal de US$ 5 com e-mail a 50% e 100% (algumas assinaturas de estudante não aceitam)
+# Orçamento mensal de 5, na moeda de cobrança da conta (na conta do autor, R$ 5),
+# com e-mail a 50% e 100% (algumas assinaturas de estudante não aceitam)
 cat > /tmp/orcamento.json <<EOF
 {
   "properties": {

@@ -465,13 +465,13 @@ A faixa `203.0.113.0/24` é reservada para exemplos e documentação. Ela não p
 **Por que:** a disciplina repete que tudo na nuvem custa. O vídeo precisa mostrar quanto o protótipo está gastando. **[grátis]**
 
 1. Pesquise **Gerenciamento de Custos** (Cost Management) e abra **Orçamentos** (Budgets). Clique em **+ Adicionar**.
-   - Escopo: a assinatura **Azure for Students**. Nome: `orcamento-matricula`. Período: **Mensal**. Valor: `5` (US$).
+   - Escopo: a assinatura **Azure for Students**. Nome: `orcamento-matricula`. Período: **Mensal**. Valor: `5`. O valor fica na moeda de cobrança da conta, que na sua é o real, então o limite é de R$ 5 por mês.
    - Crie alertas de **Real** em `50`% e `100`% para o seu e-mail.
    - Clique em **Criar**. Se a opção de orçamento não estiver disponível na sua assinatura, pule para o item 2.
-2. Abra **Análise de custo** (Cost analysis). Escolha o período do mês atual e agrupe por **Grupo de recursos**.
+2. Abra a assinatura **Azure for Students** e, em **Gerenciamento de Custos**, clique em **Análise de custo** (Cost analysis). Escolha o período do mês atual e, em **Agrupar por**, escolha **Resource group name**.
 3. Para ver o saldo do crédito, pesquise **Educação** (Education) e abra a visão geral.
 
-**Resultado esperado:** a análise de custo mostra os grupos `rg-matricula-pucpr` e `rg-matricula-backup`, com valor perto de US$ 0,00. **Os custos aparecem com até 24 horas de atraso**: confira no dia seguinte, antes de gravar, e anote o valor no documento (seção 7).
+**Resultado esperado:** a análise de custo mostra os grupos `rg-matricula-pucpr` e `rg-matricula-backup`, com valor perto de zero (na sua conta, os valores aparecem em reais). **Os custos aparecem com até 24 horas de atraso**: confira no dia seguinte, antes de gravar, e anote o valor no documento (seção 7).
 
 ## Passo 14: gravar o vídeo
 
@@ -493,8 +493,8 @@ Siga o [roteiro do vídeo](roteiro_video.md). Ele lista as abas que você deve d
 - [ ] O `nsg-web` tem as duas regras personalizadas e está associado à `snet-web` (passo 3).
 - [ ] O banco mostra a oferta gratuita, a tabela com 2 inscrições e a regra de rede: `regra-snet-web` quando o banco está na mesma região da rede, ou só a regra de firewall do seu IP quando está em outra, como na sua conta (passos 9 e 10).
 - [ ] A política `wafpol-matricula` está em **Detecção**, com a regra `BloquearIpSuspeito` (passo 11).
-- [ ] Você recebeu o e-mail de confirmação do grupo de ações (passo 12).
-- [ ] No dia seguinte, a análise de custo mostra os dois grupos com valor perto de US$ 0,00 (passo 13).
+- [ ] Você recebeu o e-mail avisando que foi incluído no grupo de ações (passo 12). Não é preciso clicar em nada nele. Se o e-mail não chegou, use o botão de teste do grupo de ações.
+- [ ] No dia seguinte, a análise de custo mostra os dois grupos com valor perto de zero (passo 13).
 
 ## Erros comuns
 
