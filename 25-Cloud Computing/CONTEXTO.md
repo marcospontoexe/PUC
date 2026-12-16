@@ -1,7 +1,7 @@
 # CONTEXTO DA SESSÃO
 
-- **Última atualização:** 2026-11-24 (protótipo excluído do Azure)
-- **Sessão nº:** 4
+- **Última atualização:** 2026-12-05 (gabarito do novo questionário de 10 questões)
+- **Sessão nº:** 5
 - **Status geral:** pronto para revisão (somativa 2: vídeo publicado, documento completo em .md e .docx, protótipo excluído do Azure; falta o usuário entregar no AVA)
 
 ## 1. Objetivo da tarefa
@@ -16,7 +16,8 @@ Estudar a disciplina Cloud Computing (PUCPR EAD). O usuário quer **aprender** o
   - Sumário: link da Unidade 2 corrigido e link do PDF 3.1 adicionado.
 - Sessão 2: [CLAUDE.md](CLAUDE.md) atualizado: os infográficos não estão mais cortados, como ler a p. 10 da Unidade 2 e uma linha nova para o PDF 3.1.
 - Sessão 2: resolvida a [atividade formativa 1](atividade%20forrmativa/atividade_1.md), sobre a estratégia de TIC na nuvem para uma agência de marketing de 15 pessoas. A solução usa Microsoft 365 e Azure (Brazil South), separa os recursos por modelo (SaaS, PaaS, IaaS, FaaS) e por local (nuvem ou escritório) e inclui segurança, custos e a ordem de implantação.
-- Sessão 3: respondido o [questionário](questionario.docx) de 5 questões. O usuário pediu as respostas no chat, então o arquivo não foi alterado. Gabarito: 1-D, 2-D, 3-D, 4-D, 5-B (justificativas na seção 5).
+- Sessão 3: respondido um questionário antigo, de 5 questões (gabarito 1-D, 2-D, 3-D, 4-D, 5-B). Em 05/12/2026, o usuário trocou o [questionario.docx](questionario.docx) por um novo, de 10 questões.
+- Sessão 5: respondido no chat o novo [questionario.docx](questionario.docx). O arquivo não foi alterado. Gabarito: 1-D, 2-D, 3-B, 4-D, 5-C, 6-B, 7-D, 8-D, 9-C, 10-D (justificativas na seção 5).
 - Sessão 3: a pedido do usuário, a regra de revisar todo conteúdo do começo ao fim antes de entregar entrou no [CLAUDE.md raiz](../../CLAUDE.md), que vale para todos os repositórios. Em 2026-11-04, ela foi movida para o [CLAUDE.md global do usuário](../../../../.claude/CLAUDE.md), que vale para todas as sessões.
 - Sessão 4: o [resumo.md](resumo.md) foi revisado com a skill `criar-doc`:
   - introdução diz para quem é e o que o leitor consegue fazer; "Sumário" virou "Índice";
@@ -59,7 +60,7 @@ Estudar a disciplina Cloud Computing (PUCPR EAD). O usuário quer **aprender** o
 
   O `NetworkWatcherRG` é gratuito e pode ficar.
 - Aguardar a revisão do usuário sobre o [resumo.md](resumo.md), a solução da [atividade 1](atividade%20forrmativa/atividade_1.md) e o gabarito do questionário.
-- Se o usuário quiser o gabarito dentro do [questionario.docx](questionario.docx), refazer a edição: a cópia respondida ficou no scratchpad da sessão 3, que não persiste.
+- Se o usuário quiser o gabarito dentro do [questionario.docx](questionario.docx), de 10 questões, marcar as alternativas e inserir as justificativas no próprio arquivo.
 - Se o usuário trocar mais PDFs por versões completas, reler as imagens e atualizar o resumo.
 - Possíveis extensões, só se o usuário pedir: um simulado com mais questões e um roteiro de prática no Azure.
 
@@ -70,12 +71,16 @@ Estudar a disciplina Cloud Computing (PUCPR EAD). O usuário quer **aprender** o
 - O PDF antigo da Unidade 3 continua com o infográfico cortado na p. 20; a fonte das 15 perguntas é o PDF 3.1.
 - Revisão da sessão 4: o negrito dos termos-chave foi mantido de propósito, porque ajuda a revisar; só foi cortado onde havia três ou mais por item. Os avisos do markdownlint que sobraram (`<details>`, títulos "Para fixar" repetidos, negrito como rótulo, estilo de tabela) são escolhas do resumo, não erros.
 - Atividade 1: "em limite no orçamento" foi lido como **sem** limite, porque o enunciado continua com "o que tiver que ser contratado, será!". O provedor escolhido foi a Microsoft (Azure + Microsoft 365), pela identidade única, pela região no Brasil (LGPD e latência) e por ser o provedor usado no curso.
-- Questionário:
-  - Q1 D: a nuvem cobre quase toda a TI de uma empresa (Unidade 2).
-  - Q2 D: mesmo com pressa, é preciso um levantamento mínimo antes de provisionar (Unidade 3).
-  - Q3 D: a "dica de ouro" diz para nunca mudar o sizing do fornecedor sem a aprovação dele (Unidade 3).
-  - Q4 D: serviços simples e independentes são o caso típico de FaaS; a A erra pelo "único e exclusivo" (Unidades 1 e 4).
-  - Q5 B: o Aplicativo Web é PaaS e já vem pré-configurado (Unidade 4).
+- Questionário de 10 questões (sessão 5):
+  - Q1 D: o plano de ação tem ordem de prioridade pela criticidade, e o primeiro passo é ativar o plano de contingência (Unidade 5, p. 15).
+  - Q2 D e Q6 B: pela "dica de ouro", reduzir o sizing do fornecedor sem a aprovação dele pode fazê-lo negar suporte (Unidade 3, p. 26).
+  - Q3 B: a segurança preserva o dinheiro e a imagem da empresa (Unidade 6, pp. 4 e 16–17).
+  - Q4 D: a TIC provê todos os recursos necessários, na nuvem, no local ou em nuvem privada (Unidade 2, p. 8). O "proativa" não está no texto do PDF.
+  - Q5 C: o Aplicativo Web serve para "uma aplicação simples", com o banco vinculado "numa única tacada" (Unidade 4, p. 45).
+  - Q7 D: o WAF é a camada na frente da aplicação pública (Unidade 6). Os termos "defesa em profundidade" e "assuma a violação" não estão nos PDFs.
+  - Q8 D: o IaaS é o servidor "cru", totalmente configurável (Unidade 1, p. 6).
+  - Q9 C: o volume anormal vindo de muitos IPs indica ataque ou bots, e não havia WAF (Unidades 4, p. 21, e 6, p. 6). "DDoS" não aparece nos PDFs.
+  - Q10 D: começar com recursos mínimos e escalar, porque o tamanho ideal só aparece com o uso real (Unidade 3, pp. 22 e 28). Superdimensionar (p. 27) vale para um lançamento externo que expõe a imagem da empresa.
 
 ## 6. Estado do projeto / ambiente
 - Pasta `25-Cloud Computing` dentro do repositório `PUC` (branch `main`). Contém 9 PDFs (8 unidades e o 3.1), o [questionario.docx](questionario.docx), a pasta [atividade forrmativa/](atividade%20forrmativa/), [CLAUDE.md](CLAUDE.md), [resumo.md](resumo.md) e este arquivo.

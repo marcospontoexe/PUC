@@ -1,7 +1,7 @@
 # CONTEXTO DA SESSÃO
 
-- **Última atualização:** 2026-11-23 20:07
-- **Sessão nº:** 4
+- **Última atualização:** 2026-12-05 13:30
+- **Sessão nº:** 5
 - **Status geral:** pronto para revisão
 
 ## 1. Objetivo da tarefa
@@ -21,6 +21,7 @@ Estudar a disciplina **IA Aplicada à Computação Forense** (PUCPR EAD) e fazer
   - [fluxo_investigacao.png](atividade_somativa_2/fluxo_investigacao.png) e [fluxo_investigacao.drawio](atividade_somativa_2/fluxo_investigacao.drawio): a Figura 1.
   - [ferramentas/](atividade_somativa_2/ferramentas/): o conversor .md → .docx, o script do diagrama e a exportação pelo Word.
 - Sessão 4: o [CLAUDE.md](CLAUDE.md) ganhou o padrão do resumo e a seção "Atividade Somativa 2", com os comandos para gerar o documento de novo, testados.
+- Sessão 5: o [questionario.docx](questionario.docx) foi trocado pelo usuário em 2026-12-05 por um novo, de 10 questões. Ele foi respondido no chat: C, B, B, B, A, A, A, B, B, C. As respostas da sessão 3 eram do questionário antigo, que já não está na pasta. Nenhum outro arquivo foi alterado.
 
 ## 3. Em andamento 🔧
 - nenhum
