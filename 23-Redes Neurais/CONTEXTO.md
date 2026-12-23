@@ -1,7 +1,7 @@
 # CONTEXTO DA SESSÃO
 
-- **Última atualização:** 2026-09-22
-- **Sessão nº:** 5
+- **Última atualização:** 2026-12-22 21:30
+- **Sessão nº:** 6
 - **Status geral:** pronto para revisão
 
 > Este ficheiro é um **índice**. O detalhe de cada tópico está em [DOCS/](DOCS/), para não
@@ -17,7 +17,7 @@ verdade, com os modelos treinados e os resultados analisados.
 
 | Tópico | Detalhe em | Estado |
 |---|---|---|
-| **Resumo de estudo** | [DOCS/resumo-estudo.md](DOCS/resumo-estudo.md) | unidades 01 a 06 aprofundadas; a **03 foi reorganizada por inteiro** (3.1 a 3.18); **07 e 08 ainda no nível básico** |
+| **Resumo de estudo** | [DOCS/resumo-estudo.md](DOCS/resumo-estudo.md) | unidades 01 a 06 aprofundadas; a **03 foi reorganizada por inteiro** (3.1 a 3.18); **07 e 08 ainda no nível básico**. **Revisado por inteiro na sessão 6** com a skill `criar-doc` (índice, títulos, erros corrigidos, texto mais direto) |
 | **Atividade Somativa 1** (MLP × CNN, unidade 04) | [DOCS/atividade-1-mlp-cnn.md](DOCS/atividade-1-mlp-cnn.md) | relatório `.docx` entregue; falta o nome na capa |
 | **Notebook de portfólio e post do LinkedIn** | [DOCS/notebook-e-linkedin.md](DOCS/notebook-e-linkedin.md) | prontos e executados |
 | **Atividade da unidade 05** (RNC) | [DOCS/atividade-unidade-5-rnc.md](DOCS/atividade-unidade-5-rnc.md) | parâmetros ajustados e saídas analisadas; **relatório não montado** |
@@ -34,6 +34,8 @@ Nenhum. Nenhuma tarefa ficou pela metade neste checkpoint.
 
 1. **Aprofundar as unidades 07 e 08** no [Resumo.md](Resumo.md), no mesmo nível das unidades 02,
    03, 05 e 06. Ver o padrão em [DOCS/resumo-estudo.md](DOCS/resumo-estudo.md).
+2. **Corrigir três rótulos de figuras** que ficaram diferentes do texto revisado (lista em
+   [DOCS/resumo-estudo.md](DOCS/resumo-estudo.md), seção "Revisão da sessão 6").
 3. **Montar o relatório da atividade da unidade 05** (DOCX ou PDF, para o AVA). Todos os dados,
    tabelas e a figura já existem — ver [DOCS/atividade-unidade-5-rnc.md](DOCS/atividade-unidade-5-rnc.md).
 4. **Preencher "Nome Completo:"** nas capas de
@@ -67,10 +69,8 @@ Decisões que valem para o projeto inteiro. As específicas de cada tópico est�
   das imagens** para ids altos. Sem isso o Word recusa o arquivo como "aparentemente corrompido" a
   partir da quarta imagem, enquanto o `python-docx` o abre sem reclamar. Receita e diagnóstico em
   [DOCS/atividade-somativa-2.md](DOCS/atividade-somativa-2.md).
-- **Imprecisões dos materiais da disciplina sinalizadas no Resumo**, por valor pedagógico: unidade 08
-  (`inshape3 = combinacao2.shape[1]`, deveria ser `combinacao3`), unidade 06 ("RMSdrop" é `RMSprop`)
-  e a correção conceitual da seção 6.5 (BPTT, TBPTT e RTRL são **algoritmos de treinamento**; LSTM é
-  **arquitetura de célula** — o PDF lista os quatro juntos).
+- **Imprecisões dos materiais da disciplina são sinalizadas no Resumo**, por valor pedagógico. A lista
+  completa está em [DOCS/resumo-estudo.md](DOCS/resumo-estudo.md).
 
 ## 6. Estado do projeto / ambiente
 
@@ -83,12 +83,9 @@ Decisões que valem para o projeto inteiro. As específicas de cada tópico est�
   `C:\Users\marcos\AppData\Local\GitHubDesktop\app-3.6.5\resources\app\git\cmd\git.exe`
 - **Node.js não está instalado.** Isso importa para a skill `dataviz`, cujo validador de paleta é em
   Node; foi portado para Python (ver [DOCS/figuras.md](DOCS/figuras.md)).
-- **Git, estado real:** branch `main`. **O utilizador vem commitando o trabalho** (ao contrário do
-  que este ficheiro afirmava até a sessão 3). Pendente de commit neste momento:
-  - Modificados: `CONTEXTO.md`, `DOCS/figuras.md`, `cnn_canal_filtro_kernel.png`, `rascunho.md`.
-  - Novos: `DOCS/atividade-unidade-6-rnt.md`, `atividade formativa-s6/`, `atividade formativa-s7/`,
-    `foto.png`.
-  - Não versionado e pendente de decisão: `Resumo.md.bak`.
+- **Git, estado real:** branch `main`. **O utilizador vem commitando o trabalho.** Pendente de commit
+  neste momento: `Resumo.md`, `CONTEXTO.md` e `DOCS/resumo-estudo.md`, da sessão 6. A versão anterior
+  do `Resumo.md` está no último commit.
 - **Fora do git** (seguindo a orientação das atividades): `C:\RN\` contém as 20 imagens PNG do
   MNIST, o `base_veiculos.csv` e as séries `serie_treinamento.csv` / `serie_teste.csv`.
 

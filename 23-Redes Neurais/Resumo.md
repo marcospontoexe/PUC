@@ -1,8 +1,107 @@
-# Redes Neurais — Resumo de Estudo (PUCPR)
+# Redes Neurais: resumo de estudo
 
-> Consolidação das 8 unidades da disciplina. Organizado para **aprendizado**: cada unidade
-> traz conceito → arquitetura → parâmetros → armadilhas, e no final há tabelas comparativas,
-> glossário e perguntas de autoavaliação.
+Este resumo reúne as 8 unidades da disciplina Redes Neurais, da PUCPR. Ele explica como funcionam
+quatro tipos de rede (MLP, CNN, competitiva e temporal), como cada uma aprende e em que problema usar
+cada uma. Foi escrito para quem está começando no assunto e tem noções de Python e de derivadas. No
+final há tabelas comparativas, um glossário e perguntas para testar o que ficou.
+
+Os conceitos, as listas de parâmetros e as frases atribuídas ao "material" vêm dos PDFs das 8 unidades.
+Os exemplos numéricos foram criados para este resumo, e cada um mostra a conta ou diz de onde o valor
+saiu. Nos pontos em que o material é impreciso, o texto avisa e explica a diferença.
+
+## Índice
+
+- [Mapa da disciplina](#mapa-da-disciplina)
+- [Unidade 1: Introdução às Redes Neurais](#unidade-1-introdução-às-redes-neurais)
+  - [1.1 O que é uma rede neural artificial (RNA)](#11-o-que-é-uma-rede-neural-artificial-rna)
+  - [1.2 Como acontece o treinamento](#12-como-acontece-o-treinamento)
+  - [1.3 Os quatro tipos de problema](#13-os-quatro-tipos-de-problema)
+  - [1.4 Por que usar RNAs em vez de fazer manualmente](#14-por-que-usar-rnas-em-vez-de-fazer-manualmente)
+  - [1.5 As quatro redes da disciplina](#15-as-quatro-redes-da-disciplina)
+- [Unidade 2: Rede Neural MLP (Multi-Layer Perceptron)](#unidade-2-rede-neural-mlp-multi-layer-perceptron)
+  - [2.1 Ambiente de desenvolvimento](#21-ambiente-de-desenvolvimento)
+  - [2.2 Conceito](#22-conceito)
+  - [2.3 Arquitetura: *fully connected*](#23-arquitetura-fully-connected)
+  - [2.4 Como dimensionar as camadas](#24-como-dimensionar-as-camadas)
+  - [2.5 Funções de ativação](#25-funções-de-ativação)
+  - [2.6 Funções de perda (função custo)](#26-funções-de-perda-função-custo)
+  - [2.7 Otimizadores](#27-otimizadores)
+  - [2.8 Métricas de desempenho](#28-métricas-de-desempenho)
+  - [2.9 Épocas e lotes](#29-épocas-e-lotes)
+  - [2.10 Como funciona a atualização de pesos, em detalhe](#210-como-funciona-a-atualização-de-pesos-em-detalhe)
+  - [2.11 Técnicas contra overfitting e de validação](#211-técnicas-contra-overfitting-e-de-validação)
+  - [2.12 Conclusão da unidade](#212-conclusão-da-unidade)
+- [Unidade 3: Rede Neural Convolucional (CNN)](#unidade-3-rede-neural-convolucional-cnn)
+  - [3.1 Conceito e por que não usar uma MLP para imagens](#31-conceito-e-por-que-não-usar-uma-mlp-para-imagens)
+  - [3.2 O vocabulário da CNN: canal, kernel, filtro e mapa de características](#32-o-vocabulário-da-cnn-canal-kernel-filtro-e-mapa-de-características)
+  - [3.3 A operação de convolução, passo a passo](#33-a-operação-de-convolução-passo-a-passo)
+  - [3.4 Como o mapa de características é gerado, do início ao fim](#34-como-o-mapa-de-características-é-gerado-do-início-ao-fim)
+  - [3.5 Padding, stride e o cálculo das dimensões](#35-padding-stride-e-o-cálculo-das-dimensões)
+  - [3.6 Pooling na prática](#36-pooling-na-prática)
+  - [3.7 Flatten e camadas densas](#37-flatten-e-camadas-densas)
+  - [3.8 As camadas de uma CNN, juntas](#38-as-camadas-de-uma-cnn-juntas)
+  - [3.9 Como os pesos do filtro são ajustados](#39-como-os-pesos-do-filtro-são-ajustados)
+  - [3.10 Arquitetura completa comentada: MNIST do início ao fim](#310-arquitetura-completa-comentada-mnist-do-início-ao-fim)
+  - [3.11 A segunda convolução por dentro: 64 filtros sobre 32 mapas](#311-a-segunda-convolução-por-dentro-64-filtros-sobre-32-mapas)
+  - [3.12 Hierarquia de características: o que cada camada aprende](#312-hierarquia-de-características-o-que-cada-camada-aprende)
+  - [3.13 Quantidade de neurônios e filtros](#313-quantidade-de-neurônios-e-filtros)
+  - [3.14 Funções de ativação](#314-funções-de-ativação)
+  - [3.15 Funções de perda (lista ampliada da CNN)](#315-funções-de-perda-lista-ampliada-da-cnn)
+  - [3.16 Otimizadores (lista ampliada da CNN)](#316-otimizadores-lista-ampliada-da-cnn)
+  - [3.17 Métricas de desempenho](#317-métricas-de-desempenho)
+  - [3.18 Épocas e tamanho do lote (*batch size*)](#318-épocas-e-tamanho-do-lote-batch-size)
+- [Unidade 4: Comparativo de desempenho entre MLP e CNN](#unidade-4-comparativo-de-desempenho-entre-mlp-e-cnn)
+  - [4.1 O experimento](#41-o-experimento)
+  - [4.2 Recapitulação das arquiteturas](#42-recapitulação-das-arquiteturas)
+  - [4.3 Pré-processamento (MNIST)](#43-pré-processamento-mnist)
+  - [4.4 Checklists de configuração](#44-checklists-de-configuração)
+  - [4.5 Conclusões da unidade](#45-conclusões-da-unidade)
+- [Unidade 5: Rede Neural Competitiva (RNC)](#unidade-5-rede-neural-competitiva-rnc)
+  - [5.1 Definição](#51-definição)
+  - [5.2 Princípios básicos](#52-princípios-básicos)
+  - [5.2.1 Mapeamento de entradas para neurônios, em detalhe](#521-mapeamento-de-entradas-para-neurônios-em-detalhe)
+  - [5.2.2 O espaço de dados: onde os dados e os neurônios moram](#522-o-espaço-de-dados-onde-os-dados-e-os-neurônios-moram)
+  - [5.3 Arquitetura](#53-arquitetura)
+  - [5.4 Algoritmo de Kohonen: os 6 passos](#54-algoritmo-de-kohonen-os-6-passos)
+  - [5.4.1 Como os pesos sinápticos são alterados, passo a passo](#541-como-os-pesos-sinápticos-são-alterados-passo-a-passo)
+  - [5.4.2 A vizinhança em detalhe: o que são h e σ](#542-a-vizinhança-em-detalhe-o-que-são-h-e-σ)
+  - [5.5 Pré-processamento dos dados](#55-pré-processamento-dos-dados)
+  - [5.6 Avaliação do desempenho](#56-avaliação-do-desempenho)
+- [Unidade 6: Rede Neural Temporal (RNT)](#unidade-6-rede-neural-temporal-rnt)
+  - [6.1 Conceito](#61-conceito)
+  - [6.1.1 A conexão recorrente, em detalhe](#611-a-conexão-recorrente-em-detalhe)
+  - [6.2 Aplicações práticas](#62-aplicações-práticas)
+  - [6.3 Arquitetura](#63-arquitetura)
+  - [6.3.1 Neurônios temporais e o potencial de memória](#631-neurônios-temporais-e-o-potencial-de-memória)
+  - [6.3.2 Sinapses temporais, em detalhe](#632-sinapses-temporais-em-detalhe)
+  - [6.3.3 A camada de saída: classificação, regressão e geração de texto](#633-a-camada-de-saída-classificação-regressão-e-geração-de-texto)
+  - [6.4 Fluxo de informação](#64-fluxo-de-informação)
+  - [6.4.1 Retroalimentação temporal, em detalhe](#641-retroalimentação-temporal-em-detalhe)
+  - [6.5 Algoritmos de aprendizado](#65-algoritmos-de-aprendizado)
+  - [6.5.1 Como os pesos sinápticos são atualizados](#651-como-os-pesos-sinápticos-são-atualizados)
+  - [6.6 Problemas comuns no treinamento](#66-problemas-comuns-no-treinamento)
+  - [6.6.1 Vanishing e exploding gradient, em detalhe](#661-vanishing-e-exploding-gradient-em-detalhe)
+  - [6.6.2 Hidden state, cell state e os portões, em detalhe](#662-hidden-state-cell-state-e-os-portões-em-detalhe)
+  - [6.6.3 As arquiteturas que abandonaram a recorrência](#663-as-arquiteturas-que-abandonaram-a-recorrência)
+  - [6.7 Parâmetros ajustáveis do modelo (código da disciplina)](#67-parâmetros-ajustáveis-do-modelo-código-da-disciplina)
+  - [6.7.1 `neuronios_LSTM` e `neuronios_dense`: qual a diferença](#671-neuronios_lstm-e-neuronios_dense-qual-a-diferença)
+  - [6.8 Como avaliar o modelo (console do Spyder)](#68-como-avaliar-o-modelo-console-do-spyder)
+- [Unidade 7: RNC e RNT, duplo treinamento](#unidade-7-rnc-e-rnt-duplo-treinamento)
+  - [7.1 O que muda em relação às unidades 5 e 6](#71-o-que-muda-em-relação-às-unidades-5-e-6)
+  - [7.2 RNC: treinamento duplo](#72-rnc-treinamento-duplo)
+  - [7.3 RNT: nova base](#73-rnt-nova-base)
+- [Unidade 8: RNC e RNT, continuação (múltiplas variáveis)](#unidade-8-rnc-e-rnt-continuação-múltiplas-variáveis)
+  - [8.1 RNC: treinamento triplo](#81-rnc-treinamento-triplo)
+  - [8.2 RNT: treinar, salvar e reutilizar](#82-rnt-treinar-salvar-e-reutilizar)
+  - [8.3 Conclusão da disciplina](#83-conclusão-da-disciplina)
+- [Tabelas de síntese](#tabelas-de-síntese)
+  - [Qual rede escolher](#qual-rede-escolher)
+  - [Função de perda por tipo de problema](#função-de-perda-por-tipo-de-problema)
+  - [Função de ativação por posição](#função-de-ativação-por-posição)
+  - [Métrica por tipo de problema](#métrica-por-tipo-de-problema)
+- [Glossário](#glossário)
+- [Autoavaliação](#autoavaliação)
+- [Referências](#referências)
 
 ---
 
@@ -10,94 +109,101 @@
 
 | Unidade | Tema | O que você deve saber fazer ao final |
 |---|---|---|
-| 01 | Introdução às redes neurais | Identificar o tipo de problema e escolher a rede adequada |
-| 02 | MLP (Multi-Layer Perceptron) | Montar e parametrizar uma MLP; instalar o ambiente |
-| 03 | CNN (Convolutional Neural Network) | Entender convolução, pooling, flatten e camadas densas |
-| 04 | Comparativo MLP × CNN | Treinar ambas no MNIST e comparar desempenho |
-| 05 | RNC (Rede Neural Competitiva / SOM) | Agrupar dados sem rótulo com o algoritmo de Kohonen |
-| 06 | RNT (Rede Neural Temporal / RNN-LSTM) | Prever séries temporais com memória de longo prazo |
-| 07 | RNC + RNT — duplo treinamento | Treinar 2 modelos no mesmo código; trocar a base da RNT |
-| 08 | RNC + RNT — continuação | Treinamento triplo; salvar e reutilizar o modelo treinado |
+| 1 | Introdução às redes neurais | Identificar o tipo de problema e escolher a rede adequada |
+| 2 | MLP (*Multi-Layer Perceptron*) | Montar e parametrizar uma MLP; instalar o ambiente |
+| 3 | CNN (*Convolutional Neural Network*) | Entender convolução, pooling, flatten e camadas densas |
+| 4 | Comparativo entre MLP e CNN | Treinar as duas no MNIST e comparar o desempenho |
+| 5 | RNC (Rede Neural Competitiva, ou SOM) | Agrupar dados sem rótulo com o algoritmo de Kohonen |
+| 6 | RNT (Rede Neural Temporal, RNN ou LSTM) | Prever séries temporais com memória de longo prazo |
+| 7 | RNC e RNT: duplo treinamento | Treinar 2 modelos no mesmo código; trocar a base da RNT |
+| 8 | RNC e RNT: continuação | Fazer o treinamento triplo; salvar e reutilizar o modelo treinado |
 
-**A ideia central da disciplina, repetida em todas as unidades:**
-> "Particularidade específica requer ferramenta específica." Não existe rede boa para tudo — existe
-> a rede certa para o problema. E o maior desafio **não é escolher a rede, é configurar seus parâmetros.**
+A ideia que guia a disciplina aparece já na unidade 1: "particularidade específica requer ferramenta
+específica". Nenhuma rede é boa para tudo, então o primeiro passo é reconhecer o problema. O material
+avisa que essa nem é a parte mais difícil: o maior desafio está em configurar os parâmetros da rede
+escolhida.
 
 ---
 
-# UNIDADE 01 — Introdução às Redes Neurais
+## Unidade 1: Introdução às Redes Neurais
 
-## 1.1 O que é uma rede neural artificial (RNA)
+### 1.1 O que é uma rede neural artificial (RNA)
 
-Estruturas que **imitam o funcionamento do cérebro humano**. Nasceram da necessidade de resolver
-problemas complexos demais para tratamento manual.
-
-Componentes:
+Uma RNA é uma estrutura de cálculo que procura imitar o funcionamento do cérebro humano. Ela nasceu da
+necessidade de resolver problemas complexos demais para tratar à mão. Os elementos básicos são estes:
 
 | Elemento | Papel |
 |---|---|
 | **Camada de entrada** | Recebe os dados brutos do elemento |
 | **Camadas ocultas** | Processam e transformam a informação |
 | **Camada de saída** | Produz o resultado (classe, valor previsto...) |
-| **Pesos (sinapses)** | Conexões entre neurônios; é o que a rede realmente "aprende" |
+| **Pesos (sinapses)** | Conexões entre neurônios. São os números que a rede ajusta quando aprende |
 
-## 1.2 Como acontece o treinamento
+### 1.2 Como acontece o treinamento
 
 1. Os dados entram pela camada de entrada.
 2. Os cálculos "disparam" valores de camada em camada usando os pesos.
 3. A camada de saída produz uma previsão.
-4. A **função de perda** mede o erro entre previsão e valor real.
-5. Os **pesos são ajustados** para reduzir esse erro.
+4. A função de perda mede o erro entre previsão e valor real.
+5. Os pesos são ajustados para reduzir esse erro.
 6. Repete-se até o erro ser minimizado.
 
-> Nem sempre é possível atingir o mínimo do erro. O treino segue até obter um modelo
-> **satisfatório** para o problema — não necessariamente perfeito.
+> Nem sempre dá para chegar ao erro mínimo. O treino segue até obter um modelo satisfatório para o
+> problema, mesmo que ele ainda erre de vez em quando.
 
-## 1.3 Os quatro tipos de problema
+### 1.3 Os quatro tipos de problema
 
 | Problema | Definição | Exemplo do material |
 |---|---|---|
 | **Classificação** | Separar elementos em subconjuntos por características previamente definidas | Separar bolas vermelhas e azuis; reconhecer dígitos 0–9 |
-| **Regressão** | Prever um valor numérico a partir de **outros atributos** do mesmo elemento | Prever autonomia (km) a partir da potência do motor (cv) |
-| **Previsão de série temporal** | Prever um valor usando **o histórico do próprio atributo** | Projetar o próximo ponto de uma série |
+| **Regressão** | Prever um valor numérico a partir de outros atributos do mesmo elemento | Prever autonomia (km) a partir da potência do motor (cv) |
+| **Previsão de série temporal** | Prever um valor usando o histórico do próprio atributo | Projetar o próximo ponto de uma série |
 | **Criação e desenvolvimento** | Tarefa criativa baseada em experiência acumulada | Projetar uma casa com base em conhecimento de engenharia |
 
-### Regressão × Série temporal — a distinção que mais cai
+#### Regressão ou série temporal: como distinguir
 
-- **Regressão**: relaciona **dois ou mais atributos diferentes**.
-- **Série temporal**: o valor previsto depende **exclusivamente dos valores passados do mesmo atributo**.
+- Na regressão, relacionam-se atributos diferentes: a potência do motor ajuda a prever a autonomia.
+- Na série temporal, o valor previsto depende dos valores passados do mesmo atributo: as cotações
+  anteriores ajudam a prever a próxima.
 
-## 1.4 Por que usar RNAs em vez de fazer manualmente
+### 1.4 Por que usar RNAs em vez de fazer manualmente
 
-1. **Complexidade**: os cálculos e processos iterativos são inviáveis manualmente.
-2. **Interpretação de dados**: humanos frequentemente não interpretam os resultados corretamente.
-3. **Volume**: reconhecer um dígito é trivial para um humano; reconhecer **milhões** deles não é.
-   O problema não é a complexidade, é a **quantidade**.
+1. **Complexidade**: os cálculos e os processos iterativos são inviáveis à mão.
+2. **Interpretação**: mesmo com boas ferramentas, as pessoas muitas vezes leem mal os resultados.
+3. **Volume**: reconhecer um dígito é trivial para uma pessoa. Reconhecer milhões deles não é, e a
+   dificuldade aí está na quantidade.
 
-## 1.5 As quatro redes da disciplina
+### 1.5 As quatro redes da disciplina
 
-| Rede | Sigla | Aprendizado | Considera estrutura espacial? | Uso típico |
+| Rede | Sigla | Aprendizado | Considera a estrutura espacial? | Uso típico |
 |---|---|---|---|---|
-| Rede multicamadas | **MLP** | Supervisionado | ❌ Não | Classificação, regressão, caracteres manuscritos |
-| Rede convolucional | **CNN** | Supervisionado | ✅ Sim (convolução + pooling) | Imagens, detecção de objetos |
-| Rede competitiva | **RNC / SNN / SOM** | **Não supervisionado** | — (topologia própria) | Agrupamento/clusterização |
-| Rede temporal | **RNT / RNN** | Supervisionado ou não | — (dependência temporal) | Séries temporais, texto, sinais |
+| Rede multicamadas | **MLP** | Supervisionado | Não | Classificação, regressão, caracteres manuscritos |
+| Rede convolucional | **CNN** | Supervisionado | Sim, por convolução e pooling | Imagens, detecção de objetos |
+| Rede competitiva | **RNC** ou SOM | Não supervisionado | Não se aplica: organiza os dados numa grade própria | Agrupamento (clusterização) |
+| Rede temporal | **RNT** ou RNN | Supervisionado ou não | Não se aplica: o foco é a ordem no tempo | Séries temporais, texto, sinais |
 
-**LSTM** (*Long Short-Term Memory*) é a variante da RNT que mantém **memória interna** para aprender
-dependências de longo prazo — é a que se usa nos exercícios da disciplina.
+No aprendizado supervisionado, cada dado de treino vem com a resposta certa (o rótulo). No não
+supervisionado não há rótulo, e a rede organiza os dados pelas semelhanças entre eles.
+
+A LSTM (*Long Short-Term Memory*) é uma variante da RNT que mantém uma memória interna para aprender
+dependências de longo prazo. É ela que aparece nos exercícios da disciplina.
+
+> **Sobre as siglas:** o material também chama a rede competitiva de SNN (*Self-organizing Neural
+> Network*). Fora dele, SNN costuma significar *Spiking Neural Network*, que é outro tipo de rede.
 
 ---
 
-# UNIDADE 02 — Rede Neural MLP (Multi-Layer Perceptron)
+## Unidade 2: Rede Neural MLP (Multi-Layer Perceptron)
 
-## 2.1 Ambiente de desenvolvimento
+### 2.1 Ambiente de desenvolvimento
 
-Ferramentas oficiais da disciplina: **Anaconda + Spyder 5 + Python 3.1x**.
+A disciplina usa o Anaconda, o Spyder 5 e o Python 3. As redes são montadas com o Keras, a parte do
+TensorFlow que serve para criar e treinar modelos com poucas linhas de código. Estes são os passos do PDF
+da unidade 2, de 2023:
 
-Passo a passo:
 1. Baixar o Anaconda em `www.anaconda.com/products/individual`.
-2. Instalar com a opção **"Instalar apenas para mim"**.
-3. Abrir o **Anaconda Navigator** → aba **Environments** → **Create** (novo ambiente com Python atual).
+2. Instalar com a opção "Instalar apenas para mim".
+3. Abrir o Anaconda Navigator → aba Environments → Create (novo ambiente com Python atual).
 4. Ainda em *Environments*, buscar por `tensorflow` e instalar os pacotes:
    - `keras`
    - `tensorboard`
@@ -106,110 +212,140 @@ Passo a passo:
    - `tensorflow-intel`
    - `tensorflow-io-gcs-filesystem`
    - `transformers`
-5. Voltar à aba **Home** → instalar o **Spyder** → **Launch**.
-6. No Spyder: **View → Window layouts → Horizontal split**.
+5. Voltar à aba Home → instalar o Spyder → Launch.
+6. No Spyder: View → Window layouts → Horizontal split.
 
-> Para reabrir depois: Anaconda Navigator → Home → Launch no Spyder.
+Para conferir se deu certo, rode no console do Spyder:
 
-## 2.2 Conceito
+```python
+import tensorflow as tf
+print(tf.__version__)
+```
 
-- Cada neurônio da camada de entrada é chamado **perceptron**.
-- Os neurônios recebem os dados, aplicam uma **função de ativação** e geram uma saída.
-- A camada de saída realiza a **retropropagação do erro** (*backpropagation*), ajustando os pesos
-  para reduzir o erro e melhorar a previsão.
+Deve aparecer o número da versão instalada, sem mensagem de erro de importação. Nas próximas vezes,
+abra o Anaconda Navigator e clique em Launch, no Spyder da aba Home.
 
-## 2.3 Arquitetura: *fully connected*
+> **Atenção às versões:** o PDF pede "Python 3.1 (ou superior)", mas o TensorFlow atual exige uma versão
+> bem mais nova. Escolha, ao criar o ambiente, uma versão do Python que o TensorFlow suporte. Alguns
+> pacotes da lista, como o `tensorflow-estimator`, deixaram de acompanhar as versões recentes; se não
+> aparecerem na busca, siga sem eles.
 
-Cada neurônio de uma camada está conectado a **todos** os neurônios das camadas adjacentes
-(anterior e posterior). Os cálculos são "disparados" de camada em camada, sobrepondo valores
-existentes, até ativar a camada de saída.
+### 2.2 Conceito
 
-## 2.4 Como dimensionar as camadas 
+A MLP é formada por camadas de neurônios ligadas em sequência. Cada neurônio multiplica as entradas
+pelos pesos, soma tudo e passa o resultado por uma função de ativação, que gera a saída dele. No fim, a
+rede compara a previsão com a resposta certa e ajusta os pesos pela retropropagação do erro
+(*backpropagation*), detalhada na seção 2.10.
 
-Este é o ponto mais prático da unidade. Exemplo: classificar dígitos 0–9 em imagens **28×28**.
+> **Diferença em relação ao material:** o PDF chama de perceptron cada neurônio da camada de entrada e
+> diz que ele aplica uma função de ativação. No uso comum, o perceptron é o neurônio que faz a soma
+> ponderada e a ativação, ou seja, o das camadas ocultas e de saída. A camada de entrada só repassa os
+> valores.
+
+### 2.3 Arquitetura: *fully connected*
+
+Cada neurônio de uma camada está ligado a todos os neurônios das camadas vizinhas, a anterior e a
+seguinte. Os cálculos passam de camada em camada até chegar à saída.
+
+### 2.4 Como dimensionar as camadas
+
+A regra prática da unidade, aplicada à classificação de dígitos de 0 a 9 em imagens de 28×28 pixels. É o
+formato do MNIST, uma base pública de dígitos manuscritos que volta a aparecer nas unidades 3 e 4.
 
 | Camada | Regra | Cálculo do exemplo |
 |---|---|---|
-| **Entrada** | = quantidade de dados de **um único elemento** | 28 × 28 = **784 neurônios** |
-| **Saída** | = quantidade de **classes** do problema | dígitos 0–9 = **10 neurônios** |
-| **Oculta** | ponto de partida: **(entrada + saída) ÷ 2** | (784 + 10) ÷ 2 = **397 neurônios** |
+| **Entrada** | = quantidade de dados de um único elemento | 28 × 28 = 784 neurônios |
+| **Saída** | = quantidade de classes do problema | dígitos 0–9 = 10 neurônios |
+| **Oculta** | ponto de partida: (entrada + saída) ÷ 2 | (784 + 10) ÷ 2 = 397 neurônios |
 
-> ⚠️ A regra da camada oculta **não é uma lei** — é apenas um ponto de partida. Determinar o número
-> de neurônios e de camadas ocultas é um dos maiores desafios no desenvolvimento de qualquer rede
-> neural. É preciso **treinar várias vezes** e comparar o desempenho.
+> **Atenção:** a regra da camada oculta é só um ponto de partida. Acertar o número de neurônios e de
+> camadas ocultas é uma das maiores dificuldades de qualquer rede neural, e exige treinar várias vezes e
+> comparar os resultados.
 
-**Ativação da saída (classificação):** apenas **1 neurônio é ativado**. Se a entrada for a imagem
-do dígito 4 e o modelo estiver bem treinado, o **quarto neurônio** da saída dispara — os demais ficam em 0.
+Na classificação, cada neurônio da saída dá a probabilidade da sua classe (com a softmax, seção 2.5), e a
+resposta da rede é o neurônio de maior valor. O alvo do treino é 1 no neurônio certo e 0 nos demais. Na
+prática, os valores ficam entre esses extremos e somam 1.
 
-## 2.5 Funções de ativação
+> **Cuidado com a contagem:** o material diz que a imagem do dígito 4 ativa "o quarto neurônio". Como as
+> classes vão de 0 a 9, o dígito 4 corresponde ao quinto neurônio, que em Python tem índice 4, porque a
+> contagem começa em 0.
 
-Algoritmos que fazem os cálculos internos para disparar sinais entre neurônios de duas camadas.
+### 2.5 Funções de ativação
+
+São as funções que transformam a soma ponderada de cada neurônio na saída dele.
 
 | Função | Comportamento | Onde usar |
 |---|---|---|
 | **ReLU** (*Rectified Linear Unit*) | Retorna 0 se a entrada for negativa; senão retorna a própria entrada | Camadas ocultas (padrão) |
-| **Sigmoid** (logística) | `1 / (1 + e^(-x))` → mapeia probabilidades | Saída binária |
-| **Tangente hiperbólica** | `(e^x - e^(-x)) / (e^x + e^(-x))` → mapeia entre **-1 e 1** | Entradas simétricas sobre o eixo X |
-| **Softmax** | Mapeia vetores de reais → vetores de **probabilidades** | **Camada de saída** em classificação multiclasse |
+| **Sigmoid** (logística) | `1 / (1 + e^(-x))`: leva qualquer valor para entre 0 e 1, o que permite ler a saída como probabilidade | Saída binária |
+| **Tangente hiperbólica** (tanh) | `(e^x - e^(-x)) / (e^x + e^(-x))`: leva qualquer valor para entre -1 e 1 | Entradas simétricas em torno de zero |
+| **Softmax** | Transforma os valores da camada em probabilidades, uma por neurônio, que somam 1 | Camada de saída em classificação multiclasse |
 
-## 2.6 Funções de perda (função custo)
+### 2.6 Funções de perda (função custo)
 
-Medem a discrepância entre previsões e dados reais, permitindo acompanhar a evolução do aprendizado.
+Medem a diferença entre as previsões e os dados reais, e assim mostram se a rede está aprendendo.
 
 | Função de perda | Tipo de problema |
 |---|---|
 | **Erro quadrático médio (MSE)** | Regressão |
 | **Entropia cruzada** | Classificação |
-| **Entropia cruzada binária** | Classificação com **apenas 2 classes** |
+| **Entropia cruzada binária** | Classificação com apenas 2 classes |
 | **Erro absoluto médio (MAE)** | Regressão (média das diferenças absolutas) |
 
-## 2.7 Otimizadores
+### 2.7 Otimizadores
 
-Ajustam os pesos dos neurônios durante o treinamento.
+Ajustam os pesos dos neurônios durante o treinamento. Todos partem do gradiente, a medida de quanto a
+perda muda quando um peso muda (seção 2.10).
 
 | Otimizador | Característica |
 |---|---|
-| **SGD** (*Stochastic Gradient Descent*) | Atualiza os pesos pelo gradiente negativo da função de perda |
+| **SGD** (*Stochastic Gradient Descent*) | Move os pesos na direção contrária à do gradiente da função de perda |
 | **Adam** (*Adaptive Moment Estimation*) | Trabalha com médias móveis do gradiente; eficaz com dados diversos |
 | **RMSprop** | Modula a taxa de aprendizado, evita oscilações, acelera a convergência |
-| **Adagrad** | Adapta a taxa de aprendizado **para cada parâmetro individualmente**; bom quando os pesos têm escalas muito diferentes |
+| **Adagrad** | Adapta a taxa de aprendizado para cada parâmetro individualmente; bom quando os pesos têm escalas muito diferentes |
 
-> **Convergência** = ponto em que não há mais melhorias significativas de performance.
+> A convergência é o ponto em que o treino deixa de trazer melhora significativa.
 
-## 2.8 Métricas de desempenho
+### 2.8 Métricas de desempenho
+
+Nas fórmulas, VP são os verdadeiros positivos, FP os falsos positivos e FN os falsos negativos.
 
 | Métrica | O que mede |
 |---|---|
-| **Acurácia** | Quantidade de acertos sobre a quantidade treinada (a mais básica e usada) |
-| **Precisão** | VP ÷ (VP + FP) — dos que previ como positivos, quantos eram mesmo |
-| **Recall** (sensibilidade) | VP ÷ (VP + FN) — dos que eram positivos, quantos eu encontrei |
-| **F1-Score** | Média combinada entre precisão e recall |
+| **Acurácia** | Acertos ÷ total de previsões. É a mais básica e a mais usada |
+| **Precisão** | VP ÷ (VP + FP): dos que previ como positivos, quantos eram mesmo |
+| **Recall** (sensibilidade) | VP ÷ (VP + FN): dos que eram positivos, quantos encontrei |
+| **F1-Score** | 2 · precisão · recall ÷ (precisão + recall), a média harmônica das duas |
 
-## 2.9 Épocas e amostras 
+### 2.9 Épocas e lotes
 
-**Época** = número de rodadas que a rede executa dentro de um mesmo treinamento.
-**Amostras (batch)** = quantos elementos são processados por rodada.
+- **Época** é uma passagem completa da rede por todo o conjunto de treino.
+- **Lote** (*batch*) é o grupo de amostras processado antes de cada atualização dos pesos. O material
+  chama o tamanho do lote de "número de amostras", e no Keras ele é o parâmetro `batch_size`.
 
-**Exemplo didático do material** (base com 20 elementos):
+Este é o exemplo do material, com uma base de 20 elementos:
 
 ```
-Base total: 20 elementos
-Divisão:    70% treino (14 elementos) / 30% teste (6 elementos)
-            → a divisão pode ser aleatória ou sequencial (depende do algoritmo)
+Base total:   20 elementos
+Divisão:      70% treino (14 elementos) / 30% teste (6 elementos)
+              pode ser aleatória ou sequencial, conforme o algoritmo
 
-Configuração: épocas = 7, amostras = 2
-Resultado:    7 baterias × 2 elementos = 14 elementos → percorre todo o subconjunto de treino
+Configuração: épocas = 7, lote = 2
+Cada época:   14 elementos ÷ 2 por lote = 7 lotes
+Treino todo:  7 épocas × 7 lotes = 49 lotes, e cada elemento é visto 7 vezes
 ```
 
-Os pesos são atualizados **a cada lote (batch)** — não apenas ao final da época. Veja o detalhamento
-completo na seção 2.10 a seguir.
+> **Diferença em relação ao material:** o PDF da unidade 2 lê esse exemplo como 7 rodadas de 2 elementos,
+> que somariam os 14, com os pesos atualizados no fim de cada época. O Keras não funciona assim, e o
+> próprio PDF da unidade 3 define a época como a passagem completa pelo treino. A conta do material só
+> parece fechar porque o número de épocas (7) é igual ao número de lotes por época (7).
 
-## 2.10 Como funciona a atualização de pesos, em detalhe 
+### 2.10 Como funciona a atualização de pesos, em detalhe
 
-A seção anterior (2.9) simplifica um pouco o processo. Esta seção detalha **o que acontece dentro
-de cada lote**, conectando forward pass, backpropagation e otimizador (seção 2.7).
+Aqui está o que acontece dentro de cada lote: a passagem dos dados para frente, o cálculo da perda, a
+backpropagation e o trabalho do otimizador da seção 2.7.
 
-### A hierarquia real do treinamento
+#### Época, lote e step
 
 ```
 Dataset de treino
@@ -218,158 +354,139 @@ Dataset de treino
               └── Step (1 atualização de pesos)
 ```
 
-**Ponto-chave:** os pesos são atualizados **a cada lote**, não ao final da época. Uma época com
-vários lotes tem **várias atualizações de peso** — uma por lote. "Época" é a unidade que garante que
-a rede viu todos os dados de treino pelo menos uma vez; **"lote" é a unidade real de atualização.**
+**Os pesos mudam a cada lote, e não no fim da época.** Uma época com vários lotes tem várias
+atualizações, uma por lote. A época só garante que a rede viu todos os dados de treino.
 
-### O que acontece dentro de um único step (1 lote)
+#### O que acontece em um step
 
-**a) Forward pass (propagação para frente)**
-Os dados do lote atravessam a rede, camada por camada:
+**a) Forward pass (propagação para frente).** Os dados do lote atravessam a rede, camada por camada, até
+gerar uma previsão `ŷ` para cada amostra:
 
 ```
 z = (pesos · entrada) + viés
 a = função_de_ativação(z)
 ```
 
-...até chegar à saída, gerando uma previsão `ŷ` para cada amostra do lote.
+O viés (*bias*) é um valor próprio de cada neurônio, somado à conta e ajustado no treino junto com os pesos.
 
-#### 🔍 Zoom: o que acontece com UMA amostra individual
-
-**1. A amostra vira um vetor de números.** Antes de tudo, a amostra (imagem, linha de tabela...) já
-foi convertida em um **vetor numérico**, geralmente normalizado entre 0 e 1. No MNIST (seção 2.4),
-uma imagem 28×28 vira um vetor de **784 valores** (um por pixel). A camada de entrada **não faz
-cálculo nenhum** — apenas segura esses valores para repassar à primeira camada oculta.
-
-**2. Cada neurônio faz duas operações.** Como a MLP é *fully connected* (seção 2.3), **cada neurônio
-recebe o vetor inteiro da camada anterior** — não um pedaço dele. Por isso cada neurônio tem seu
-próprio conjunto de pesos: um peso por conexão que chega até ele.
+**b) Cálculo da perda.** Compara-se `ŷ` (previsto) com `y` (real) usando a função de perda da seção 2.6, e
+tira-se a média das `m` amostras do lote:
 
 ```
-z = (x1·w1 + x2·w2 + ... + xn·wn) + viés   ← soma ponderada de TUDO que chega no neurônio
-a = função_de_ativação(z)                   ← "decide" o quanto esse neurônio dispara
+perda_do_lote = média( L(y_i, ŷ_i) )
 ```
 
-O valor `a` já ativado vira, por sua vez, **uma das entradas** de todos os neurônios da camada
-seguinte. Repete-se camada após camada até a saída.
+**c) Backpropagation (retropropagação do erro).** Para cada peso, a rede precisa saber: se eu aumentar
+este peso um pouquinho, a perda sobe ou desce, e quanto? A resposta é o gradiente (`∂perda/∂peso`).
 
-**3. Exemplo numérico completo** — rede 2 entradas → 2 ocultos → 1 saída.
-Classificar se uma fruta é "maçã" (1) ou "não maçã" (0), com dois atributos normalizados:
-peso `x1 = 0.8` e intensidade de cor `x2 = 0.3`.
-
-*Camada oculta (2 neurônios, ativação ReLU):*
+A rede é uma cadeia de camadas, então o gradiente de um peso do início depende de tudo o que vem depois
+dele. A backpropagation resolve isso com a regra da cadeia do cálculo, de trás para frente:
 
 ```
-Neurônio h1:
-  z_h1 = (0.8 × 0.5) + (0.3 × -0.2) + 0.1  = 0.40 - 0.06 + 0.10 =  0.44
-  a_h1 = ReLU(0.44)  = 0.44        ← positivo, passa direto
-
-Neurônio h2:
-  z_h2 = (0.8 × -0.3) + (0.3 × 0.6) + -0.1 = -0.24 + 0.18 - 0.10 = -0.16
-  a_h2 = ReLU(-0.16) = 0           ← negativo, o ReLU zera
+1. Calcula o erro na camada de saída (a derivada da perda, ponderada pela derivada da ativação)
+2. Propaga esse erro para a camada anterior, multiplicando pelos pesos que ligam as duas
+3. Repete até a primeira camada que tem pesos
 ```
 
-> Note que `h2` **"morreu"** para esta amostra (saída 0). Isso é normal: é assim que a ReLU
-> introduz não-linearidade — nem todo neurônio "acha relevante" cada amostra.
+No final, cada peso tem o seu gradiente: um número que diz em que direção, e com que força, aquele peso
+contribuiu para o erro do lote.
 
-*Camada de saída (1 neurônio, ativação Sigmoid — classificação binária):*
-
-```
-z_out = (0.44 × 0.7) + (0 × 0.9) + 0.05 = 0.308 + 0 + 0.05 = 0.358
-a_out = Sigmoid(0.358) = 1 / (1 + e^-0.358) ≈ 0.588
-```
-
-**Resultado:** `ŷ = 0.588` → a rede estima **58,8% de chance** de ser maçã.
-
-**4. Perda dessa amostra.** Se o rótulo verdadeiro é `y = 1`, com binary crossentropy (seção 2.6):
-
-```
-L = -[y·log(ŷ) + (1-y)·log(1-ŷ)] = -log(0.588) ≈ 0.531
-```
-
-Quanto mais perto `ŷ` estivesse de 1, menor seria essa perda.
-
-**5. O que ainda NÃO aconteceu:**
-- ❌ Nenhum peso foi atualizado. O forward pass só produz previsão e perda.
-- ❌ A backpropagation **não roda por amostra**. Em *mini-batch*, todas as amostras do lote passam
-  pela rede primeiro (em paralelo, via multiplicação de matrizes — é assim que GPUs aceleram o
-  treino), suas perdas individuais são calculadas, e só então tira-se a **média do lote**. A
-  backpropagation roda **uma vez** sobre essa média, gerando **um** gradiente por peso e **uma**
-  atualização por lote.
-
-**Ciclo de vida de uma amostra, em resumo:**
-
-```
-1. vetor de entrada (pixels, atributos...) entra na rede
-2. cada camada oculta: soma ponderada de tudo que chega + ativação → repete até a saída
-3. camada de saída produz a previsão (ŷ)
-4. compara ŷ com o rótulo real (y) → calcula a perda DESSA amostra
-5. essa perda entra na média do lote → só aí a rede "aprende" (backprop + atualização)
-```
-
-**b) Cálculo da perda**
-Compara-se `ŷ` (previsto) com `y` (real) usando a função de perda (seção 2.6):
-
-```
-perda_do_lote = média( L(y_i, ŷ_i) )  para as m amostras do lote
-```
-
-**c) Backpropagation (retropropagação do erro)**
-A rede precisa saber: *"para cada peso, se eu aumentar um pouquinho esse peso, a perda sobe ou desce,
-e quanto?"* Essa sensibilidade é o **gradiente** (`∂perda/∂peso`).
-
-Como a rede é uma cadeia de camadas (entrada → oculta → oculta → saída), o gradiente de um peso no
-início depende de tudo que vem depois dele. A backpropagation calcula isso aplicando a **regra da
-cadeia do cálculo**, de trás para frente:
-
-```
-1. Calcula o erro na camada de SAÍDA (diferença entre previsto e real, ponderada pela derivada da ativação)
-2. Propaga esse erro para a camada anterior, multiplicando pelos pesos que conectam as duas camadas
-3. Repete até chegar na camada de ENTRADA
-```
-
-No final, **cada peso da rede tem seu próprio gradiente** — um número que diz o quanto e em que
-direção aquele peso específico contribuiu para o erro do lote.
-
-**d) Atualização dos pesos (o otimizador entra aqui)**
-Com o gradiente em mãos, o otimizador atualiza cada peso. Forma mais simples (SGD puro):
+**d) Atualização dos pesos.** Com os gradientes prontos, o otimizador ajusta cada peso. A forma mais
+simples é a do SGD puro:
 
 ```
 peso_novo = peso_antigo − taxa_de_aprendizado × gradiente
 ```
 
-- Gradiente positivo (aumentar o peso aumentaria o erro) → o peso **diminui**.
-- Gradiente negativo → o peso **aumenta**.
-- A **taxa de aprendizado** controla o tamanho do passo: grande demais e o treino oscila sem
-  convergir; pequena demais e o treino fica lento.
+- Se o gradiente é positivo, aumentar o peso aumentaria o erro, então o peso diminui.
+- Se é negativo, o peso aumenta.
+- A taxa de aprendizado controla o tamanho do passo. Grande demais, o treino oscila sem convergir;
+  pequena demais, fica lento.
 
-Otimizadores mais sofisticados (Adam, RMSprop — seção 2.7) seguem a mesma ideia base, mas ajustam o
-tamanho do passo automaticamente usando um histórico dos gradientes anteriores — por isso convergem
-mais rápido e são menos sensíveis à escolha manual da taxa de aprendizado.
+Otimizadores como Adam e RMSprop partem da mesma ideia, mas ajustam o tamanho do passo de cada peso com
+base no histórico dos gradientes. Em geral convergem mais rápido e dependem menos de uma taxa de
+aprendizado escolhida a dedo.
 
-### Encaixando época × lote × atualizações — com o exemplo da seção 2.9
+#### Uma amostra atravessando a rede, com números
 
-Base de 20 elementos, 70% treino (14 elementos), épocas = 7, amostras (batch) = 2:
+**1. A amostra vira um vetor.** Antes do treino, cada amostra (uma imagem, uma linha de tabela) é
+convertida em números, geralmente normalizados entre 0 e 1. No MNIST, uma imagem de 28×28 vira um vetor
+de 784 valores, um por pixel. A camada de entrada não calcula nada: só repassa esses valores.
+
+**2. Cada neurônio faz duas operações.** Na MLP, todo neurônio recebe o vetor inteiro da camada anterior
+e tem um peso para cada conexão que chega:
 
 ```
-14 elementos de treino ÷ batch de 2  =  7 lotes por época
-
-1 época = 7 lotes = 7 forward pass + 7 backpropagation + 7 atualizações de peso
-
-7 épocas × 7 lotes  =  49 atualizações de peso no treinamento inteiro
-                        
+z = (x1·w1 + x2·w2 + ... + xn·wn) + viés   ← soma ponderada de tudo o que chega
+a = função_de_ativação(z)                  ← decide o quanto o neurônio dispara
 ```
 
-| Batch size | Nome técnico | Atualizações por época (14 elementos) |
+O valor `a` vira uma das entradas de todos os neurônios da camada seguinte, e o processo se repete até a
+saída.
+
+**3. A conta completa.** A rede do exemplo tem 2 entradas, 2 neurônios ocultos e 1 saída, e decide se uma
+fruta é maçã (1) ou não (0). Os atributos já normalizados são a massa, `x1 = 0,8`, e a intensidade da cor,
+`x2 = 0,3`. Os pesos e os vieses foram escolhidos só para o exemplo:
+
+| Neurônio | Pesos | Viés | Ativação |
+|---|---|---|---|
+| `h1` (oculto) | 0,5 e −0,2 | 0,1 | ReLU |
+| `h2` (oculto) | −0,3 e 0,6 | −0,1 | ReLU |
+| saída | 0,7 e 0,9 | 0,05 | Sigmoid |
+
+```
+Neurônio h1:
+  z = (0,8 × 0,5) + (0,3 × −0,2) + 0,1  = 0,40 − 0,06 + 0,10 =  0,44
+  a = ReLU(0,44)  = 0,44        ← positivo, passa direto
+
+Neurônio h2:
+  z = (0,8 × −0,3) + (0,3 × 0,6) − 0,1  = −0,24 + 0,18 − 0,10 = −0,16
+  a = ReLU(−0,16) = 0           ← negativo, a ReLU zera
+
+Saída:
+  z = (0,44 × 0,7) + (0 × 0,9) + 0,05   = 0,308 + 0 + 0,05 = 0,358
+  ŷ = Sigmoid(0,358) = 1 / (1 + e^−0,358) ≈ 0,589
+```
+
+A rede estima 58,9% de chance de ser maçã. O neurônio `h2` ficou em 0 para esta amostra, e isso é normal:
+é assim que a ReLU introduz a não linearidade.
+
+**4. A perda dessa amostra.** Se o rótulo verdadeiro é `y = 1`, a entropia cruzada binária (seção 2.6) dá:
+
+```
+L = −[y·ln(ŷ) + (1−y)·ln(1−ŷ)] = −ln(0,589) ≈ 0,530
+```
+
+Quanto mais perto de 1 estivesse `ŷ`, menor seria a perda.
+
+**5. O que ainda não aconteceu.** Nenhum peso mudou até aqui, porque o forward pass só produz a previsão
+e a perda. A backpropagation também não roda amostra por amostra: todas as amostras do lote passam pela
+rede (em paralelo, com multiplicação de matrizes, que é o que a GPU acelera), tira-se a média das perdas e
+só então ela roda, uma vez. Sai daí um gradiente por peso e uma atualização por lote.
+
+#### Época, lote e atualizações no exemplo da seção 2.9
+
+Com 14 elementos de treino, 7 épocas e lote de 2:
+
+```
+14 elementos ÷ lote de 2  =  7 lotes por época
+1 época  =  7 lotes  =  7 forward pass + 7 backpropagation + 7 atualizações de peso
+7 épocas × 7 lotes  =  49 atualizações no treinamento inteiro
+```
+
+O contador do otimizador no Keras confirma: um treino com 14 amostras, `batch_size=2` e `epochs=7` termina
+em 49 atualizações. O tamanho do lote muda esse número e também o nome da técnica:
+
+| Tamanho do lote | Nome técnico | Atualizações por época (14 ÷ lote) |
 |---|---|---|
 | 14 (todo o treino de uma vez) | *Batch Gradient Descent* | 1 |
 | 2 (o exemplo da seção 2.9) | *Mini-batch Gradient Descent* | 7 |
-| 1 | *Stochastic Gradient Descent* (SGD, sentido estrito) | 14 |
+| 1 | *Stochastic Gradient Descent* (SGD, no sentido estrito) | 14 |
 
-> Curiosidade: na prática (Keras/TensorFlow), o otimizador chamado `SGD` normalmente é usado em modo
-> *mini-batch* — o nome "estocástico" ficou histórico, mas hoje quase ninguém usa batch size = 1.
+> No Keras, o otimizador chamado `SGD` normalmente trabalha com mini-lotes. O nome "estocástico" ficou,
+> mas quase ninguém mais treina com lote de tamanho 1.
 
-### Resumo visual do ciclo completo
+#### O ciclo completo em pseudocódigo
 
 ```
 para cada ÉPOCA (1 a N):
@@ -379,87 +496,87 @@ para cada ÉPOCA (1 a N):
         2. calcula perda → compara previsão com valor real
         3. backpropagation → calcula o gradiente de CADA peso
         4. otimizador atualiza CADA peso usando seu gradiente
-    ao final da época: avalia perda/métrica no conjunto de validação
+    ao final da época: avalia perda/métrica no conjunto de validação, se houver
 ```
 
-## 2.11 Técnicas contra overfitting e de validação 
+### 2.11 Técnicas contra overfitting e de validação
 
-Estas técnicas não aparecem explicitamente nos slides da unidade 02, mas complementam o que já foi
-visto (épocas, camada oculta, treino/teste) e resolvem exatamente o problema descrito na conclusão
-da unidade (seção 2.12): valores de configuração ruins levam a um modelo que **decora o treino em
-vez de aprender o padrão**.
+O material da unidade 2 não trata destas técnicas. Elas estão aqui porque atacam um problema de qualquer
+rede: o overfitting (sobreajuste), quando o modelo decora o treino em vez de aprender o padrão e passa a
+errar com dados novos.
 
-### Dropout
+#### Dropout
 
-Durante o treinamento, a cada época/lote, a rede **desliga aleatoriamente uma fração dos neurônios**
-(ex.: 20%, 50%) de uma camada — eles não participam daquele passo de treino.
+Durante o treinamento, a cada lote, a rede desliga ao acaso uma fração dos neurônios de uma camada (20% ou
+50%, por exemplo). Eles não participam daquele passo.
 
-- **Por que funciona:** impede que a rede "decore" o caminho específico entre certos neurônios
-  (co-adaptação). Força cada neurônio a aprender características úteis por conta própria, não
-  dependentes de vizinhos específicos.
-- **Quando usar:** só durante o treino. Na inferência (previsão real), todos os neurônios voltam a
-  funcionar normalmente.
+- **Por que funciona:** a rede não consegue depender do caminho entre certos neurônios específicos
+  (co-adaptação), então cada um precisa aprender algo útil por conta própria.
+- **Quando usar:** só no treino. Na previsão real, todos os neurônios voltam a funcionar.
 
 ```python
-# Keras
+from tensorflow.keras.layers import Dense, Dropout
+
+# supõe que model, um Sequential do Keras, já existe
 model.add(Dense(128, activation='relu'))
 model.add(Dropout(0.3))  # desliga 30% dos neurônios desta camada a cada passo
 ```
 
-### Regularização L1 e L2
+#### Regularização L1 e L2
 
-Adicionam uma **penalidade ao valor dos pesos** dentro da própria função de perda, forçando os
-pesos a ficarem pequenos.
+Somam à função de perda uma penalidade pelo tamanho dos pesos, o que força a rede a mantê-los pequenos.
 
-| | L1 (Lasso) | L2 (Ridge / *weight decay*) |
+| | L1 (Lasso) | L2 (Ridge ou *weight decay*) |
 |---|---|---|
-| Penalidade | soma dos **valores absolutos** dos pesos | soma dos **quadrados** dos pesos |
-| Efeito | tende a **zerar** pesos pouco relevantes → esparsidade (seleciona atributos) | encolhe todos os pesos de forma suave, raramente zera |
+| Penalidade | soma dos valores absolutos dos pesos | soma dos quadrados dos pesos |
+| Efeito | tende a zerar os pesos pouco relevantes, o que funciona como seleção de atributos | encolhe todos os pesos de forma suave, e raramente zera algum |
 | Uso típico | quando se suspeita que só alguns atributos importam | caso geral, mais comum em redes neurais |
 
-- **Por que funciona:** pesos muito grandes fazem a rede reagir de forma extrema a pequenas
-  variações da entrada — sinal de que está decorando o ruído do treino, não o padrão. Penalizar
-  pesos grandes suaviza o modelo.
+- **Por que funciona:** pesos muito grandes fazem a rede reagir de forma extrema a pequenas variações da
+  entrada, sinal de que ela está decorando o ruído do treino. Penalizá-los suaviza o modelo.
 
 ```python
+from tensorflow.keras.layers import Dense
 from tensorflow.keras.regularizers import l2
+
+# 0.01 é a força da penalidade: quanto maior, menores ficam os pesos
 model.add(Dense(128, activation='relu', kernel_regularizer=l2(0.01)))
 ```
 
-### Early Stopping
+#### Early Stopping
 
-Monitora uma métrica no **conjunto de validação** (não no treino) a cada época e **interrompe o
-treinamento** quando essa métrica para de melhorar por N épocas seguidas (*patience*).
+Acompanha uma métrica no conjunto de validação a cada época e interrompe o treinamento quando ela para de
+melhorar por N épocas seguidas (o parâmetro *patience*).
 
-- **Por que funciona:** o erro de validação tipicamente desce, atinge um mínimo, e depois volta a
-  subir enquanto o erro de treino continua caindo — sinal de overfitting. Early stopping captura o
-  modelo **no ponto de virada**, antes de começar a decorar o treino.
+- **Por que funciona:** o erro de validação costuma descer, chegar a um mínimo e voltar a subir enquanto o
+  erro de treino continua caindo. Essa virada é o overfitting começando, e o early stopping guarda o
+  modelo daquele ponto.
 
 ```python
 from tensorflow.keras.callbacks import EarlyStopping
+
+# supõe que model, X_train e y_train já existem; 20% do treino vira validação
 es = EarlyStopping(monitor='val_loss', patience=5, restore_best_weights=True)
 model.fit(X_train, y_train, validation_split=0.2, epochs=200, callbacks=[es])
 ```
 
-### Validação cruzada (*cross-validation*)
+#### Validação cruzada (*cross-validation*)
 
-Em vez de uma única divisão treino/teste (como o 70/30 da seção 2.9), divide-se os dados em
-**k partes (folds)**. Treina-se k vezes, cada vez usando k-1 partes para treino e a parte restante
-para teste, alternando qual parte fica de fora (*k-fold cross-validation*). No final, calcula-se a
-média do desempenho nas k rodadas.
+Em vez de uma única divisão entre treino e teste, como a de 70/30 da seção 2.9, os dados são divididos em
+k partes (*folds*). O modelo é treinado k vezes, cada vez com k−1 partes no treino e a parte restante no
+teste, e o desempenho final é a média das k rodadas (*k-fold cross-validation*).
 
-- **Por que funciona:** uma única divisão treino/teste pode enganar por sorte (a parte de teste
-  calhou de ser "fácil" ou "difícil"). Rodar k vezes com partes diferentes dá uma estimativa mais
-  confiável e robusta do desempenho real do modelo.
+- **Por que funciona:** numa divisão única, a parte de teste pode ter saído fácil ou difícil por sorte. Com
+  k rodadas em partes diferentes, a estimativa do desempenho fica mais confiável.
 
-> Cross-validation tradicional embaralha os dados aleatoriamente entre os folds. Isso é
-> **problemático para séries temporais** (ver RNT, unidade 06), pois usa dados "do futuro" para
-> treinar e prever "o passado", vazando informação que o modelo não teria disponível na prática.
+> A validação cruzada comum embaralha os dados entre os folds, e por isso não serve para séries temporais
+> (unidade 6): ela treinaria com dados do futuro para prever o passado, usando uma informação que o modelo
+> não teria na vida real.
 
-### Walk-forward validation
+#### Walk-forward validation
 
-É a validação cruzada **adaptada para séries temporais**, respeitando a ordem cronológica dos
-dados. Em vez de partes aleatórias, a janela de treino avança no tempo:
+É a versão da validação cruzada para séries temporais. Ela respeita a ordem cronológica: a janela de treino
+avança no tempo e o teste é sempre o ponto seguinte.
 
 ```
 Rodada 1: treino[1..10]  → testa em [11]
@@ -468,75 +585,74 @@ Rodada 3: treino[1..12]  → testa em [13]
 ...
 ```
 
-(ou com janela deslizante de tamanho fixo, em vez de sempre crescente, dependendo da variante).
+Existe também a variante com janela de tamanho fixo, que desliza em vez de crescer.
 
-- **Por que funciona:** simula a situação real de uso do modelo — prever o próximo valor **usando
-  só o que já aconteceu até ali**, nunca dados futuros. É a forma correta de validar os modelos de
-  RNT/LSTM das unidades 06 a 08, em vez do split fixo usado nos exemplos didáticos do material.
+- **Por que funciona:** simula o uso real, em que se prevê o próximo valor só com o que já aconteceu. Uma
+  divisão única, com o período mais antigo no treino e o mais recente no teste, também respeita a ordem,
+  mas mede o desempenho num período só.
 
-## 2.12 Conclusão da unidade
+### 2.12 Conclusão da unidade
 
-Valores fora dos padrões corretos → **função de perda muito alta e precisão muito baixa**.
-Os parâmetros que mais influenciam: funções de ativação e de perda, número de neurônios na camada
-oculta, percentual treino/teste (70/30) e número de épocas.
+Parâmetros mal escolhidos levam a uma função de perda muito alta e a uma precisão muito baixa. O material
+destaca as funções de ativação e de perda, o número de neurônios na camada oculta, a divisão entre treino e
+teste (70/30) e o número de épocas.
 
 ---
 
-# UNIDADE 03 — Rede Neural Convolucional (CNN)
+## Unidade 3: Rede Neural Convolucional (CNN)
 
-## 3.1 Conceito — e por que não usar uma MLP para imagens?
+### 3.1 Conceito e por que não usar uma MLP para imagens
 
-Arquitetura de **rede neural profunda** para **visão computacional** (reconhecimento de imagens,
-processamento de vídeo). Projetada para lidar com a **alta dimensionalidade** dos dados de imagem
-e aprender **padrões visuais complexos** e **características hierárquicas**.
+A CNN é uma arquitetura de rede neural profunda usada em visão computacional, como reconhecimento de
+imagens e processamento de vídeo. Ela foi projetada para dados com muitas dimensões e aprende padrões
+visuais em níveis: primeiro bordas, depois formas, depois objetos.
 
-Mas a pergunta central da unidade é: **a MLP já classifica dígitos do MNIST — por que precisamos da
-CNN?** Há dois problemas graves em jogar uma imagem numa MLP.
+A MLP já consegue classificar os dígitos do MNIST, então por que usar outra rede? Porque entregar uma
+imagem a uma MLP traz dois problemas.
 
-### Problema 1: a explosão de parâmetros
+#### Problema 1: a explosão de parâmetros
 
-Lembre da regra da seção 2.4: a camada de entrada tem 1 neurônio por dado do elemento. Isso funciona
-para 28×28 em escala de cinza, mas quebra em imagens reais:
+Pela regra da seção 2.4, a camada de entrada tem um neurônio por dado do elemento. Isso funciona para
+imagens de 28×28 em escala de cinza, mas não para uma foto comum:
 
-| Imagem | Neurônios de entrada | 1ª camada oculta (1000 neurônios) | Pesos só na 1ª camada |
+| Imagem | Neurônios de entrada | Neurônios na 1ª camada oculta | Pesos entre as duas |
 |---|---|---|---|
-| MNIST 28×28 cinza | 784 | 397 (regra da seção 2.4) | **≈ 311 mil** |
-| Foto 224×224 colorida (RGB) | 224 × 224 × 3 = **150.528** | 1000 | **≈ 150 milhões** |
+| MNIST 28×28 cinza | 28 × 28 = 784 | 397 (regra da seção 2.4) | 784 × 397 ≈ **311 mil** |
+| Foto 224×224 colorida (RGB) | 224 × 224 × 3 = 150.528 | 1.000 (valor de exemplo) | 150.528 × 1.000 ≈ **150 milhões** |
 
-Uma camada convolucional com 32 filtros 3×3 nessa mesma foto colorida usa **896 parâmetros**.
-Cento e cinquenta milhões contra novecentos — essa é a diferença de escala.
+Uma camada convolucional com 32 filtros 3×3 nessa mesma foto usa 896 parâmetros: (3 × 3 × 3 + 1) × 32,
+fórmula explicada na seção 3.2.
 
-### Problema 2: o Flatten destrói a vizinhança
+#### Problema 2: achatar a imagem destrói a vizinhança
 
-Para entrar numa MLP, a imagem precisa ser "esticada" num vetor. Veja o que acontece com uma imagem
-3×3:
+Para entrar numa MLP, a imagem precisa ser esticada num vetor, operação chamada de *flatten*. Veja o que
+acontece com uma imagem 3×3:
 
 ```
 Imagem original            Vetor achatado (o que a MLP recebe)
 ┌─────────┐
 │ A  B  C │                [ A  B  C  D  E  F  G  H  I ]
-│ D  E  F │        →         ↑                    ↑
-│ G  H  I │                  A e D eram VIZINHOS verticais,
+│ D  E  F │        →         ↑        ↑
+│ G  H  I │                  A e D eram vizinhos na vertical,
 └─────────┘                  mas ficaram a 3 posições de distância
 ```
 
-Para a MLP, `A` e `D` (vizinhos na imagem) não têm relação nenhuma — são apenas as posições 1 e 4 do
-vetor, tão distantes quanto quaisquer outras. **A informação de que pixels próximos formam bordas,
-texturas e formas simplesmente evaporou.** É exatamente isso que a unidade 01 quis dizer com
-"a MLP não leva em consideração a estrutura espacial dos dados".
+Para a MLP, `A` e `D` são apenas as posições 1 e 4 do vetor, sem nenhuma relação especial entre elas. A
+informação de que pixels próximos formam bordas, texturas e formas se perdeu. É isso que o material quer
+dizer, na unidade 1, com "a MLP não leva em consideração a estrutura espacial dos dados".
 
-### As três ideias que resolvem isso
+#### As três ideias que resolvem isso
 
 | Ideia | O que é | Consequência |
 |---|---|---|
-| **Campo receptivo local** | Cada neurônio olha apenas uma **pequena janela** (ex.: 3×3), não a imagem inteira | Preserva a vizinhança; corta drasticamente as conexões |
-| **Compartilhamento de pesos** | O **mesmo** filtro percorre a imagem toda | Poucos parâmetros + **invariância à translação**: um detector de borda aprendido no canto superior funciona no centro também |
-| **Hierarquia** | Camadas empilhadas combinam características simples em complexas | Bordas → cantos → partes de objeto → objeto |
+| **Campo receptivo local** | Cada neurônio olha só uma pequena janela (3×3, por exemplo), não a imagem inteira | Preserva a vizinhança e corta muito o número de conexões |
+| **Compartilhamento de pesos** | O mesmo filtro percorre a imagem toda | Poucos parâmetros, e um detector de borda aprendido num canto funciona em qualquer outro lugar da imagem |
+| **Hierarquia** | Camadas empilhadas combinam características simples em complexas | Bordas viram cantos, cantos viram partes, partes viram objetos |
 
-## 3.2 O vocabulário da CNN: canal, kernel, filtro e mapa de características
+### 3.2 O vocabulário da CNN: canal, kernel, filtro e mapa de características
 
-Antes de ver a convolução em ação, vale fixar quatro palavras que o material usa o tempo todo e que
-são a maior fonte de confusão da unidade. Elas se encaixam umas dentro das outras:
+Quatro palavras aparecem o tempo todo no estudo das CNNs e são fáceis de confundir. Elas se encaixam umas
+nas outras:
 
 ```
    CANAL     uma grade 2D de números (uma "fatia" do volume)
@@ -545,25 +661,27 @@ são a maior fonte de confusão da unidade. Elas se encaixam umas dentro das out
    MAPA      a grade 2D que UM filtro produz na saída
 ```
 
-E a regra que amarra tudo:
+A relação entre filtro, mapa e canal cabe em uma linha:
 
-> **1 filtro → 1 mapa de características → 1 canal da saída.**
+> 1 filtro → 1 mapa de características → 1 canal da saída.
 
 ![Canal, kernel, filtro e mapa de características](cnn_canal_filtro_kernel.png)
 
-### Canal: uma fatia 2D do volume
+No painel 1 da figura, a foto tem um canal só, então cada filtro tem um kernel e produz um mapa. No painel
+2, os três mapas viram três canais de entrada, e cada filtro passa a precisar de três kernels. O painel 3
+percorre a rede do MNIST que a seção 3.10 monta passo a passo.
 
-Um **canal** é uma "fatia" 2D de informação, empilhada em profundidade junto com outras fatias do
-**mesmo tamanho**, todas descrevendo **as mesmas posições espaciais**, mas cada uma guardando um
-tipo diferente de informação sobre elas.
+#### Canal: uma fatia 2D do volume
 
-**Imagem em escala de cinza (1 canal).** Cada pixel é **um único número** (intensidade de luz:
-0 = preto, 255 = branco, ou normalizado entre 0 e 1). A imagem inteira é **uma única matriz 2D**. É
-por isso que o MNIST (seção 2.4) tem shape `28 × 28 × 1` — o "1" no final é literalmente "1 canal".
+Um canal é uma "fatia" 2D de informação. Os canais de uma mesma imagem têm todos o mesmo tamanho e
+descrevem as mesmas posições, mas cada um guarda um tipo de informação sobre elas.
 
-**Imagem colorida RGB (3 canais).** Aqui o pixel não é mais 1 número — são **3 números**: quanto de
-Vermelho, quanto de Verde, quanto de Azul há naquela posição. A imagem inteira não é 1 grade, são
-**3 grades empilhadas**, cada uma do mesmo tamanho, cada uma alinhada aos mesmos pixels:
+**Imagem em escala de cinza (1 canal).** Cada pixel é um único número, a intensidade de luz: 0 é preto e
+255 é branco (ou de 0 a 1, depois de normalizar). A imagem inteira é uma matriz 2D. É por isso que o MNIST
+tem formato (*shape*) `28 × 28 × 1`: o 1 do final é o número de canais.
+
+**Imagem colorida RGB (3 canais).** Cada pixel são três números: quanto há de vermelho, de verde e de azul
+naquela posição. A imagem é formada por 3 grades empilhadas, do mesmo tamanho e alinhadas pixel a pixel:
 
 ```
      Canal R (vermelho)      Canal G (verde)       Canal B (azul)
@@ -577,20 +695,20 @@ Vermelho, quanto de Verde, quanto de Azul há naquela posição. A imagem inteir
    O pixel na posição (0,0) da imagem inteira é: (R=255, G=0, B=0) = vermelho puro
 ```
 
-Pense nisso como **3 folhas transparentes sobrepostas** — cada uma do mesmo tamanho, mostrando a
-mesma "forma", mas cada uma pintando uma cor diferente.
+Pense em três folhas transparentes sobrepostas: todas do mesmo tamanho e com o mesmo desenho, cada uma
+pintando uma cor.
 
-### Kernel × filtro: a diferença que o dia a dia apaga
+#### Kernel e filtro: qual é a diferença
 
-Os dois termos são usados como sinônimos na prática, mas tecnicamente não são a mesma coisa:
+Muita gente usa os dois termos como sinônimos, mas eles não são a mesma coisa:
 
 | Termo | O que é | Atua sobre |
 |---|---|---|
-| **Kernel** | a matriz 2D de pesos (ex.: 3×3) | **um único canal** |
-| **Filtro** | o conjunto completo: **um kernel por canal de entrada + 1 viés** | **o volume inteiro** |
+| **Kernel** | a matriz 2D de pesos (3×3, por exemplo) | um único canal |
+| **Filtro** | o conjunto completo: um kernel por canal de entrada, mais 1 viés | o volume inteiro |
 
-Quando a entrada tem só 1 canal, **kernel e filtro coincidem exatamente** — e é por isso que as
-pessoas os trocam à vontade. A diferença só aparece quando a entrada tem profundidade:
+Quando a entrada tem só 1 canal, o filtro tem um kernel só, e trocar os nomes não causa problema. A
+diferença aparece quando a entrada tem profundidade:
 
 ```
 1 FILTRO da camada (atuando sobre uma entrada RGB, 3 canais)
@@ -609,14 +727,14 @@ pessoas os trocam à vontade. A diferença só aparece quando a entrada tem prof
              1 MAPA DE CARACTERÍSTICAS (saída deste filtro)
 ```
 
-No Keras, `Conv2D(32, kernel_size=(3,3))` sobre uma imagem RGB significa: **32 filtros**, cada um
-sendo um volume **3×3×3** (3 kernels empilhados). O `kernel_size` descreve só a dimensão espacial de
-**cada kernel**; o `filters` diz quantos filtros — e portanto quantos mapas de saída — a camada gera.
+No Keras, `Conv2D(32, kernel_size=(3,3))` sobre uma imagem RGB cria 32 filtros, cada um com 3 kernels de
+3×3. O `kernel_size` descreve só a dimensão espacial de cada kernel. O primeiro argumento (`filters`) diz
+quantos filtros a camada tem e, portanto, quantos mapas ela gera.
 
-### A profundidade que fica escondida
+#### A profundidade do filtro
 
-Quando se diz "filtro 3×3", omite-se uma terceira dimensão: **o filtro sempre atravessa toda a
-profundidade da entrada**.
+Quando se diz "filtro 3×3", fica faltando a terceira dimensão: o filtro sempre atravessa toda a profundidade
+da entrada.
 
 | Entrada | "Filtro 3×3" na verdade é | Parâmetros de 1 filtro |
 |---|---|---|
@@ -624,19 +742,19 @@ profundidade da entrada**.
 | Imagem RGB (3 canais) | 3 × 3 × **3** | 27 + 1 = 28 |
 | Saída de uma conv com 32 filtros | 3 × 3 × **32** | 288 + 1 = 289 |
 
-Daí sai a fórmula de parâmetros de uma camada convolucional, usada na seção 3.10:
+Daí sai a fórmula de parâmetros de uma camada convolucional, em que F é o lado do kernel:
 
 ```
 params = (F × F × canais_entrada + 1) × nº_filtros
-                                  ↑
-                              o viés
+                                   ↑
+                                 o viés
 ```
 
-### Mapa de características: a saída de um filtro
+#### Mapa de características: a saída de um filtro
 
-Cada filtro produz exatamente **um** mapa de características: uma grade 2D em que cada posição diz
-"o quanto aquilo que este filtro procura apareceu aqui". Empilhando os mapas de todos os filtros da
-camada, tem-se o volume de saída — e **cada mapa vira um canal da entrada da camada seguinte**.
+Cada filtro produz um mapa de características: uma grade 2D em que cada posição diz o quanto aquilo que o
+filtro procura apareceu ali. Os mapas de todos os filtros, empilhados, formam o volume de saída, e cada mapa
+vira um canal da entrada da camada seguinte.
 
 ```
    ENTRADA              32 FILTROS             SAÍDA
@@ -644,14 +762,14 @@ camada, tem-se o volume de saída — e **cada mapa vira um canal da entrada da 
   (1 canal)           (32 detectores          (32 mapas de
                        diferentes)             características)
 
-  Um detecta bordas verticais, outro bordas horizontais,
-  outro manchas claras... a rede decide sozinha quais criar.
+  Um filtro pode detectar bordas verticais, outro bordas horizontais,
+  outro manchas claras. É a rede que decide quais criar.
 ```
 
-### O salto conceitual: "canal" muda de significado
+#### O que "canal" significa depois da primeira convolução
 
-Aqui mora a parte que mais confunde. Depois de uma `Conv2D` com 32 filtros, a saída tem 32 canais —
-mas esses 32 canais **não são mais cor**. Cada um é um mapa de características aprendido.
+Depois de uma `Conv2D` com 32 filtros, a saída tem 32 canais, mas eles já não são cores. Cada um é um mapa
+de características aprendido.
 
 | Onde | O que "canal" significa ali | Quantos canais tem |
 |---|---|---|
@@ -659,15 +777,14 @@ mas esses 32 canais **não são mais cor**. Cada um é um mapa de característic
 | Imagem RGB (entrada) | Componente de cor (R, G ou B) | 3 |
 | Saída de uma `Conv2D` | Um mapa de característica aprendido (borda, textura, mancha...) | = nº de filtros da camada |
 
-A palavra **"canal" generaliza**: a partir da 1ª camada convolucional, deixa de significar
-"componente de cor" e passa a significar "uma característica aprendida, guardada como grade 2D,
-empilhada com as demais". E o mais importante: **mecanicamente, a 2ª camada convolucional trata
-esses 32 canais exatamente como a 1ª tratou os 3 canais RGB** — cada filtro da 2ª camada terá 32
-kernels, um por canal de entrada (detalhado na seção 3.11).
+Ou seja, a partir da primeira camada convolucional, "canal" passa a significar uma característica aprendida,
+guardada como grade 2D. A conta não muda por causa disso: a segunda camada trata esses 32 canais como a
+primeira tratou os 3 canais RGB, e cada filtro dela tem 32 kernels, um por canal (seção 3.11).
 
-### A estrutura de dados (shape)
+#### A estrutura de dados (shape)
 
-Em Python/Keras, uma imagem ou volume é sempre um array 3D: `(altura, largura, canais)`.
+Em Python, com o Keras, uma imagem ou um volume é um array 3D no formato `(altura, largura, canais)`. No
+trecho abaixo, as três variáveis guardam dados já carregados:
 
 ```python
 imagem_cinza.shape    # (28, 28, 1)     - MNIST, 1 canal
@@ -675,20 +792,19 @@ imagem_colorida.shape # (224, 224, 3)   - foto RGB, 3 canais
 saida_conv.shape      # (26, 26, 32)    - depois de Conv2D(32, ...), 32 canais
 ```
 
-> É esse último número do shape — o canal — que determina **quantos kernels cada filtro precisa
-> ter**. Um filtro que entra num volume de 32 canais carrega 32 kernels, sempre.
+> O último número do shape, o de canais, determina quantos kernels cada filtro da próxima camada precisa
+> ter. Se entram 32 canais, cada filtro carrega 32 kernels.
 
-## 3.3 A operação de convolução, passo a passo
+### 3.3 A operação de convolução, passo a passo
 
-Esta é a operação que dá nome à rede. Vamos começar pelo caso mais simples, o de **uma
-entrada com um único canal** — aqui o filtro tem um kernel só, e os dois termos coincidem
-(seção 3.2). Um **kernel** é uma pequena matriz de pesos que **desliza** sobre a imagem; em
-cada posição faz-se a **multiplicação elemento a elemento** seguida da **soma** de tudo.
+Comecemos pelo caso mais simples: uma entrada com um único canal, em que o filtro tem um kernel só. O kernel
+é uma pequena matriz de pesos que desliza sobre a imagem. Em cada posição, multiplica-se elemento a elemento
+e soma-se tudo.
 
-### Os ingredientes
+#### Os ingredientes
 
-Imagine uma imagem 5×5 com uma **barra clara vertical no meio** (1 = pixel claro, 0 = escuro), e um
-filtro 3×3 **detector de bordas verticais**:
+Imagine uma imagem 5×5 com uma barra clara vertical no meio (1 é claro, 0 é escuro) e um filtro 3×3 que
+detecta bordas verticais:
 
 ```
       IMAGEM (5×5)                    FILTRO (3×3)
@@ -701,7 +817,7 @@ filtro 3×3 **detector de bordas verticais**:
    └───────────────┘            coluna direita)
 ```
 
-### Posição 1 — canto superior esquerdo
+#### Posição 1: canto superior esquerdo
 
 A janela 3×3 cobre as linhas 0–2 e colunas 0–2:
 
@@ -714,7 +830,7 @@ A janela 3×3 cobre as linhas 0–2 e colunas 0–2:
   └─────────┘        └──────────┘                    SOMA = -3
 ```
 
-### Posição 2 — desliza 1 pixel à direita (colunas 1–3)
+#### Posição 2: 1 pixel à direita (colunas 1 a 3)
 
 ```
   ┌─────────┐        ┌──────────┐
@@ -724,7 +840,7 @@ A janela 3×3 cobre as linhas 0–2 e colunas 0–2:
   └─────────┘        └──────────┘                    SOMA =  0
 ```
 
-### Posição 3 — desliza mais 1 pixel (colunas 2–4)
+#### Posição 3: mais 1 pixel à direita (colunas 2 a 4)
 
 ```
   ┌─────────┐        ┌──────────┐
@@ -734,41 +850,39 @@ A janela 3×3 cobre as linhas 0–2 e colunas 0–2:
   └─────────┘        └──────────┘                    SOMA =  3
 ```
 
-Repetindo para todas as posições (a janela também desce), obtém-se o **mapa de características**
+Repetindo para todas as posições, porque a janela também desce, obtém-se o mapa de características
 (*feature map*):
 
 ```
-   MAPA DE CARACTERÍSTICAS (3×3)        Depois da ReLU (seção 3.14)
+   MAPA DE CARACTERÍSTICAS (3×3)        Depois da ReLU (seção 2.5)
    ┌────────────┐                       ┌───────────┐
    │ -3   0   3 │                       │ 0   0   3 │
    │ -3   0   3 │       ReLU →          │ 0   0   3 │
    │ -3   0   3 │                       │ 0   0   3 │
    └────────────┘                       └───────────┘
-     ↑     ↑   ↑
-     │     │   └── borda DIREITA (claro→escuro): resposta +3
-     │     └────── interior uniforme: resposta 0
-     └──────────── borda ESQUERDA (escuro→claro): resposta -3
+      ↑   ↑   ↑
+      │   │   └── borda DIREITA (claro→escuro): resposta +3
+      │   └────── interior uniforme: resposta 0
+      └────────── borda ESQUERDA (escuro→claro): resposta -3
 ```
 
-**Leitura do resultado:** o filtro "acendeu" exatamente onde havia transição de intensidade e ficou
-em zero na região uniforme. **Foi isso que o material quis dizer com "extrair características como
-bordas, texturas e formas".** A ReLU então zera as respostas negativas, mantendo apenas as bordas
-naquela orientação específica.
+O filtro respondeu onde havia transição de intensidade e ficou em zero na região uniforme. É isso que o
+material chama de "extrair características relevantes, como bordas, texturas e formas". A ReLU zera as
+respostas negativas, então sobram só as bordas em que o claro passa para o escuro.
 
-> 🔑 **O que realmente é treinado:** nos exemplos acima os números do filtro foram escolhidos à mão
-> para ficar didático. Numa CNN real, **os valores do filtro são os pesos** — começam aleatórios e
-> são aprendidos pela backpropagation (seção 2.10). A rede **descobre sozinha** quais detectores
-> precisa criar para resolver o problema.
+> **O que a rede treina:** os números do filtro acima foram escolhidos à mão. Numa CNN real, eles são os
+> pesos: começam aleatórios e são aprendidos pela backpropagation (seção 2.10). É a rede que descobre quais
+> detectores precisa criar.
 
-## 3.4 Como o mapa de características é gerado, do início ao fim
+### 3.4 Como o mapa de características é gerado, do início ao fim
 
-O exemplo acima mostrou só 3 das 9 posições, e só um canal. Faltam três peças para fechar o
-raciocínio: o **deslizamento vertical**, a **soma através dos canais** e a **repetição por filtro**.
+O exemplo acima mostrou 3 das 9 posições, e com um canal só. Faltam três peças: o deslizamento vertical, a
+soma através dos canais e a repetição por filtro.
 
-### Peça 1 — completando o deslizamento (a dimensão vertical)
+#### Peça 1: o deslizamento vertical
 
-O filtro também desliza **para baixo**, não só para a direita. Calculando a janela que cobre as
-linhas 1–3, colunas 0–2 (uma linha abaixo da "posição 1"):
+O filtro também desliza para baixo. Esta é a janela que cobre as linhas 1 a 3 e as colunas 0 a 2, uma linha
+abaixo da posição 1:
 
 ```
 Janela (linhas 1-3, colunas 0-2)     Kernel
@@ -780,27 +894,26 @@ Produtos: (0×1 + 1×0 + 1×-1) por linha = -1, repetido nas 3 linhas
 SOMA = -1 + -1 + -1 = -3
 ```
 
-**O mesmo valor -3 da posição 1!** Isso não é coincidência de cálculo — é porque **esta imagem
-específica é idêntica em todas as linhas** (a barra atravessa a imagem inteira sem variar
-verticalmente). Por isso o mapa final mostrado acima tem as 3 linhas repetidas:
+O resultado é o mesmo −3 da posição 1, porque nesta imagem todas as linhas são iguais: a barra a atravessa de
+cima a baixo. Por isso o mapa final tem as 3 linhas repetidas:
 
 ```
-   MAPA COMPLETO (3×3) — as 3 linhas saem iguais NESTE exemplo
+   MAPA COMPLETO (3×3): as 3 linhas saem iguais neste exemplo
    ┌────────────┐
    │ -3   0   3 │   ← linha 0 (janela nas linhas 0-2 da imagem)
-   │ -3   0   3 │   ← linha 1 (janela nas linhas 1-3 da imagem) - acabamos de confirmar
+   │ -3   0   3 │   ← linha 1 (janela nas linhas 1-3 da imagem), a que acabamos de calcular
    │ -3   0   3 │   ← linha 2 (janela nas linhas 2-4 da imagem)
    └────────────┘
 ```
 
-> Numa imagem que tivesse também uma borda horizontal, as linhas do mapa de saída seriam diferentes
-> entre si — o mecanismo é sempre "desliza, multiplica, soma", nas duas direções; a repetição aqui é
-> uma particularidade **desta** imagem, não da operação.
+> Numa imagem que também tivesse uma borda horizontal, as linhas do mapa seriam diferentes entre si. A
+> repetição é desta imagem, não da operação.
 
-### Peça 2 — quando a entrada tem múltiplos canais (soma através da profundidade)
+#### Peça 2: a soma através dos canais
 
-A seção 3.2 já estabeleceu isso conceitualmente; aqui está com números. Entrada com **2 canais**, cada um
-3×3 (do tamanho exato do kernel, para focar numa única posição de saída):
+A seção 3.2 explicou essa soma em palavras. Aqui ela aparece com números, numa entrada de 2 canais de 3×3 (do
+tamanho do kernel, para haver uma única posição de saída). Os valores foram escolhidos para o exemplo, e o
+viés é 0,5:
 
 ```
 Canal A                    Canal B                    Kernel_A          Kernel_B
@@ -809,7 +922,7 @@ Canal A                    Canal B                    Kernel_A          Kernel_B
 1  0  1                    0  1  0                   -1 -1 -1           0   1  0
 ```
 
-**Passo 1 — convolução dentro de cada canal, separadamente:**
+Primeiro, a convolução dentro de cada canal, separadamente:
 
 ```
 Canal A ⊙ Kernel_A:                    Canal B ⊙ Kernel_B:
@@ -820,21 +933,20 @@ linha2: 1×-1 + 0×-1 + 1×-1 = -2        linha2: 0×0 + 1×1 + 0×0  =  1
 soma_A = 2 + 0 - 2 = 0                 soma_B = 1 - 2 + 1 = 0
 ```
 
-**Passo 2 — soma dos dois canais + viés = UM único valor de saída:**
+Depois, a soma dos dois canais com o viés, que dá um único valor de saída:
 
 ```
-z = soma_A + soma_B + viés = 0 + 0 + 0.5 = 0.5
-a = ReLU(0.5) = 0.5      ← ESTE número é 1 pixel do mapa de características
+z = soma_A + soma_B + viés = 0 + 0 + 0,5 = 0,5
+a = ReLU(0,5) = 0,5      ← este número é 1 pixel do mapa de características
 ```
 
-Essa é a mecânica exata por trás da tabela da seção 3.2 ("filtro 3×3 na verdade é 3×3×canais"): o
-filtro tem um kernel **por canal**, cada um convolui com seu canal correspondente, e os resultados
-são **somados** (junto com o viés) para virar **um único** valor de saída — não um valor por canal.
+É por isso que a tabela da seção 3.2 diz que um filtro 3×3 é, na verdade, 3×3×canais. Cada kernel convolui
+com o seu canal, e os resultados são somados num valor só, em vez de gerar um valor por canal.
 
-### Peça 3 — quando há múltiplos filtros (mapas gerados em paralelo)
+#### Peça 3: um mapa por filtro
 
-Cada filtro repete **as peças 1 e 2 inteiramente sozinho**, com seus próprios pesos, sobre a
-**mesma entrada**. Nenhum filtro vê o resultado dos outros:
+Cada filtro repete as peças 1 e 2 sozinho, com os próprios pesos, sobre a mesma entrada. Nenhum vê o
+resultado dos outros:
 
 ```
                               ┌── Filtro 1 (pesos próprios) → desliza pela entrada inteira → MAPA 1
@@ -848,21 +960,21 @@ Cada filtro repete **as peças 1 e 2 inteiramente sozinho**, com seus próprios 
                                     empilhados  →  SAÍDA 26×26×32
 ```
 
-É por isso que **nº de filtros = nº de canais da saída** (seção 3.2): cada filtro, independente dos
-demais, contribui com exatamente 1 fatia da profundidade de saída.
+É por isso que o número de filtros é igual ao número de canais da saída: cada filtro contribui com uma fatia
+da profundidade.
 
-### A fórmula que une as três peças
+#### A fórmula que une as três peças
 
 ```
 mapa_k[p][q]  =  ativação(  viés_k  +  Σc Σi Σj  peso_k[c][i][j] × entrada[c][p+i][q+j]  )
 
-  k     = índice do filtro           (peça 3 — gera um mapa por filtro)
-  c     = índice do canal de entrada (peça 2 — soma através da profundidade)
-  i, j  = posição dentro do kernel   (a "janela" que multiplica e soma)
-  p, q  = posição no mapa de saída   (peça 1 — onde a janela está parada ao deslizar)
+  k     = índice do filtro           (peça 3: gera um mapa por filtro)
+  c     = índice do canal de entrada (peça 2: soma através da profundidade)
+  i, j  = posição dentro do kernel   (a janela que multiplica e soma)
+  p, q  = posição no mapa de saída   (peça 1: onde a janela está parada ao deslizar)
 ```
 
-### A receita completa, em pseudocódigo
+#### A receita em pseudocódigo
 
 ```
 para cada filtro k (1 até nº_de_filtros):                    ← gera 1 mapa por filtro (peça 3)
@@ -874,18 +986,16 @@ para cada filtro k (1 até nº_de_filtros):                    ← gera 1 mapa p
         mapa[k][p][q] = ativação(soma)
 ```
 
-Rodar esse laço por completo, para todos os filtros de uma camada, **é** a operação de convolução —
-o resultado é o volume de mapas de características que segue para o pooling (seção 3.6) ou para a
-próxima camada convolucional.
+Esse laço, rodado para todos os filtros de uma camada, é a operação de convolução. O resultado é o volume de
+mapas que segue para o pooling (seção 3.6) ou para a próxima camada convolucional.
 
-## 3.5 Padding, stride e o cálculo das dimensões
+### 3.5 Padding, stride e o cálculo das dimensões
 
-Repare que no exemplo acima a imagem **encolheu**: entrou 5×5, saiu 3×3. Dois parâmetros controlam
-esse comportamento.
+No exemplo da seção 3.3 a imagem encolheu: entrou 5×5 e saiu 3×3. Dois parâmetros controlam isso.
 
-### Stride (passo)
+#### Stride (passo)
 
-De quantos pixels a janela pula a cada deslocamento.
+É quantos pixels a janela pula a cada deslocamento.
 
 ```
 Stride = 1 (padrão)              Stride = 2
@@ -898,28 +1008,30 @@ Stride = 1 (padrão)              Stride = 2
   (sobreposição alta)              (pula, saída menor)
 ```
 
-### Padding (preenchimento)
+#### Padding (preenchimento)
 
-Adicionar uma borda de zeros ao redor da imagem antes de convoluir.
+É uma borda de zeros adicionada ao redor da imagem antes da convolução.
 
 ```
-padding = 'valid' (P=0)        padding = 'same' (P=1 para filtro 3×3)
-sem borda, a saída encolhe     borda de zeros → saída do MESMO tamanho da entrada
+padding = 'valid' (P = 0)        padding = 'same' (P = 1 para filtro 3×3)
+sem borda, a saída encolhe       borda de zeros: a saída fica do tamanho da entrada
 
-                                   ┌──────────────────┐
-   ┌───────────────┐               │ 0  0  0  0  0  0 │
-   │ 0  1  1  1  0 │               │ 0  0  1  1  1  0 │
-   │ 0  1  1  1  0 │               │ 0  0  1  1  1  0 │
-   │ 0  1  1  1  0 │               │ 0  0  1  1  1  0 │
-   └───────────────┘               │ 0  0  0  0  0  0 │
-     5×5  →  saída 3×3             └──────────────────┘
-                                     7×7  →  saída 5×5 ✓
+                                 ┌──────────────────────┐
+   ┌────────────────┐            │ 0  0  0  0  0  0  0  │
+   │ 0  1  1  1  0  │            │ 0  0  1  1  1  0  0  │
+   │ 0  1  1  1  0  │            │ 0  0  1  1  1  0  0  │
+   │ 0  1  1  1  0  │            │ 0  0  1  1  1  0  0  │
+   │ 0  1  1  1  0  │            │ 0  0  1  1  1  0  0  │
+   │ 0  1  1  1  0  │            │ 0  0  1  1  1  0  0  │
+   └────────────────┘            │ 0  0  0  0  0  0  0  │
+                                 └──────────────────────┘
+     5×5  →  saída 3×3             7×7  →  saída 5×5
 ```
 
-Além de preservar o tamanho, o padding evita que os **pixels da borda sejam sub-representados**
-(sem padding, o pixel do canto participa de apenas 1 janela, enquanto um pixel central participa de 9).
+O padding também evita que os pixels da borda pesem menos que os outros. Nessa imagem 5×5 sem padding, o
+pixel do canto participa de 1 janela, e o do centro participa de 9.
 
-### A fórmula que resolve qualquer dimensão
+#### A fórmula das dimensões
 
 ```
               (I − F + 2P)
@@ -930,12 +1042,12 @@ Além de preservar o tamanho, o padding evita que os **pixels da borda sejam sub
     I = tamanho da entrada     P = padding
 ```
 
-**Conferindo com o exemplo da seção 3.3:** I=5, F=3, P=0, S=1 → (5−3+0)/1 + 1 = **3** ✓
+Conferindo com o exemplo da seção 3.3, em que I = 5, F = 3, P = 0 e S = 1: (5 − 3 + 0) ÷ 1 + 1 = 3.
 
-## 3.6 Pooling na prática
+### 3.6 Pooling na prática
 
-Reduz a dimensionalidade espacial mantendo o que há de mais forte em cada região. O padrão do
-material é **MaxPooling 2×2** (pega o maior valor de cada bloco 2×2), com stride 2.
+O pooling diminui o mapa e mantém o que há de mais forte em cada região. O padrão do material é o MaxPooling
+2×2, que pega o maior valor de cada bloco de 2×2 e anda de 2 em 2 (stride 2).
 
 ```
    MAPA DE CARACTERÍSTICAS (4×4)          APÓS MaxPooling 2×2 (2×2)
@@ -950,51 +1062,46 @@ material é **MaxPooling 2×2** (pega o maior valor de cada bloco 2×2), com str
     max=6   max=8
 ```
 
-**Os três ganhos** (que o material lista mas não explica):
+São três os ganhos:
 
-1. **Menos parâmetros** → rede mais eficiente e menos propensa a overfitting.
-2. **Invariância a pequenos deslocamentos** — se a borda se mover 1 pixel dentro do bloco 2×2, o
-   máximo continua o mesmo. O objeto pode estar ligeiramente deslocado e a rede ainda o reconhece.
-3. **Aumenta o campo receptivo** — após o pooling, cada posição "enxerga" uma região maior da imagem
-   original, permitindo que as camadas seguintes detectem padrões maiores.
+1. **Menos parâmetros** nas camadas densas seguintes, o que deixa a rede mais leve e menos propensa ao
+   overfitting.
+2. **Tolerância a pequenos deslocamentos.** Se a borda se mover 1 pixel dentro do mesmo bloco, o máximo
+   continua igual, e a rede ainda reconhece o objeto.
+3. **Campo receptivo maior.** Depois do pooling, cada posição representa uma região maior da imagem
+   original, e as camadas seguintes conseguem detectar padrões maiores.
 
-> **MaxPooling × AveragePooling:** o *Max* mantém o valor mais forte (a evidência mais marcante de
-> que a característica existe ali) e é o padrão em classificação. O *Average* tira a média, suavizando.
+> O MaxPooling guarda a evidência mais forte de que a característica existe ali, e é o padrão em
+> classificação. O AveragePooling tira a média do bloco, o que suaviza o mapa.
 
-### O tamanho do kernel de convolução e o tamanho da janela de pooling são independentes
+#### Kernel e janela de pooling têm tamanhos independentes
 
-Uma dúvida comum: **pode usar pooling 2×2 com um kernel de convolução 3×3?** Sim, sem problema —
-e é a combinação mais comum na prática (é exatamente a usada no exemplo da seção 3.10). A confusão
-vem de achar que os dois "tamanhos de janela" precisam se relacionar. Não precisam, porque são
-**duas operações sequenciais sobre dados diferentes**:
+Dá para usar pooling 2×2 com kernel 3×3, e essa é a combinação mais comum (é a do exemplo da seção 3.10). Os
+dois tamanhos não precisam combinar, porque são operações em sequência, sobre dados diferentes:
 
 ```
-ENTRADA               CONVOLUÇÃO                    POOLING
-(imagem crua)          (kernel 3×3)                  (janela 2×2)
+ENTRADA               CONVOLUÇÃO              POOLING
+(imagem)              (kernel 3×3)            (janela 2×2)
 
-┌──────────┐         ┌──────────────┐              ┌────────────┐
-│ 28×28×1  │  ──▶    │ mapa 26×26   │   ──▶        │ mapa 13×13 │
-└──────────┘         │ (extrai      │              │ (reduz o   │
-                      │  bordas,     │              │  MAPA, não │
-                      │  texturas)   │              │  a imagem  │
-                      └──────────────┘              │  original) │
-                                                      └────────────┘
+┌──────────┐          ┌──────────────┐        ┌───────────────┐
+│ 28×28×1  │   ──▶    │ mapa 26×26   │  ──▶   │ mapa 13×13    │
+└──────────┘          │ (extrai      │        │ (reduz o mapa,│
+                      │  bordas e    │        │  não a imagem │
+                      │  texturas)   │        │  original)    │
+                      └──────────────┘        └───────────────┘
 ```
 
-- O **kernel da convolução** define o *campo receptivo* — quanto da imagem original cada neurônio
-  "enxerga" para extrair uma característica.
-- A **janela de pooling** define quanto o **resultado já extraído** vai ser sub-amostrado.
+- O kernel define quanto da entrada cada neurônio enxerga para extrair uma característica.
+- A janela de pooling define quanto o resultado já extraído vai encolher.
 
-São hiperparâmetros independentes, escolhidos por motivos diferentes. O único cuidado é de
-**compatibilidade de dimensão**: se o mapa de características não for divisível de forma exata pela
-janela/stride do pooling (ex.: mapa 13×13 com pooling 2×2), o framework trunca a sobra (`⌊13/2⌋ = 6`)
-ou usa `padding='same'` para arredondar — isso é um detalhe de implementação, não uma restrição que
-impeça a combinação.
+O único cuidado é com a sobra. Quando o mapa não é divisível pela janela (13×13 com pooling 2×2, por
+exemplo), o Keras descarta a última linha e a última coluna (`⌊13/2⌋ = 6`) ou, com `padding='same'`, arredonda
+para cima (7).
 
-## 3.7 Flatten e camadas densas
+### 3.7 Flatten e camadas densas
 
-Depois das convoluções e poolings, temos um **volume 3D** de mapas de características. As camadas
-densas só aceitam **vetores 1D** — o Flatten faz essa ponte.
+Depois das convoluções e dos poolings, sobra um volume 3D de mapas de características. As camadas densas só
+aceitam vetores 1D, e o flatten faz essa conversão.
 
 ```
    VOLUME 5×5×64                    VETOR 1D
@@ -1003,21 +1110,20 @@ densas só aceitam **vetores 1D** — o Flatten faz essa ponte.
    5 × 5 × 64 = 1600
 ```
 
-> ⚠️ **Por que aqui o Flatten não é um problema, se na seção 3.1 ele "destruía" a informação?**
-> Porque agora ele não achata *pixels crus* — achata **características já extraídas**. As camadas
-> convolucionais já fizeram o trabalho espacial; o que chega ao Flatten são respostas do tipo
-> "há uma curva nesta região", "há uma linha vertical naquela". Perder a geometria **nesse ponto**
-> não custa quase nada.
+> **Se na seção 3.1 o flatten destruía a informação, por que aqui ele serve?** Porque agora ele achata
+> características já extraídas, e não pixels. As camadas convolucionais já fizeram o trabalho espacial, e o
+> que chega ao flatten são respostas do tipo "há uma curva nesta região". Perder a geometria nesse ponto
+> custa pouco.
 
-**Camada Totalmente Conectada (Densa)**
-- Combina as características extraídas e produz as saídas finais.
-- Última camada com ativação adequada — **softmax** para classificação.
-- Saída de **classificação**: nº de neurônios = nº de classes.
-- Saída de **regressão**: 1 neurônio (ou o nº de saídas desejadas).
+A camada totalmente conectada (densa) combina as características e produz a saída:
 
-## 3.8 As camadas de uma CNN — visão consolidada
+- Na classificação, a última camada tem um neurônio por classe e ativação softmax.
+- Na regressão, tem 1 neurônio, ou um por valor a prever.
 
-Fluxo: `Entrada → Convolução → Pooling → (repete) → Flatten → Densa(s) → Saída`
+### 3.8 As camadas de uma CNN, juntas
+
+O diagrama mostra o caminho de uma imagem do MNIST até a classe prevista. Leia da esquerda para a direita:
+convolução e pooling se repetem, o flatten transforma o volume em vetor e as camadas densas decidem a classe.
 
 ```mermaid
 flowchart LR
@@ -1033,31 +1139,29 @@ flowchart LR
 
 | Camada | Função | Tem pesos treináveis? |
 |---|---|---|
-| **Convolução** | Extrai características (bordas, texturas, formas) via filtros deslizantes | ✅ Sim — os filtros |
-| **Pooling** | Reduz dimensionalidade, dá invariância | ❌ Não — só escolhe o máximo |
-| **Flatten** | Converte volume 3D → vetor 1D | ❌ Não — só reorganiza |
-| **Densa** | Combina características e decide a saída | ✅ Sim |
+| **Convolução** | Extrai características (bordas, texturas, formas) com filtros que deslizam | Sim, os filtros |
+| **Pooling** | Reduz o mapa e dá tolerância a deslocamentos | Não, só escolhe o máximo |
+| **Flatten** | Converte o volume 3D em vetor 1D | Não, só reorganiza |
+| **Densa** | Combina as características e decide a saída | Sim |
 
-- Nº de camadas convolucionais depende da complexidade: problemas simples → 1 camada;
-  problemas complexos → **múltiplas camadas empilhadas** para capturar características hierárquicas.
-- Funções de ativação introduzem **não-linearidade** (ReLU, sigmoide, tanh) — sem elas, empilhar
-  camadas seria inútil, pois a composição de operações lineares continua sendo linear.
+- O número de camadas convolucionais depende da complexidade. Problemas simples se resolvem com uma; os
+  complexos pedem várias, empilhadas.
+- As funções de ativação (ReLU, sigmoid, tanh) introduzem a não linearidade. Sem elas, empilhar camadas não
+  adiantaria, porque uma sequência de operações lineares equivale a uma única operação linear.
 
-> Durante o treinamento, os pesos são ajustados por **retropropagação do gradiente**: compara-se a
-> saída prevista com os rótulos conhecidos, calcula-se a perda e atualizam-se os pesos via otimizador
-> — exatamente o ciclo detalhado na seção 2.10.
+O treinamento segue o ciclo da seção 2.10: a rede compara a saída com o rótulo, calcula a perda e ajusta os
+pesos com a backpropagation e o otimizador.
 
-## 3.9 Como os pesos do filtro são ajustados — *weight sharing* na prática
+### 3.9 Como os pesos do filtro são ajustados
 
-O ciclo geral (forward → perda → backprop → otimizador) é o mesmo da seção 2.10. Mas na convolução
-existe uma particularidade importante, decorrente do **compartilhamento de pesos** (seção 3.1): o
-**mesmo** kernel desliza por várias posições da imagem, então o gradiente de cada peso precisa somar
-a contribuição de **todas** essas posições.
+O ciclo é o da seção 2.10, com uma particularidade: como o mesmo kernel passa por várias posições da imagem
+(o compartilhamento de pesos, ou *weight sharing*), o gradiente de cada peso soma a contribuição de todas
+elas.
 
-### Exemplo concreto: kernel 3×3 sobre uma entrada 4×4
+#### Exemplo concreto: kernel 3×3 sobre uma entrada 4×4
 
-Com stride 1 e sem padding, o mapa de saída é `(4−3)/1+1 = 2×2` → **4 posições de saída**, e o
-**mesmo** kernel (9 pesos `w11...w33`) é reaproveitado nas 4:
+Com stride 1 e sem padding, o mapa de saída é `(4−3)/1+1 = 2`, ou seja, 2×2. São 4 posições de saída, e o
+mesmo kernel (9 pesos, de `w11` a `w33`) serve às 4:
 
 ```
      Entrada 4×4            Kernel 3×3 (os pesos)        Saída 2×2 (4 posições)
@@ -1070,61 +1174,57 @@ Com stride 1 e sem padding, o mapa de saída é `(4−3)/1+1 = 2×2` → **4 pos
   ├───┼───┼───┼───┤        └─────┴─────┴─────┘          └─────┴─────┘
   │x41│x42│x43│x44│           + viés b
   └───┴───┴───┴───┘
-                         ESTES 9 pesos + 1 viés são
-                         TUDO o que a camada aprende,
-                         e os mesmos servem às 4 posições
+                         Estes 9 pesos + 1 viés são
+                         tudo o que o filtro aprende,
+                         e servem às 4 posições
 ```
 
-As **quatro janelas** que o mesmo kernel percorre:
+As quatro janelas que o kernel percorre:
 
 ```
   z11: linhas 1-3, colunas 1-3      z12: linhas 1-3, colunas 2-4
   z21: linhas 2-4, colunas 1-3      z22: linhas 2-4, colunas 2-4
 ```
 
-Repare no peso `w11` (canto superior-esquerdo do kernel). Ele participa das **4** multiplicações,
-uma em cada janela:
+O peso `w11`, do canto superior esquerdo do kernel, participa de 4 multiplicações, uma em cada janela:
 
 ```
 z11 usa w11 × x11        z12 usa w11 × x12
 z21 usa w11 × x21        z22 usa w11 × x22
 ```
 
-Na backpropagation, o gradiente de `w11` em relação à perda é a **soma das 4 contribuições**:
+Na backpropagation, o gradiente de `w11` é a soma das 4 contribuições:
 
 ```
 ∂L/∂w11 = (∂L/∂z11 × x11) + (∂L/∂z12 × x12) + (∂L/∂z21 × x21) + (∂L/∂z22 × x22)
-                  ↑
-      "quanto o erro em CADA posição de saída aponta que w11 deveria mudar"
+              ↑
+      quanto o erro em cada posição de saída indica que w11 deveria mudar
 ```
 
-De forma geral, para qualquer peso `w_{i,j}` do kernel:
+Para qualquer peso `w_ij` do kernel e para o viés `b`, com os índices começando em 1:
 
 ```
-∂L/∂w_ij = Σ (sobre todas as posições p,q de saída)  [ ∂L/∂z_pq × x_{p+i, q+j} ]
+∂L/∂w_ij = Σ (sobre todas as posições p,q de saída)  [ ∂L/∂z_pq × x_(p+i−1, q+j−1) ]
 ∂L/∂b    = Σ (sobre todas as posições p,q de saída)    ∂L/∂z_pq
 ```
 
-E o otimizador (seção 3.16) atualiza normalmente:
+O otimizador (seção 3.16) faz a atualização de sempre:
 
 ```
 w_ij_novo = w_ij_antigo − taxa_de_aprendizado × ∂L/∂w_ij
 ```
 
-### Por que isso importa
+#### Por que isso importa
 
-- **Um único conjunto de 9 pesos** (+ 1 viés) recebe sinal de aprendizado vindo de **todas** as
-  posições onde foi aplicado — é como se cada filtro fosse treinado com muito mais exemplos do que
-  uma MLP equivalente teria, já que a mesma "pergunta" (há uma borda aqui?) é feita repetidamente
-  pela imagem toda.
-- É exatamente isso que sustenta a economia de parâmetros das seções 3.1 e 3.10: você não aprende um
-  peso por posição da imagem, aprende **um kernel só**, informado por todas as posições.
-- Depois de atualizado, esse **mesmo** kernel volta a ser usado em **todas** as posições no próximo
-  forward pass — reforçando o compartilhamento.
+- Os mesmos 9 pesos e 1 viés aprendem com todas as posições da imagem. É como se o filtro treinasse com muito
+  mais exemplos do que um neurônio de MLP, já que a pergunta "há uma borda aqui?" se repete pela imagem toda.
+- É daí que vem a economia de parâmetros das seções 3.1 e 3.10: a rede aprende um kernel, e não um peso para
+  cada posição da imagem.
 
-## 3.10 Arquitetura completa comentada — MNIST do início ao fim
+### 3.10 Arquitetura completa comentada: MNIST do início ao fim
 
-Rastreando **cada dimensão e cada parâmetro** com as fórmulas das seções 3.5 e 3.2:
+A tabela acompanha cada dimensão e cada contagem de parâmetros, com as fórmulas das seções 3.5 (dimensões) e
+3.2 (parâmetros). Nas camadas densas, os parâmetros são entradas × neurônios + 1 viés por neurônio:
 
 ```
 CAMADA                      SAÍDA          CÁLCULO DA DIMENSÃO        PARÂMETROS
@@ -1138,32 +1238,31 @@ Flatten                     1600           5 · 5 · 64 = 1600                  
 Dense(128) + ReLU           128            —                          1600·128 + 128 = 204.928
 Dense(10) + Softmax         10             = nº de classes            128·10 + 10 =     1.290
 ─────────────────────────────────────────────────────────────────────────────────
-                                                              TOTAL ≈ 225.034 parâmetros
+                                                              TOTAL = 225.034 parâmetros
 ```
 
-### Três lições escondidas nessa tabela
+Fonte: cálculo próprio, conferido montando a mesma rede no Keras, que conta os mesmos 225.034 parâmetros.
 
-1. **A parte convolucional é minúscula.** As duas camadas Conv somam 18.816 parâmetros — apenas
-   **8%** do total. Os 204.928 da camada densa representam **91%**. Convolução é barata; camada
-   densa é cara.
-2. **A imagem encolhe enquanto a profundidade cresce:** 28×28×1 → 26×26×32 → 13×13×32 → 11×11×64 →
-   5×5×64. Perde-se resolução espacial e ganha-se **riqueza de características**.
-3. **Comparação direta com a MLP da unidade 02** (784 → 397 → 10 ≈ **315.625** parâmetros): a CNN
-   usa **menos parâmetros** e ainda assim tem desempenho superior no MNIST — porque respeita a
-   estrutura espacial.
+#### Três lições dessa tabela
 
-## 3.11 A 2ª convolução por dentro: como 64 filtros processam os 32 mapas da 1ª
+1. **A parte convolucional é pequena.** As duas camadas Conv somam 320 + 18.496 = 18.816 parâmetros, 8,4% do
+   total. A Dense(128) sozinha tem 204.928, ou 91,1%.
+2. **A imagem encolhe enquanto a profundidade cresce:** 28×28×1, 26×26×32, 13×13×32, 11×11×64, 5×5×64. A rede
+   perde resolução espacial e ganha variedade de características.
+3. **A CNN usa menos parâmetros que a MLP da unidade 2.** A rede 784, 397, 10 tem (784 + 1) × 397 + (397 + 1) ×
+   10 = 315.625 parâmetros. Mesmo menor, a CNN costuma acertar mais no MNIST, porque respeita a estrutura
+   espacial.
 
-Na tabela acima, a saída da 1ª convolução+pooling é `13×13×32` e a 2ª convolução tem **64 filtros**.
-Vale destrinchar exatamente o que acontece nessa transição, porque é onde mora a confusão mais comum:
-os 32 mapas são **empilhados** (não somados) num volume só, e cada um dos 64 novos filtros precisa
-"ver" o volume inteiro de uma vez — não escolhe um mapa para processar.
+### 3.11 A segunda convolução por dentro: 64 filtros sobre 32 mapas
 
-### Passo 1 — a saída da 1ª camada é 1 volume, não 32 imagens soltas
+Na tabela acima, a segunda convolução recebe um volume de 13×13×32 e tem 64 filtros. É comum imaginar que cada
+filtro escolhe um dos 32 mapas, ou que os mapas são somados antes. Nenhuma das duas coisas acontece: os mapas
+ficam empilhados, e cada filtro enxerga todos ao mesmo tempo.
 
-Depois de `Conv2D(32,...) + MaxPooling`, você não tem "32 imagens separadas" — tem **um único
-volume** de shape `13×13×32`, exatamente como uma imagem RGB é um volume `altura×largura×3` (seção
-3.2). Os 32 mapas ficam **empilhados em profundidade**, cada um preservando sua identidade:
+#### Passo 1: a saída da primeira camada é um volume só
+
+Depois de `Conv2D(32, ...)` e do MaxPooling, você tem um único volume de shape `13×13×32`, do mesmo jeito que
+uma imagem RGB é um volume de `altura×largura×3`. Os 32 mapas ficam empilhados, cada um com a sua identidade:
 
 ```
 VOLUME DE SAÍDA DA 1ª CONVOLUÇÃO + POOLING (13×13×32)
@@ -1178,15 +1277,13 @@ VOLUME DE SAÍDA DA 1ª CONVOLUÇÃO + POOLING (13×13×32)
    Shape: (13, 13, 32)  ←  mesma estrutura de uma imagem RGB (altura, largura, canais)
 ```
 
-Neste ponto, **nada foi somado ainda**. Os 32 mapas continuam sendo 32 informações separadas — só
-compartilham a mesma "grade" espacial 13×13.
+Até aqui nada foi somado. Os 32 mapas são 32 informações separadas que compartilham a mesma grade 13×13.
 
-### Passo 2 — cada um dos 64 novos filtros "vê" os 32 mapas AO MESMO TEMPO
+#### Passo 2: cada filtro lê os 32 mapas ao mesmo tempo
 
-Cada um dos 64 filtros da 2ª convolução **não escolhe um dos 32 mapas** para processar — ele precisa
-ter profundidade 32 para enxergar o volume inteiro de uma vez. Ou seja: cada filtro da 2ª camada é,
-na prática, um volume `3×3×32` — **32 kernels (um por mapa de entrada) + 1 viés**, exatamente o
-mecanismo da seção 3.4 (peça 2), só que escalado de 2 canais para 32.
+Para enxergar o volume inteiro, cada um dos 64 filtros precisa ter profundidade 32. Ele é um volume de
+`3×3×32`: 32 kernels, um por mapa de entrada, mais 1 viés. É o mecanismo da peça 2 da seção 3.4, com 32 canais
+no lugar de 2.
 
 ```
 1 FILTRO da 2ª convolução (produz 1 dos 64 mapas de saída)
@@ -1208,20 +1305,18 @@ mecanismo da seção 3.4 (peça 2), só que escalado de 2 canais para 32.
                     1 valor de saída → 1 pixel do NOVO mapa de características
 ```
 
-Isso se repete para **cada posição (p, q)** do volume (deslizando pelas 13×13 posições), gerando
-**um** mapa de saída completo (11×11) para esse filtro. A fórmula é a da seção 3.4, só trocando
-"2 canais" por "32 canais":
+Isso se repete em cada uma das 11×11 posições em que a janela 3×3 cabe no volume de 13×13, e o filtro gera um
+mapa de saída de 11×11. A fórmula é a da seção 3.4, com 32 canais:
 
 ```
 mapa_k[p][q]  =  ativação(  viés_k  +  Σ(c=1 até 32) Σi Σj  peso_k[c][i][j] × entrada[c][p+i][q+j]  )
 ```
 
-### Passo 3 — os 64 filtros rodam em paralelo, cada um com seu próprio conjunto de 32 kernels
+#### Passo 3: os 64 filtros trabalham em paralelo
 
-Cada um dos 64 filtros tem **seu próprio** conjunto de 32 kernels + viés — totalmente independente
-dos outros 63. O Filtro 1 pode aprender a combinar "bordas verticais + bordas horizontais" (2 dos 32
-mapas) para detectar **cantos**; o Filtro 2 pode combinar outra combinação de mapas para detectar
-**curvas**; e assim por diante — é exatamente a hierarquia de características da seção 3.12 a seguir.
+Cada um dos 64 filtros tem o seu conjunto de 32 kernels e viés, independente dos outros 63. O filtro 1 pode
+combinar "bordas verticais" com "bordas horizontais" para detectar cantos, e o filtro 2 pode combinar outros
+mapas para detectar curvas. É a hierarquia de características da seção 3.12.
 
 ```
 VOLUME DE ENTRADA (13×13×32)
@@ -1235,135 +1330,125 @@ VOLUME DE ENTRADA (13×13×32)
                               empilhados  →  SAÍDA (11×11×64)
 ```
 
-### Conferindo com a tabela da seção 3.10
+#### Conferindo com a tabela da seção 3.10
 
 ```
-Nº de parâmetros de 1 filtro = (3 × 3 × 32 canais_entrada + 1 viés) = 289
-Nº de parâmetros da camada   = 289 × 64 filtros = 18.496   ✓ bate exatamente com a tabela acima
+Parâmetros de 1 filtro  = 3 × 3 × 32 canais de entrada + 1 viés = 289
+Parâmetros da camada    = 289 × 64 filtros = 18.496, o mesmo valor da tabela
 ```
 
-Esse número (18.496) só faz sentido porque cada um dos 64 filtros carrega **32 kernels internos** —
-se cada filtro "visse" só 1 mapa de entrada, seriam apenas `(9+1)×64 = 640` parâmetros, dez vezes menos.
+Se cada filtro visse só 1 mapa de entrada, seriam (9 + 1) × 64 = 640 parâmetros, quase 29 vezes menos.
 
-### Resumindo
+#### Duas dúvidas comuns
 
 | Pergunta | Resposta |
 |---|---|
-| Os 32 mapas são sobrepostos? | **Empilhados**, sim — formam 1 volume 13×13×32, mas continuam **separados** (não somados) até aqui |
-| Como os 64 filtros convolucionam sobre eles? | Cada filtro tem **32 kernels próprios** (1 por mapa de entrada); em cada posição, pega um pedaço 3×3 de **cada um dos 32 mapas**, multiplica pelo kernel correspondente, e **soma tudo** (32×9 produtos + viés) num único valor de saída |
+| Os 32 mapas são sobrepostos? | São empilhados num volume de 13×13×32, mas continuam separados |
+| Como cada um dos 64 filtros usa os 32 mapas? | Em cada posição, pega um pedaço 3×3 de cada mapa, multiplica pelo kernel correspondente e soma os 32 × 9 = 288 produtos com o viés, num único valor de saída |
 
-## 3.12 Hierarquia de características — o que cada camada aprende
+### 3.12 Hierarquia de características: o que cada camada aprende
 
-O material menciona "características hierárquicas" sem explicar. É isto:
+O material fala em "características hierárquicas" sem detalhar. A ideia é que cada camada combina o que a
+anterior encontrou:
 
-```
-   CAMADA 1          CAMADA 2           CAMADA 3            CAMADA 4+
-   (filtros veem     (combina as        (combina cantos     (combina partes
-    3×3 pixels)       bordas)            e curvas)           em objetos)
+| Camada | Do que ela parte | O que ela passa a detectar |
+|---|---|---|
+| 1 | pixels | bordas e gradientes |
+| 2 | mapas de bordas | cantos, curvas e texturas |
+| 3 | mapas de cantos e curvas | partes de objetos, como um olho ou uma roda |
+| 4 em diante | mapas de partes | objetos inteiros, como um rosto ou um carro |
 
-   ╱  │  ╲  ─        ┌─┐   ◠   ╳        👁  👃  🚗▭        🐱   🚙   🏠
-   bordas e          cantos, curvas,    partes de           objetos
-   gradientes        texturas           objetos             completos
-```
+Isso acontece porque cada camada só enxerga a saída da anterior. A primeira vê pixels e só consegue detectar
+transições simples. A segunda vê mapas de bordas e, juntando uma borda vertical com uma horizontal, encontra um
+canto. Numa rede real a separação não é tão limpa quanto na tabela, mas a progressão é essa.
 
-Por que isso acontece naturalmente: cada camada só enxerga a **saída da anterior**. A camada 1 vê
-pixels crus e só consegue detectar transições simples. A camada 2 vê *mapas de bordas* — combinando
-"borda vertical aqui + borda horizontal ali" ela detecta um canto. E assim por diante.
+> É por isso que se aumenta o número de filtros nas camadas profundas (seção 3.13). Existem poucas formas de
+> borda, mas muitas combinações de partes de objeto.
 
-> É por isso que a regra "aumentar o nº de filtros nas camadas profundas" (seção 3.13) faz sentido:
-> existem **poucas** formas de borda elementar, mas **muitas** combinações possíveis de partes de
-> objeto. Camadas profundas precisam de mais detectores.
+### 3.13 Quantidade de neurônios e filtros
 
-## 3.13 Quantidade de neurônios/filtros
+**Camadas convolucionais.** O material sugere começar com 32 ou 64 filtros e aumentar aos poucos nas camadas
+mais profundas. Problemas simples pedem menos filtros, e os complexos, mais. Uma progressão típica é 32, 64,
+128, 256, dobrando depois de cada pooling: a profundidade compensa parte da resolução espacial que se perdeu.
 
-**Camadas convolutivas:**
-- O nº de filtros **aumenta conforme se avança** para camadas mais profundas.
-- Começar com **32 ou 64** filtros nas camadas iniciais e aumentar gradualmente.
-- Problemas simples → menos filtros; problemas complexos → mais filtros nas camadas profundas.
+**Camadas densas.** O número de neurônios depende da complexidade do problema e do tamanho do vetor que chega
+da camada anterior. É comum haver uma camada densa intermediária entre as convolucionais e a saída.
 
-Progressão típica: `32 → 64 → 128 → 256`, geralmente **dobrando** após cada pooling — compensando em
-profundidade o que se perdeu em resolução espacial.
+> **Atenção:** neurônios em excesso aumentam os parâmetros e levam ao overfitting. O material sugere a validação
+> cruzada (seção 2.11) para calibrar esse número. Como a camada densa concentra a maior parte dos parâmetros
+> (seção 3.10), é nela que o dropout costuma ajudar mais.
 
-**Camadas densas:**
-- Varia com a complexidade e o tamanho do vetor de características da camada anterior.
-- É comum ter uma camada densa **intermediária** entre as convolutivas e a saída.
+### 3.14 Funções de ativação
 
-> ⚠️ **Excesso de neurônios → mais parâmetros → *overfitting***: o modelo se ajusta demais aos dados
-> de treinamento e perde a capacidade de generalizar para dados novos.
-> Técnica sugerida para calibrar: **validação cruzada** (seção 2.11).
-> Como a camada densa concentra a maior parte dos parâmetros (seção 3.10), **é nela que o dropout
-> costuma ser mais eficaz**.
+São as mesmas da MLP (seção 2.5): ReLU, sigmoid, tangente hiperbólica e softmax, esta última na saída.
 
-## 3.14 Funções de ativação
-
-As mesmas da MLP: **ReLU, Sigmoid, Tangente hiperbólica, Softmax** (softmax na saída).
-
-## 3.15 Funções de perda (lista ampliada da CNN)
+### 3.15 Funções de perda (lista ampliada da CNN)
 
 | Função | Uso |
 |---|---|
-| **Categorical crossentropy** | Classificação **multiclasse** com classes mutuamente exclusivas |
-| **Binary crossentropy** | Classificação **binária** |
+| **Categorical crossentropy** | Classificação multiclasse com classes mutuamente exclusivas |
+| **Binary crossentropy** | Classificação binária |
 | **MSE** (*Mean Squared Error*) | Regressão; sensível a desvios grandes (erro elevado ao quadrado) |
-| **MAE** (*Mean Absolute Error*) | Regressão; **menos sensível** a desvios grandes (valores absolutos) |
+| **MAE** (*Mean Absolute Error*) | Regressão; menos sensível a desvios grandes (valores absolutos) |
 | **Categorical hinge** | Multiclasse; versão adaptada da *hinge* usada em classificação binária |
-| **Logcosh** | Regressão; combina erro logarítmico e hiperbólico, **menos sensível a outliers** |
+| **Logcosh** | Regressão; é o logaritmo do cosseno hiperbólico do erro. Parecida com o MSE nos erros pequenos e com o MAE nos grandes, e por isso menos sensível a *outliers* (valores muito fora do padrão) |
 
-## 3.16 Otimizadores (lista ampliada da CNN)
+### 3.16 Otimizadores (lista ampliada da CNN)
 
 | Otimizador | Característica |
 |---|---|
-| **Adam** | Combina RMSprop + SGD com momentos adaptativos. **O mais usado em CNNs** — eficiente e converge rápido |
-| **SGD** | O mais simples; taxa de aprendizado fixa; converge mais devagar que o Adam |
-| **RMSprop** | Variação do SGD com taxa adaptativa via média móvel exponencial dos gradientes |
-| **Adadelta** | Extensão do RMSprop; **não exige taxa de aprendizado inicial**; bom para convergência lenta |
-| **Adagrad** | Taxa maior para parâmetros raros, menor para frequentes; pode ter problemas de convergência a longo prazo |
-| **Adamax** | Variante do Adam com norma infinita (em vez de L2); bom quando a escala dos gradientes varia muito |
-| **Nadam** | Nesterov Accelerated Gradient + Adam; bom com **gradientes esparsos** |
+| **Adam** | Combina a taxa adaptativa do RMSprop com o *momentum* (média móvel dos gradientes). É muito usado em CNNs, por ser eficiente e convergir rápido |
+| **SGD** | O mais simples; taxa de aprendizado fixa; costuma convergir mais devagar que o Adam |
+| **RMSprop** | Variação do SGD com taxa adaptativa, calculada pela média móvel dos quadrados dos gradientes |
+| **Adadelta** | Extensão do Adagrad, parecida com o RMSprop; na versão original não exige taxa de aprendizado inicial |
+| **Adagrad** | Taxa maior para parâmetros raros, menor para frequentes; como ela só diminui, treinos longos podem travar |
+| **Adamax** | Variante do Adam com norma infinita em vez de L2; útil quando a escala dos gradientes varia muito |
+| **Nadam** | Adam com o gradiente acelerado de Nesterov; bom com gradientes esparsos |
 
-## 3.17 Métricas de desempenho
+### 3.17 Métricas de desempenho
 
 | Métrica | Quando usar |
 |---|---|
-| **Accuracy (acurácia)** | **Classificação** — proporção de previsões corretas |
-| **MSE** | **Regressão** — média dos quadrados das diferenças; quanto menor, melhor |
-| **MAE** | **Regressão** — média das diferenças absolutas; magnitude média do erro |
+| **Accuracy (acurácia)** | Classificação: proporção de previsões corretas |
+| **MSE** | Regressão: média dos quadrados das diferenças. Quanto menor, melhor |
+| **MAE** | Regressão: média das diferenças absolutas, na mesma unidade do valor previsto. Quanto menor, melhor |
 
-## 3.18 Épocas e tamanho do lote (*batch size*)
+### 3.18 Épocas e tamanho do lote (*batch size*)
 
 | Conceito | Definição | Trade-off |
 |---|---|---|
-| **Época** | Uma passagem completa de **todo o conjunto de treinamento** pela rede | Mais épocas → aprende padrões mais complexos, **mas pode causar overfitting** |
-| **Batch size** | Quantidade de amostras processadas **em paralelo** antes de atualizar os pesos | **Maior**: acelera o treino, mas exige **mais memória**. **Menor**: atualizações mais frequentes, ajuda a **evitar mínimos locais**, mas torna o treino **mais lento** |
+| **Época** | Uma passagem completa de todo o conjunto de treinamento pela rede | Com mais épocas, a rede aprende padrões mais complexos, mas pode cair em overfitting |
+| **Tamanho do lote** (*batch size*) | Quantidade de amostras processadas em paralelo antes de atualizar os pesos | Maior: acelera o treino, mas exige mais memória. Menor: atualiza mais vezes e ajuda a escapar de mínimos locais, mas deixa o treino mais lento |
 
 ---
 
-# UNIDADE 04 — Comparativo de Desempenho: MLP × CNN
+## Unidade 4: Comparativo de desempenho entre MLP e CNN
 
-## 4.1 O experimento
+### 4.1 O experimento
 
-Base: **MNIST** (imagens de dígitos 0 a 9). Tarefa: classificação.
-Objetivo: **alterar os parâmetros ajustáveis em Python** e observar o efeito no desempenho —
-função de ativação, função de perda, nº de camadas, nº de neurônios, otimizadores.
+A base é o MNIST, com imagens de dígitos de 0 a 9, e a tarefa é classificação. O objetivo é alterar em Python os
+parâmetros ajustáveis (função de ativação, função de perda, número de camadas, número de neurônios, otimizador) e
+observar o efeito no desempenho.
 
-## 4.2 Recapitulação das arquiteturas
+### 4.2 Recapitulação das arquiteturas
 
 | | MLP | CNN |
 |---|---|---|
-| Tipo | **Feedforward**, densamente conectada | Convolucional |
-| Como extrai características | Todos os neurônios ligados a todos da camada seguinte | **Convolução** extrai características + **pooling** reduz dimensionalidade |
-| Adequada para | Classificação **simples** | Classificação de **imagens** |
+| Tipo | Feedforward, densamente conectada | Convolucional |
+| Como extrai características | Não extrai: cada neurônio se liga a todos os da camada seguinte e recebe os pixels como estão | A convolução extrai as características e o pooling reduz a dimensionalidade |
+| Adequada para | Classificação simples | Classificação de imagens |
 
-## 4.3 Pré-processamento (MNIST)
+### 4.3 Pré-processamento (MNIST)
 
 1. **Redimensionamento** das imagens para um tamanho-padrão.
-2. **Normalização dos valores de pixel** — facilita o treinamento dos modelos.
+2. **Normalização dos valores de pixel**, em geral dividindo por 255 para que fiquem entre 0 e 1, o que
+   facilita o treinamento.
 
-## 4.4 Checklists de configuração
+### 4.4 Checklists de configuração
 
 **MLP:**
 - [ ] Quantidade de neurônios das camadas
-- [ ] Funções de ativação (usar **não lineares** para aprender relações complexas)
+- [ ] Funções de ativação (usar não lineares para aprender relações complexas)
 - [ ] Função de perda
 - [ ] Otimizador
 - [ ] Métrica de desempenho
@@ -1381,61 +1466,63 @@ função de ativação, função de perda, nº de camadas, nº de neurônios, ot
 - [ ] Métrica de desempenho
 - [ ] Número de épocas e de amostras
 
-## 4.5 Conclusões da unidade
+### 4.5 Conclusões da unidade
 
-- **MLP**: definir corretamente nº de camadas ocultas, nº de neurônios, **taxa de aprendizado** e
-  algoritmo de otimização. Escolha inadequada → **overfitting** e perda de generalização.
-- **CNN**: tamanho e número de filtros, **tamanho dos passos da convolução (stride)**, função de
-  ativação e configuração do pooling. Ajuste ruim → **perda de informação relevante** ou extração
-  ineficiente de características.
-- Em ambos: o ajuste envolve **experimentação sistemática**. Técnicas úteis: **validação cruzada**
-  e **otimização Bayesiana**.
+- **MLP:** é preciso definir bem o número de camadas ocultas, o número de neurônios, a taxa de aprendizado e o
+  otimizador. Uma escolha ruim leva ao overfitting e à perda de generalização.
+- **CNN:** contam o tamanho e o número de filtros, o stride, a função de ativação e a configuração do pooling. Um
+  ajuste ruim perde informação relevante ou extrai mal as características.
+- **Nas duas:** o ajuste é uma experimentação sistemática. O material sugere a validação cruzada (seção 2.11) e a
+  otimização bayesiana, que usa os resultados dos testes anteriores para escolher a próxima combinação a testar.
 
 ---
 
-# UNIDADE 05 — Rede Neural Competitiva (RNC)
+## Unidade 5: Rede Neural Competitiva (RNC)
 
-## 5.1 Definição
+### 5.1 Definição
 
-Também conhecida como **mapa auto-organizável (SOM)** ou **rede de Kohonen**. Baseia-se em
-**competição entre neurônios**. Usada para **agrupamento, classificação e reconhecimento de padrões**.
+A RNC também é conhecida como mapa auto-organizável (SOM, de *Self-Organizing Map*) ou rede de Kohonen. Ela se
+baseia na competição entre neurônios e serve para agrupamento, classificação e reconhecimento de padrões.
 
-## 5.2 Princípios básicos
+### 5.2 Princípios básicos
 
 | Princípio | Explicação |
 |---|---|
-| **Competição** | Os neurônios competem para se tornar o **mais ativado** em resposta a um estímulo |
-| **Aprendizado não supervisionado** | **Não requer dados rotulados** — aprende a partir dos próprios padrões dos dados |
-| **Auto-organização** | Identifica e mapeia relações nos dados, criando uma representação **compacta e ordenada** |
-| **Vizinhança topológica** | Os neurônios ficam numa **grade** (ex.: bidimensional); vizinhos tendem a ativar juntos |
-| **Ajuste dos pesos sinápticos** | Neurônios vizinhos passam a responder de forma semelhante a padrões semelhantes — **competição cooperativa** |
-| **Mapeamento entradas → neurônios** | Vence o neurônio cujo **vetor de pesos está mais próximo** do padrão de entrada (detalhado na seção 5.2.1) |
+| **Competição** | Os neurônios competem para se tornar o mais ativado em resposta a um estímulo |
+| **Aprendizado não supervisionado** | Não requer dados rotulados: aprende com os padrões dos próprios dados |
+| **Auto-organização** | Identifica e mapeia relações nos dados, criando uma representação compacta e ordenada |
+| **Vizinhança topológica** | Os neurônios ficam numa grade (ex.: bidimensional); vizinhos tendem a ativar juntos |
+| **Ajuste dos pesos sinápticos** | Neurônios vizinhos passam a responder de forma parecida a padrões parecidos (competição cooperativa) |
+| **Mapeamento de entradas para neurônios** | Vence o neurônio cujo vetor de pesos está mais próximo do padrão de entrada (seção 5.2.1) |
 | **Generalização** | Depois de treinada, reconhece padrões semelhantes aos vistos no treino |
 
-## 5.2.1 Mapeamento de entradas para neurônios, em detalhe
+### 5.2.1 Mapeamento de entradas para neurônios, em detalhe
 
-> "Cada neurônio na camada competitiva possui um vetor de pesos sinápticos que define sua
-> sensibilidade a diferentes características do padrão de entrada. Durante a ativação, o neurônio
-> com pesos mais próximos ao padrão de entrada é escolhido."
+O material resume o mapeamento assim:
 
-Parece simples, mas quase tudo o que a RNC faz sai dessas duas frases. Vale destrinchar.
+> "Cada neurônio na camada competitiva possui um vetor de pesos sinápticos que define sua sensibilidade a
+> diferentes características do padrão de entrada. Durante a ativação, o neurônio com pesos mais próximos ao
+> padrão de entrada é escolhido."
 
-### 1. O vetor de pesos mora no mesmo espaço dos dados
+Quase tudo o que a RNC faz sai dessas duas frases. Os itens abaixo explicam cada parte, sempre com o mesmo
+exemplo: agrupar veículos.
 
-O vetor de pesos de um neurônio competitivo tem **exatamente o mesmo tamanho da entrada**. Se cada
-veículo é descrito por 2 atributos (cilindrada e eficiência, como nas unidades 7 e 8), cada neurônio
-competitivo tem 2 pesos. Esses 2 números podem ser desenhados no mesmo gráfico dos veículos: o
-neurônio **é um ponto** no espaço dos dados. Isso quer dizer que o vetor de
-pesos "define sua posição no espaço de entrada".
+#### 1. O vetor de pesos mora no mesmo espaço dos dados
 
-Essa é a maior diferença de leitura em relação à MLP:
+O vetor de pesos de um neurônio competitivo tem o mesmo tamanho da entrada. Se cada veículo é descrito por 2
+atributos (cilindrada e eficiência, como nas unidades 7 e 8), cada neurônio tem 2 pesos. Esses 2 números podem
+ser desenhados no mesmo gráfico dos veículos, porque o neurônio também é um ponto no espaço dos dados. É isso
+que o material quer dizer quando afirma que o vetor de pesos "define sua posição no espaço de entrada".
+
+O peso, portanto, não se lê como na MLP:
 
 | | Peso na MLP | Peso na RNC |
 |---|---|---|
-| O que o número significa | quanto aquela entrada **importa** para o neurônio | a **coordenada** do neurônio naquele atributo |
+| O que o número significa | quanto aquela entrada importa para o neurônio | a coordenada do neurônio naquele atributo |
 | Pode ser comparado com o dado? | não, tem outro significado | sim, está na mesma escala do dado |
 
-Com os neurônios do exemplo da figura da seção 5.3 (atributos normalizados entre 0 e 1):
+Os exemplos desta unidade usam três neurônios, os mesmos da figura da seção 5.3. Os valores foram escolhidos para
+o exemplo, com os atributos normalizados entre 0 e 1:
 
 | Neurônio | Pesos (cilindrada ; eficiência) | Perfil que ele representa |
 |---|---|---|
@@ -1443,99 +1530,95 @@ Com os neurônios do exemplo da figura da seção 5.3 (atributos normalizados en
 | B | (0,6 ; 0,5) | motor médio, eficiência média |
 | C | (0,5 ; 0,1) | motor médio, pouco eficiente |
 
-### 2. "Sensibilidade": cada neurônio responde a uma região do espaço
+#### 2. "Sensibilidade": cada neurônio responde a uma região do espaço
 
-Quando um veículo **x** chega, calcula-se a distância dele até o vetor de pesos de cada neurônio, e
-vence o mais próximo:
+Quando um veículo **x** chega, calcula-se a distância dele até o vetor de pesos de cada neurônio, e vence o mais
+próximo:
 
 ```
 d_j = ‖x − w_j‖ = √[(x₁ − w_j1)² + (x₂ − w_j2)²]        vencedor = neurônio com o menor d_j
 ```
 
-Mapeando quatro veículos diferentes nos mesmos três neurônios:
+A tabela aplica essa fórmula a quatro veículos de exemplo e aos três neurônios acima:
 
 | Veículo x | d até A | d até B | d até C | Vence |
 |---|---|---|---|---|
-| (0,80 ; 0,30) | 0,849 | **0,283** | 0,361 | **B** |
-| (0,25 ; 0,85) | **0,071** | 0,495 | 0,791 | **A** |
-| (0,45 ; 0,15) | 0,791 | 0,381 | **0,071** | **C** |
-| (0,55 ; 0,55) | 0,495 | **0,071** | 0,453 | **B** |
+| (0,80 ; 0,30) | 0,849 | **0,283** | 0,361 | B |
+| (0,25 ; 0,85) | **0,071** | 0,495 | 0,791 | A |
+| (0,45 ; 0,15) | 0,791 | 0,381 | **0,071** | C |
+| (0,55 ; 0,55) | 0,495 | **0,071** | 0,453 | B |
 
-Dois pontos importantes nessa tabela:
+Dois pontos dessa tabela:
 
-- **Cada neurônio "cobre" uma região.** Todos os veículos em que A vence formam a região de A, e o
-  mesmo vale para B e C. O espaço inteiro fica dividido em regiões, uma por neurônio, e a fronteira
-  entre duas regiões é a **mediatriz** do segmento que liga os dois vetores de pesos. Essa divisão é
-  conhecida como **diagrama de Voronoi**. "Sensibilidade" é justamente isso: um neurônio é sensível
-  aos padrões que caem dentro da sua região.
-- **Sempre existe um vencedor, mesmo que ninguém esteja perto.** O veículo (0,80 ; 0,30) está a
-  0,283 de B, quatro vezes mais longe que os outros três exemplos estão dos seus vencedores (0,071).
-  Ele é atribuído a B do mesmo jeito. O valor da menor distância, portanto, também é informação:
-  uma distância grande indica um dado atípico para o mapa, o que permite usar a RNC para detectar
-  anomalias.
+- **Cada neurônio cobre uma região.** Os veículos em que A vence formam a região de A, e o mesmo vale para B e C.
+  O espaço inteiro fica dividido assim, e a fronteira entre duas regiões é a mediatriz do segmento que liga os
+  dois vetores de pesos. Essa divisão se chama diagrama de Voronoi. A "sensibilidade" do material é isso: um
+  neurônio é sensível aos padrões que caem na região dele.
+- **Sempre existe um vencedor, mesmo que ninguém esteja perto.** O veículo (0,80 ; 0,30) está a 0,283 de B, quatro
+  vezes a distância entre os outros três e os seus vencedores (0,071), e é atribuído a B do mesmo jeito. O valor
+  da menor distância também é informação: se for grande, o dado é atípico para o mapa, o que permite usar a RNC
+  para detectar anomalias.
 
-### 3. Distância euclidiana ou similaridade do cosseno
+#### 3. Distância euclidiana ou similaridade do cosseno
 
-A RNC aceita duas medidas de similaridade, e elas **não medem a mesma coisa**:
+A RNC aceita duas medidas de similaridade, e elas medem coisas diferentes:
 
 | Medida | Fórmula | O que compara | Quem vence |
 |---|---|---|---|
-| **Distância euclidiana** | ‖x − w‖ = √[ Σ (xᵢ − wᵢ)² ] | a **posição** da ponta do vetor: módulo e direção | o **menor** valor |
-| **Similaridade do cosseno** | (x · w) / (‖x‖ · ‖w‖) | só a **direção**, ou seja, a proporção entre os atributos | o **maior** valor (1 = mesma direção) |
+| **Distância euclidiana** | ‖x − w‖ = √[ Σ (xᵢ − wᵢ)² ] | a posição da ponta do vetor: módulo e direção | o menor valor |
+| **Similaridade do cosseno** | (x · w) / (‖x‖ · ‖w‖) | só a direção, ou seja, a proporção entre os atributos | o maior valor (1 = mesma direção) |
 
 ![Distância euclidiana × similaridade do cosseno](similaridade_cosseno_euclidiana.png)
 
-A figura mostra o caso em que a escolha da medida **muda o vencedor**. Um dado x = (0,2 ; 0,4) é
-apresentado a dois neurônios:
+A figura mostra um caso em que a escolha da medida muda o vencedor. O dado x = (0,2 ; 0,4) é apresentado a dois
+neurônios. Eles se chamam B e C, mas os pesos de B são outros, escolhidos para este caso:
 
 | Neurônio | Pesos w | Distância até x | Cosseno com x |
 |---|---|---|---|
-| **B** | (0,4 ; 0,8) | 0,447 | **1,000** ← vence no cosseno |
-| **C** | (0,5 ; 0,1) | **0,424** ← vence na euclidiana | 0,614 |
+| **B** | (0,4 ; 0,8) | 0,447 | **1,000** (vence no cosseno) |
+| **C** | (0,5 ; 0,1) | **0,424** (vence na euclidiana) | 0,614 |
 
-O motivo: **w_B é exatamente x multiplicado por 2**. Os dois estão na mesma reta que passa pela
-origem, então o ângulo entre eles é 0° e o cosseno é 1,0 — para essa medida, são o mesmo padrão. A
-euclidiana enxerga outra coisa: as pontas estão a 0,447 uma da outra, porque o módulo dobrou. Já w_C
-está a 52,1° de x, mas a ponta dele caiu um pouco mais perto, a 0,424.
+O motivo é que w_B é x multiplicado por 2. Os dois estão na mesma reta que passa pela origem, com ângulo de 0°
+entre eles e cosseno 1: para essa medida, são o mesmo padrão. A euclidiana enxerga outra coisa, porque o módulo
+dobrou e as pontas ficaram a 0,447 uma da outra. Já w_C forma um ângulo de 52,1° com x, mas a ponta dele caiu um
+pouco mais perto, a 0,424.
 
-**Normalizar o módulo faz as duas medidas concordarem.** Dividindo cada vetor pelo próprio módulo,
-todos passam a ter comprimento 1 e vale a relação `d² = 2 · (1 − cos θ)`: quanto maior o cosseno,
-menor a distância. No exemplo, x̂ e ŵ_B viram o mesmo ponto (d = 0) e a distância de x̂ até ŵ_C fica
-em 0,879. É por isso que, quando a RNC usa cosseno, os pesos costumam ser **renormalizados depois de
-cada atualização**.
+**Normalizar o módulo faz as duas medidas concordarem.** Dividindo cada vetor pelo próprio módulo, todos passam a
+ter comprimento 1, e vale a relação `d² = 2 · (1 − cos θ)`: quanto maior o cosseno, menor a distância. No
+exemplo, x̂ e ŵ_B viram o mesmo ponto (d = 0), e a distância de x̂ até ŵ_C fica em √(2 · (1 − 0,614)) = 0,879. Por
+isso, quando a RNC usa o cosseno, os pesos costumam ser renormalizados depois de cada atualização.
 
-Para veículos, a euclidiana costuma fazer mais sentido: um carro com o dobro de cilindrada e o dobro
-de eficiência é um carro diferente, e não "o mesmo carro em escala maior". O cosseno faz mais sentido
-quando a proporção importa mais que o valor absoluto, como na contagem de palavras em textos de
-tamanhos diferentes.
+Para veículos, a euclidiana faz mais sentido: um carro com o dobro da cilindrada e o dobro da eficiência é outro
+carro, e não o mesmo em escala maior. O cosseno serve quando a proporção importa mais que o valor absoluto, como
+na contagem de palavras em textos de tamanhos diferentes.
 
-### 4. A escala dos atributos decide quem é sensível a quê
+#### 4. A escala dos atributos decide quem é sensível a quê
 
-Como o vencedor é decidido por distância, **um atributo com valores numericamente grandes domina a
-decisão**, não importa o quanto ele seja relevante. Exemplo com cilindrada em litros e CO₂ em g/km:
+Como o vencedor é decidido por distância, um atributo com números grandes domina a decisão, seja ele relevante ou
+não. Veja dois carros descritos por cilindrada em litros e CO₂ em g/km (valores de exemplo):
 
 | | Carro 1 | Carro 2 | Diferença |
 |---|---|---|---|
 | Cilindrada (L) | 1,6 | 3,6 | 2,0 |
 | CO₂ (g/km) | 150 | 160 | 10 |
-| **Distância sem normalizar** | | | **10,20** |
+| **Distância sem normalizar** | | | √(2,0² + 10²) = **10,20** |
 
-Os motores são muito diferentes (um tem mais que o dobro do outro), mas a distância de 10,20 vem quase
-toda da diferença de 10 g/km de CO₂. A cilindrada praticamente não participa da competição.
+Os motores são muito diferentes, um com mais que o dobro do outro, mas a distância de 10,20 vem quase toda dos 10
+g/km de CO₂. A cilindrada praticamente não participa da competição.
 
-Normalizando entre 0 e 1, com faixas hipotéticas de 1 a 6 L para cilindrada e de 100 a 400 g/km para CO₂:
+Agora a mesma conta com os atributos normalizados entre 0 e 1, supondo faixas de 1 a 6 L para a cilindrada e de
+100 a 400 g/km para o CO₂:
 
 | | Diferença normalizada |
 |---|---|
-| Cilindrada | 0,400 |
-| CO₂ | 0,033 |
-| **Distância normalizada** | **0,401** |
+| Cilindrada | 2,0 ÷ (6 − 1) = 0,400 |
+| CO₂ | 10 ÷ (400 − 100) = 0,033 |
+| **Distância normalizada** | √(0,400² + 0,033²) = **0,401** |
 
-Agora é a cilindrada que pesa, como deveria. Sem normalizar, a "sensibilidade" dos neurônios fica
-determinada pela **unidade de medida**, e não pelos dados. É por isso que a seção 5.5 trata a
-normalização como obrigatória na RNC.
+Dessa vez é a cilindrada que pesa. Sem normalizar, quem define a "sensibilidade" dos neurônios é a unidade de
+medida, e não os dados. A seção 5.5 trata dessa preparação.
 
-### 5. Especialização: o vetor de pesos vira o retrato do grupo
+#### 5. Especialização: o vetor de pesos vira o retrato do grupo
 
 A regra de atualização aproxima o vencedor (e os vizinhos, com força menor) do dado:
 
@@ -1543,9 +1626,9 @@ A regra de atualização aproxima o vencedor (e os vizinhos, com força menor) d
 w ← w + η · h · (x − w)        η = taxa de aprendizado     h = força da vizinhança (1 no vencedor)
 ```
 
-Cada vez que um neurônio vence, ele anda uma fração do caminho até aquele dado. Depois de muitas
-passadas, ele se acomoda **muito perto da média** dos dados que vence. Exemplo: um neurônio que
-começa em (0,6 ; 0,5) e vence sempre estes três veículos:
+Cada vez que vence, o neurônio anda uma fração do caminho até aquele dado. Depois de muitas passadas, ele se
+acomoda muito perto da média dos dados que vence. Um exemplo com um neurônio que começa em (0,6 ; 0,5) e vence
+sempre estes três veículos:
 
 | Veículo | Cilindrada | Eficiência |
 |---|---|---|
@@ -1554,24 +1637,22 @@ começa em (0,6 ; 0,5) e vence sempre estes três veículos:
 | 3 | 0,81 | 0,28 |
 | **Média** | **0,810** | **0,287** |
 
-Com η = 0,1, depois de 30 passadas pelos três, os pesos estão em **(0,811 ; 0,285)**, praticamente
-na média.
+Com η = 0,1, depois de 30 passadas pelos três veículos os pesos chegam a **(0,811 ; 0,285)**, praticamente a
+média. A seção 5.4.1 mostra os primeiros passos dessa conta.
 
-É isso é chamada de "codificação do grupo de dados que ele representa". Na prática, o vetor de
-pesos de um neurônio treinado **é um veículo típico daquele grupo**. Desfazendo a normalização, dá
-para ler diretamente o perfil do grupo ("motores grandes e pouco eficientes", por exemplo). Essa
-interpretabilidade é uma vantagem clara em relação à MLP, cujos pesos não têm leitura direta.
+É o que o material chama de "codificação do grupo de dados que ele representa". O vetor de pesos de um neurônio
+treinado equivale a um veículo típico do grupo. Desfazendo a normalização, dá para ler o perfil diretamente, como
+"motores grandes e pouco eficientes". Os pesos de uma MLP não permitem essa leitura.
 
-### 6. Vizinhança: quem é vizinho na grade vira vizinho nos dados
+#### 6. Vizinhança: quem é vizinho na grade vira vizinho nos dados
 
-Como os vizinhos do vencedor também são puxados em direção ao dado, neurônios próximos na grade
-terminam o treino com vetores de pesos parecidos. O resultado é um mapa que **preserva a topologia**:
-veículos parecidos caem em neurônios próximos, e andar pela grade equivale a andar gradualmente pelo
-espaço dos dados. Então neurônios vizinhos que "respondem de maneira semelhante
-a padrões de entrada semelhantes". Na figura da seção 5.3, isso aparece no neurônio C, que é vizinho
-de B na grade e também se move em direção a x.
+Os vizinhos do vencedor também são puxados na direção do dado, então neurônios próximos na grade terminam o treino
+com pesos parecidos. O resultado é um mapa que preserva a topologia: veículos parecidos caem em neurônios
+próximos, e andar pela grade equivale a andar aos poucos pelo espaço dos dados. É por isso que neurônios vizinhos
+passam a responder "de maneira semelhante a padrões de entrada semelhantes", nas palavras do material. Na figura
+da seção 5.3, é o caso do neurônio C, que é vizinho de B na grade e também se move na direção de x.
 
-### 7. Armadilhas do mapeamento
+#### 7. Armadilhas do mapeamento
 
 | Problema | O que acontece | Como evitar |
 |---|---|---|
@@ -1580,36 +1661,31 @@ de B na grade e também se move em direção a x.
 | **Neurônios demais** | Cada neurônio cobre poucos dados e o mapa fragmenta grupos que deveriam estar juntos | Reduzir a grade e avaliar a coesão dos grupos (seção 5.6) |
 | **Atributos em escalas diferentes** | Um atributo domina a distância (item 4) | Normalizar antes de treinar |
 
-> **Ligação com as unidades 7 e 8:** cada combinação treinada (cilindrada × eficiência, cilindrada ×
-> CO₂ e eficiência × CO₂) tem 2 colunas, e é por isso que o código calcula
-> `inshape = combinacao.shape[1]` e obtém 2. Cada mapa tem neurônios com vetores de 2 pesos, e os três
-> treinamentos geram três mapas independentes, cada um organizando os mesmos veículos sob outro par de
-> atributos.
+> **Ligação com as unidades 7 e 8:** cada combinação treinada (cilindrada e eficiência, cilindrada e CO₂,
+> eficiência e CO₂) tem 2 colunas, e é por isso que `combinacao.shape[1]` dá 2 no código da seção 8.1. Os três
+> treinamentos geram três mapas independentes, cada um organizando os mesmos veículos por um par de atributos.
 
-## 5.2.2 O espaço de dados: onde os dados e os neurônios moram 
+### 5.2.2 O espaço de dados: onde os dados e os neurônios moram
 
-A expressão "espaço dos dados" aparece o tempo todo quando se fala de RNC, e ela **não é figura de
-linguagem**: é um espaço geométrico de verdade. Entender como ele funciona explica quase tudo o que a
-rede faz.
+O "espaço dos dados" não é figura de linguagem: é um espaço geométrico, com eixos e distâncias. Boa parte do
+comportamento da RNC se explica por ele.
 
-### Como o espaço é construído
+#### Como o espaço é construído
 
-A regra é simples: **um eixo por atributo**, e cada registro vira um **ponto** com aquelas coordenadas.
+Há um eixo por atributo, e cada registro vira um ponto com aquelas coordenadas.
 
-Com dois atributos normalizados, o espaço é um quadrado que cabe numa folha de papel. Um veículo de
-cilindrada 0,45 e eficiência 0,15 não é "uma linha da tabela": é o ponto (0,45 ; 0,15). Com 10
-atributos o espaço tem 10 dimensões e ninguém consegue desenhá-lo, mas todas as contas continuam
-valendo exatamente iguais.
+Com dois atributos normalizados, o espaço é um quadrado que cabe numa folha de papel, e um veículo de cilindrada
+0,45 e eficiência 0,15 é o ponto (0,45 ; 0,15). Com 10 atributos o espaço tem 10 dimensões e ninguém consegue
+desenhá-lo, mas todas as contas continuam valendo.
 
-E o ponto central, já adiantado no item 1 da seção 5.2.1: **os vetores de pesos moram nesse mesmo
-espaço**. O neurônio é um ponto, medido na mesma unidade dos dados. É isso que permite ler o peso de
-um neurônio treinado como se fosse um veículo de verdade.
+Os vetores de pesos moram nesse mesmo espaço, como mostrou o item 1 da seção 5.2.1. O neurônio é um ponto, medido
+na mesma unidade dos dados, e por isso os pesos de um neurônio treinado podem ser lidos como um veículo.
 
-### Como o espaço é dividido: o diagrama de Voronoi
+#### Como o espaço é dividido: o diagrama de Voronoi
 
-Cada neurônio fica dono dos pontos que estão mais perto dele do que de qualquer outro. A fronteira
-entre dois neurônios é o lugar onde as duas distâncias **empatam**, e esse lugar é sempre a
-**mediatriz** do segmento que liga os dois: passa pelo ponto médio e é perpendicular ao segmento.
+Cada neurônio fica com os pontos que estão mais perto dele do que de qualquer outro. A fronteira entre dois
+neurônios é o lugar em que as duas distâncias empatam: a mediatriz do segmento que liga os dois, perpendicular a
+ele e passando pelo ponto médio.
 
 Com os três neurônios do exemplo da seção 5.2.1, A = (0,2 ; 0,9), B = (0,6 ; 0,5) e C = (0,5 ; 0,1):
 
@@ -1617,16 +1693,17 @@ Com os três neurônios do exemplo da seção 5.2.1, A = (0,2 ; 0,9), B = (0,6 ;
 |---|---|---|---|
 | A × B | atributo₂ = 1,000 · atributo₁ + 0,300 | (0,40 ; 0,70) | os dois atributos, em peso igual |
 | A × C | atributo₂ = 0,375 · atributo₁ + 0,369 | (0,35 ; 0,50) | mais o atributo₂ que o atributo₁ |
-| B × C | atributo₂ = −0,250 · atributo₁ + 0,437 | (0,55 ; 0,30) | quase só o atributo₂ |
+| B × C | atributo₂ = −0,250 · atributo₁ + 0,438 | (0,55 ; 0,30) | quase só o atributo₂ |
 
-Duas leituras importantes dessa tabela:
+Fonte: cálculo próprio, igualando as distâncias aos dois neurônios de cada par (atributo₁ é a cilindrada e
+atributo₂ é a eficiência).
 
-- **A inclinação da fronteira revela qual atributo decide.** A fronteira é perpendicular ao segmento
-  que liga os dois neurônios, então quem manda é **a direção em que os dois mais diferem**. B e C têm
-  atributo₁ quase igual (0,6 e 0,5) e atributo₂ bem diferente (0,5 e 0,1), logo a fronteira entre eles
-  é quase horizontal e a decisão sai praticamente só pelo atributo₂. Já A e B diferem igualmente nos
-  dois eixos, e a fronteira sai a 45°.
-- **As regiões não têm o mesmo tamanho.** Medindo a área que cada uma ocupa no quadrado de 0 a 1:
+A inclinação da fronteira revela qual atributo decide. Como ela é perpendicular ao segmento que liga os dois
+neurônios, manda a direção em que os dois mais diferem. B e C têm atributo₁ quase igual (0,6 e 0,5) e atributo₂
+bem diferente (0,5 e 0,1), então a fronteira entre eles é quase horizontal, e a decisão sai quase só pelo
+atributo₂. Já A e B diferem igualmente nos dois eixos, e a fronteira sai a 45°.
+
+As regiões também não têm o mesmo tamanho:
 
 | Região | Fatia do espaço |
 |---|---|
@@ -1634,44 +1711,37 @@ Duas leituras importantes dessa tabela:
 | B | 45,0% |
 | C | 30,9% |
 
-  B governa quase metade do espaço só por estar no meio. Atenção: **tamanho da região não é tamanho do
-  grupo** — o que conta para o tamanho do grupo é onde os dados de fato estão. Uma região enorme numa
-  parte vazia do espaço rende um neurônio morto (item 7 da seção 5.2.1).
+Fonte: medição própria, contando os pontos de uma malha fina sobre o quadrado de 0 a 1 em que cada neurônio vence.
 
-### A geometria depende da unidade de medida
+B governa quase metade do espaço só por estar no meio. Isso não quer dizer que o grupo dele seja o maior: o
+tamanho do grupo depende de onde os dados estão. Uma região enorme numa parte vazia do espaço rende um neurônio
+morto (item 7 da seção 5.2.1).
 
-Esta é a parte que costuma passar despercebida. "Distância" parece uma propriedade objetiva dos dados,
-mas ela é **consequência das unidades que você escolheu**.
+#### A geometria depende da unidade de medida
 
-Experimento: mantendo os mesmos dados e os mesmos neurônios, o atributo₁ passa a ser medido numa
-unidade 3 vezes maior. Tudo naquele eixo é multiplicado por 3, dados e pesos juntos, então as posições
-**relativas** não mudam nada. Mesmo assim:
+A distância parece uma propriedade objetiva dos dados, mas ela depende das unidades escolhidas.
 
-- **30,5% do espaço troca de dono.**
-- O ponto (0,40 ; 0,45), por exemplo, era vencido por B e passa a ser vencido por C.
+Um experimento mostra isso. Mantêm-se os dados e os neurônios, mas o atributo₁ passa a ser multiplicado por 3,
+como numa troca de unidade. Dados e pesos mudam juntos naquele eixo, então as posições relativas ficam iguais.
+Mesmo assim, **30,5% do espaço troca de dono**. O ponto (0,40 ; 0,45), por exemplo, era vencido por B e passa a
+ser vencido por C.
 
-Nenhum dado mudou, nenhum peso mudou, só a régua. Por isso a normalização não é "boa prática"
-opcional na RNC: é ela que define qual geometria você está usando, e portanto quais grupos existem.
-É o mesmo fenômeno do item 4 da seção 5.2.1, visto agora pelo lado geométrico.
+Nenhum dado e nenhum peso mudou de lugar, só a régua. A normalização define qual geometria a RNC usa e, portanto,
+quais grupos existem. É o mesmo fenômeno do item 4 da seção 5.2.1, visto pelo lado geométrico.
 
 ![Diagrama de Voronoi dos três neurônios](voronoi_rnc.png)
 
-No painel da esquerda, as linhas tracejadas cinza são as **mediatrizes inteiras** e as linhas
-coloridas são as **fronteiras de verdade**: repare que cada fronteira é só o pedaço da mediatriz em
-que aqueles dois neurônios são os dois mais próximos. O resto da reta fica "por baixo" da região de
-um terceiro neurônio. Os segmentos finos ligam cada par de neurônios e o pontinho no meio deles é o
-ponto médio, por onde a mediatriz obrigatoriamente passa. Os losangos são os quatro veículos da
-tabela da seção 5.2.1, cada um caindo na região do neurônio que a tabela diz que vence.
+No painel da esquerda, as linhas tracejadas são as mediatrizes inteiras, e as coloridas são as fronteiras de
+fato: só o pedaço da mediatriz em que aqueles dois neurônios são os dois mais próximos. Os segmentos finos ligam
+cada par de neurônios, com o ponto médio marcado. Os losangos são os quatro veículos da tabela da seção 5.2.1.
 
-No painel da direita está o mesmo espaço medido com a outra régua. A área hachurada é a que trocou
-de dono, e o ✕ marca o ponto (0,40 ; 0,45), que sai da região de B e vai para a de C. Repare como as
-fronteiras ficaram **quase verticais**: quando o atributo 1 passa a valer mais, é ele quem decide
-quase sozinho quem vence, e o atributo 2 quase deixa de participar.
+O painel da direita mostra o mesmo espaço medido com a outra régua. A área hachurada é a que trocou de dono, e o ✕
+marca o ponto (0,40 ; 0,45), que sai da região de B e vai para a de C. As fronteiras ficaram quase verticais:
+quando o atributo 1 passa a valer mais, é ele quem decide quase sozinho.
 
-### Nem toda mudança de escala importa
+#### Nem toda mudança de escala importa
 
-O experimento acima mexeu em **um** eixo só. Falta perguntar o que acontece quando a escala de
-**todos** muda junto, e a resposta é: nada.
+O experimento acima mexeu em um eixo só. Quando a escala de todos muda junto, nada acontece:
 
 | Transformação | Quanto do espaço troca de dono |
 |---|---|
@@ -1680,8 +1750,8 @@ O experimento acima mexeu em **um** eixo só. Falta perguntar o que acontece qua
 | Multiplicar **só o atributo₁** por 3 | 30,5% |
 | Multiplicar **só o atributo₂** por 1,5 | 12,7% |
 
-(A medição numa malha finita devolve 0,02% nas duas primeiras linhas: são pontos que caem exatamente
-sobre uma fronteira, onde o empate acaba decidido por arredondamento. O valor exato é zero.)
+Fonte: medição própria, com os neurônios A, B e C, comparando o vencedor de cada ponto da malha antes e depois da
+mudança.
 
 A demonstração cabe em uma linha. Multiplicando tudo por um mesmo fator s:
 
@@ -1689,63 +1759,64 @@ A demonstração cabe em uma linha. Multiplicando tudo por um mesmo fator s:
 ‖s·x − s·w‖ = s · ‖x − w‖
 ```
 
-Todas as distâncias crescem na mesma proporção, a ordem entre elas não muda e o vencedor é o mesmo.
-Trocar a unidade de **todos** os eixos ao mesmo tempo, de metros para centímetros por exemplo, é
-irrelevante para a competição. O que muda o resultado é **a escala de um eixo em relação aos outros**.
+Todas as distâncias crescem na mesma proporção, a ordem entre elas não muda e o vencedor é o mesmo. O que muda o
+resultado é a escala de um eixo em relação aos outros.
 
-### Então normalizar é obrigatório?
+#### Então normalizar é obrigatório?
 
-Depende do que "obrigatório" quer dizer, e vale separar as duas coisas:
-
-- **O algoritmo não exige.** A RNC roda sem normalização, não dá erro e produz grupos.
-- **A metodologia exige**, porque sem normalizar quem escolhe a geometria é a unidade em que os dados
-  foram registrados, e não você. O agrupamento continua sendo válido; ele só não foi *decidido*.
-
-Na prática:
+O algoritmo não exige. A RNC roda sem normalização, não dá erro e produz grupos. O problema é que, nesse caso, a
+geometria foi escolhida pela unidade em que os dados foram registrados, e não por você. Na prática:
 
 | Situação | Normalizar |
 |---|---|
-| Atributos na **mesma unidade** e em faixas parecidas (todos os pixels de 0 a 255, por exemplo) | **Cosmético.** É uma escala uniforme e não muda nenhum vencedor. Ajuda o treino de MLP e CNN por causa do gradiente, mas não altera quem ganha uma competição por distância |
-| Atributos em **unidades diferentes** (litros e km/L, reais e anos, quilos e metros) | **Inevitável.** Somar litros com km/L dentro de uma raiz quadrada só faz sentido depois de decidir quanto um vale em relação ao outro, e é isso que a normalização faz |
+| Atributos na mesma unidade e em faixas parecidas (pixels de 0 a 255, por exemplo) | **Opcional.** É uma escala uniforme e não muda nenhum vencedor. Ajuda o treino da MLP e da CNN por causa do gradiente, mas não altera uma competição por distância |
+| Atributos em unidades diferentes (litros e km/L, reais e anos, quilos e metros) | **Necessário.** Somar litros com km/L dentro de uma raiz quadrada só faz sentido depois de decidir quanto um vale em relação ao outro |
 
-É por isso que a seção 5.5 trata o pré-processamento como obrigatório: no caso geral, com atributos de
-unidades distintas, a resposta é sim, e essa é a escolha segura. A exceção é estreita e precisa ser
-justificada.
+> **Cuidado:** há mais de uma forma de normalizar. A min-max divide cada eixo pela amplitude; a padronização
+> (z-score) divide pelo desvio-padrão. Como os fatores são diferentes, as geometrias também são, e os grupos podem
+> mudar. Escolher a normalização é escolher o peso relativo entre os atributos.
 
-> **Cuidado:** "normalizar" não é um ato único. A normalização **min-max** divide cada eixo pela
-> amplitude; a padronização **z-score** divide pelo desvio-padrão. Como os fatores são diferentes, as
-> duas produzem **geometrias diferentes** e podem gerar grupos diferentes, exatamente pelo mesmo
-> motivo da tabela acima. A pergunta certa não é "normalizei?", e sim "qual peso relativo entre os
-> atributos eu quis dar?".
+#### Quando o espaço tem muitas dimensões
 
-### Quando o espaço tem muitas dimensões
-
-Com 2 atributos dá para desenhar. Uma imagem de 28×28 do MNIST (unidade 03) vira um ponto num espaço
-de **784 dimensões**, um eixo por pixel. As fórmulas continuam idênticas, mas a intuição quebra.
-
-Sorteando 2.000 pontos ao acaso dentro do cubo unitário e medindo a distância deles até um ponto de
-referência:
+Uma imagem de 28×28 do MNIST vira um ponto num espaço de 784 dimensões, um eixo por pixel. As fórmulas continuam
+iguais, mas a intuição falha. Para ver o efeito, sorteiam-se 2.000 pontos ao acaso no cubo de lado 1 e mede-se a
+distância deles até um ponto de referência, também sorteado:
 
 | Dimensões | Mais perto | Mais longe | Contraste |
 |---|---|---|---|
-| 2 | 0,013 | 1,106 | 82,7× |
-| 10 | 0,507 | 1,944 | 2,8× |
-| 50 | 2,004 | 3,658 | 0,83× |
-| 784 | 10,490 | 12,180 | **0,16×** |
+| 2 | 0,010 | 1,046 | 103,6 |
+| 10 | 0,482 | 1,967 | 3,08 |
+| 50 | 2,085 | 3,603 | 0,73 |
+| 784 | 10,661 | 12,175 | **0,14** |
 
-Em 2 dimensões, o vizinho mais próximo está 82 vezes mais perto que o mais distante. Em 784
-dimensões, o mais distante está apenas 16% mais longe que o mais próximo: **todos ficam
-praticamente à mesma distância de todos**, e a ideia de "o mais próximo" perde a força. Isso é
-conhecido como **maldição da dimensionalidade**. Some-se a densidade: para cobrir o espaço com meros
-10 pontos por eixo seriam necessários 10⁷⁸⁴ exemplos.
+Contraste = (mais longe − mais perto) ÷ mais perto. Fonte: simulação própria; as duas distâncias são a mediana de
+100 sorteios, gerados por este código:
 
-> **Ressalva honesta:** esse teste usa pontos sorteados uniformemente, que é o pior caso possível.
-> Dados reais não preenchem o espaço todo, eles se acumulam numa superfície de dimensão muito menor
-> (dígitos manuscritos não são pixels aleatórios). É isso que salva a situação na prática. Ainda
-> assim, a lição vale: **quanto mais atributos, menos informativa fica a distância**, e por isso
-> reduzir dimensões antes de treinar uma RNC costuma ajudar mais do que atrapalhar.
+```python
+import numpy as np
 
-### Por que isso importa
+rng = np.random.default_rng(0)
+for dim in (2, 10, 50, 784):
+    perto, longe = [], []
+    for _ in range(100):
+        # distância de 2.000 pontos sorteados até um ponto de referência sorteado
+        d = np.linalg.norm(rng.random((2000, dim)) - rng.random(dim), axis=1)
+        perto.append(d.min())
+        longe.append(d.max())
+    print(dim, round(np.median(perto), 3), round(np.median(longe), 3))
+```
+
+Em 2 dimensões, o ponto mais distante está cerca de 100 vezes mais longe que o mais próximo. Em 784 dimensões, a
+diferença é de só 14%: todos ficam quase à mesma distância de todos, e "o mais próximo" perde o sentido. Isso é
+conhecido como maldição da dimensionalidade. Outro sintoma é o vazio: para cobrir o espaço com meros 10 pontos por
+eixo seriam necessários 10⁷⁸⁴ exemplos.
+
+> **Limite do teste:** pontos sorteados de maneira uniforme são um caso desfavorável. Dados reais se concentram
+> numa região de dimensão muito menor (dígitos manuscritos não são pixels aleatórios), e é isso que torna o
+> problema tratável. Mesmo assim, quanto mais atributos, menos informativa fica a distância, e reduzir as
+> dimensões antes de treinar uma RNC costuma ajudar.
+
+#### O vocabulário da RNC visto no espaço de dados
 
 | Conceito da RNC | O que ele é, visto no espaço de dados |
 |---|---|
@@ -1757,7 +1828,7 @@ conhecido como **maldição da dimensionalidade**. Some-se a densidade: para cob
 | Normalização | a escolha da régua, e portanto do formato das regiões |
 | Detecção de anomalia | um dado que caiu longe de qualquer neurônio |
 
-## 5.3 Arquitetura
+### 5.3 Arquitetura
 
 ```
 Camada de Entrada  →  Camada Competitiva  →  Camada de Saída
@@ -1767,38 +1838,35 @@ Camada de Entrada  →  Camada Competitiva  →  Camada de Saída
 
 | Componente | Papel |
 |---|---|
-| **Neurônios de entrada** | Recebem os dados brutos/pré-processados. **1 neurônio por dimensão** (dados com 10 dimensões → 10 neurônios) |
-| **Neurônios competitivos** | O coração da RNC. Cada um tem um **vetor de pesos** que define sua posição no espaço de entrada; especializam-se em regiões específicas |
-| **Neurônios de saída** | Formam o **mapa** (grade 2D ou multidimensional); ativados pela similaridade entre pesos e entrada |
-| **Conexões** | Entrada → **todos** os competitivos; competitivos → saída |
+| **Neurônios de entrada** | Recebem os dados brutos ou pré-processados. Há um neurônio por dimensão: dados com 10 dimensões pedem 10 |
+| **Neurônios competitivos** | São o centro da RNC. Cada um tem um vetor de pesos, que é a posição dele no espaço de entrada, e se especializa numa região |
+| **Neurônios de saída** | Formam o mapa (grade 2D ou multidimensional); ativados pela similaridade entre pesos e entrada |
+| **Conexões** | Entrada → todos os competitivos; competitivos → saída |
 
 ![Arquitetura da Rede Neural Competitiva](arquitetura_rnc.png)
 
-A figura mostra o caminho completo: um veículo por vez entra pelas duas entradas (cilindrada e
-eficiência), que se ligam aos 16 neurônios da grade. Vence o neurônio com os pesos mais próximos do
-dado, e ele e os vizinhos na grade se aproximam desse dado. Repare que **não há bias**: o neurônio
-competitivo não faz soma ponderada, ele mede distância. O −b aparece tracejado só para mostrar onde
-ele entraria na variante com consciência (DeSieno, 1988).
+A figura mostra o caminho completo: um veículo por vez entra pelas duas entradas (cilindrada e eficiência), que se
+ligam aos 16 neurônios da grade. Vence o neurônio com os pesos mais próximos do dado, e ele e os vizinhos na grade
+se aproximam desse dado. Não há viés (*bias*, na figura), porque o neurônio competitivo mede distância em vez de
+fazer soma ponderada. O −b tracejado mostra onde ele entraria na variante com consciência (DeSieno, 1988), que
+penaliza quem vence demais.
 
-## 5.4 Algoritmo de Kohonen — os 6 passos
+### 5.4 Algoritmo de Kohonen: os 6 passos
 
-1. **Inicialização dos pesos** — valores aleatórios pequenos, geralmente **entre 0 e 1**.
-2. **Apresentação dos dados** — um dado de entrada por vez.
-3. **Competição** — os neurônios competem pela maior similaridade com o dado de entrada.
-4. **Atualização dos pesos do vencedor** — o neurônio mais similar tem seus pesos ajustados
-   para ficar **ainda mais próximo** do dado.
-5. **Atualização dos vizinhos** — os vizinhos também são atualizados, com **intensidade decrescente
-   conforme a distância** ao vencedor aumenta. → É isso que gera a **organização topológica**.
-6. **Repetição** — passos 2 a 5 para cada dado de entrada, a cada época.
+1. **Inicialização dos pesos** com valores aleatórios pequenos, geralmente entre 0 e 1.
+2. **Apresentação dos dados**, um dado de entrada por vez.
+3. **Competição:** vence o neurônio mais parecido com o dado de entrada, também chamado de BMU (*Best Matching
+   Unit*). A semelhança é medida pela distância euclidiana ou pelo cosseno (item 3 da seção 5.2.1).
+4. **Atualização do vencedor:** os pesos dele são ajustados para ficar ainda mais próximos do dado.
+5. **Atualização dos vizinhos**, com intensidade que diminui conforme a distância ao vencedor aumenta. É isso que
+   gera a organização topológica.
+6. **Repetição** dos passos 2 a 5 para cada dado, a cada época.
 
-**Medidas de similaridade usadas:** **distância euclidiana** ou **similaridade do cosseno**
-(comparadas em detalhe na seção 5.2.1, item 3).
+### 5.4.1 Como os pesos sinápticos são alterados, passo a passo
 
-## 5.4.1 Como os pesos sinápticos são alterados, passo a passo
+Os passos 4 e 5 são o treinamento da RNC. Esta é a conta por trás deles.
 
-Os passos 4 e 5 do algoritmo **são** o treinamento da RNC. Vale abrir a conta.
-
-### A regra de atualização
+#### A regra de atualização
 
 ```
 w_j(t+1) = w_j(t) + η(t) · h_jv(t) · [ x(t) − w_j(t) ]
@@ -1808,284 +1876,255 @@ w_j(t+1) = w_j(t) + η(t) · h_jv(t) · [ x(t) − w_j(t) ]
 |---|---|---|
 | `x(t)` | o dado apresentado agora | o destino |
 | `w_j(t)` | os pesos atuais do neurônio j | o ponto de partida |
-| `x − w_j` | vetor que aponta do neurônio até o dado | a **direção** do ajuste |
-| `η(t)` | taxa de aprendizado, entre 0 e 1 | o **tamanho** do passo |
-| `h_jv(t)` | vizinhança entre j e o vencedor v | **quem** aprende, e quanto |
+| `x − w_j` | vetor que aponta do neurônio até o dado | a direção do ajuste |
+| `η(t)` | taxa de aprendizado, entre 0 e 1 | o tamanho do passo |
+| `h_jv(t)` | vizinhança entre j e o vencedor v | quem aprende, e quanto |
 
-A leitura geométrica é direta: **o neurônio anda uma fração do caminho até o dado**, e essa fração é
-o produto η · h. Repare no que **não** aparece na fórmula: não há rótulo, não há erro de saída, não
-há derivada de função de ativação e não há retropropagação. A diferença (x − w) já é o ajuste.
+O neurônio anda uma fração do caminho até o dado, e essa fração é o produto η · h. A fórmula não tem rótulo, erro de
+saída, derivada nem backpropagation: a diferença (x − w) já é o ajuste.
 
-### O que a taxa de aprendizado faz
+#### O que a taxa de aprendizado faz
 
-Um neurônio em (0,6 ; 0,5) recebendo o dado x = (0,8 ; 0,3), sozinho (h = 1):
+Um neurônio em (0,6 ; 0,5) recebe o dado x = (0,8 ; 0,3), sozinho (h = 1):
 
 | η | Fração do caminho | Novos pesos |
 |---|---|---|
-| 1,00 | 100% | (0,800 ; 0,300) — pula em cima do dado |
+| 1,00 | 100% | (0,800 ; 0,300), em cima do dado |
 | 0,50 | 50% | (0,700 ; 0,400) |
 | 0,10 | 10% | (0,620 ; 0,480) |
 | 0,01 | 1% | (0,602 ; 0,498) |
 
-Com η = 1 o neurônio esquece tudo o que aprendeu e vira uma cópia do último dado que viu, então o
-mapa nunca estabiliza. Com η muito pequeno o mapa demora épocas demais para se organizar. Daí o η
-começar alto e diminuir.
+Com η = 1 o neurônio esquece tudo o que aprendeu e vira uma cópia do último dado, então o mapa nunca estabiliza.
+Com η muito pequeno, o mapa leva épocas demais para se organizar. Por isso η começa alto e vai diminuindo.
 
-### Quem é atualizado: a função de vizinhança
+#### Quem é atualizado: a função de vizinhança
 
 ```
 h_jv = exp( − dist_grade(j, v)² / (2 · σ²) )
 ```
 
-O detalhe que mais confunde: **`dist_grade` é medida na grade, não no espaço dos dados**. Dois
-neurônios podem ter vetores de pesos parecidos e mesmo assim serem distantes na grade. É essa
-distância na grade que decide a força do ajuste, e é exatamente isso que arrasta vizinhos juntos e
-preserva a topologia.
+O detalhe que mais confunde é que `dist_grade` é medida na grade, e não no espaço dos dados. Dois neurônios podem
+ter pesos parecidos e estar longe um do outro na grade. É a distância na grade que decide a força do ajuste, e é
+por isso que os vizinhos são arrastados juntos.
 
-| Neurônio | Distância na grade até o vencedor | h (com σ ≈ 0,85) |
+| Neurônio | Distância na grade até o vencedor | h (com σ = 0,85) |
 |---|---|---|
 | o vencedor | 0 | 1,000 |
 | vizinho imediato | 1 | 0,500 |
 | a 2 casas | 2 | 0,063 |
 | a 4 casas | 4 | 0,000015 (na prática, parado) |
 
-### O passo completo, com números
+#### O passo completo, com números
 
-Os mesmos três neurônios da figura da seção 5.3, com o dado **x = (0,8 ; 0,3)** e η = 0,5. Na grade,
-C é vizinho imediato de B, e A está a 4 casas de distância:
+São os três neurônios da seção 5.2.1, com o dado **x = (0,8 ; 0,3)**, η = 0,5 e σ = 0,85. Na grade, C é vizinho
+imediato de B, e A está a 4 casas (contando os passos em linha e em coluna, como num tabuleiro):
 
 | Neurônio | Pesos antes | Distância até x | Grade | h | η · h | Pesos depois |
 |---|---|---|---|---|---|---|
-| A | (0,2 ; 0,9) | 0,849 | 4 casas | 0,000015 | 0,000008 | (0,2 ; 0,9) — parado |
-| **B** | (0,6 ; 0,5) | **0,283 vence** | 0 | 1,000 | 0,500 | **(0,700 ; 0,400)** |
+| A | (0,2 ; 0,9) | 0,849 | 4 casas | 0,000015 | 0,000008 | (0,2 ; 0,9), parado |
+| **B** | (0,6 ; 0,5) | **0,283** (vence) | 0 | 1,000 | 0,500 | **(0,700 ; 0,400)** |
 | C | (0,5 ; 0,1) | 0,361 | 1 casa | 0,500 | 0,250 | (0,575 ; 0,150) |
 
-Três coisas para reparar:
+O que a tabela mostra:
 
-- **Todos os neurônios são atualizados a cada dado**, mas com forças tão diferentes que, na prática,
-  só o vencedor e a vizinhança se movem.
-- **A perdeu a competição, mas não foi punido.** Não existe ajuste negativo: nenhum neurônio é
-  empurrado para longe do dado. Quem não vence apenas fica onde está.
-- **C se aproximou de um dado que não era dele.** É o preço da vizinhança, e é justamente o que faz
-  neurônios vizinhos na grade terminarem representando regiões vizinhas dos dados.
+- Todos os neurônios são atualizados a cada dado, mas com forças tão diferentes que só o vencedor e a vizinhança
+  se movem de fato.
+- A perdeu a competição e não foi punido. Não existe ajuste negativo: quem não vence fica onde está.
+- C se aproximou de um dado que não era dele. É esse o preço da vizinhança, e é ele que faz neurônios vizinhos na
+  grade representarem regiões vizinhas dos dados.
 
-### As duas fases do treino: η e σ encolhem juntos
+#### As duas fases do treino: η e σ encolhem juntos
 
-Com η₀ = 0,5, σ₀ = 2 e decaimento exponencial ao longo de 100 épocas:
+A tabela usa η₀ = 0,5, σ₀ = 2 e decaimento exponencial, com η = η₀ · e^(−t/100), σ = σ₀ · e^(−t/100) e t em épocas. O
+passo efetivo do vizinho é η · h:
 
 | Época | η | σ | h do vizinho imediato | Passo efetivo do vizinho |
 |---|---|---|---|---|
-| 0 | 0,500 | 2,000 | 0,883 | 0,441 |
+| 0 | 0,500 | 2,000 | 0,882 | 0,441 |
 | 25 | 0,389 | 1,558 | 0,814 | 0,317 |
 | 50 | 0,303 | 1,213 | 0,712 | 0,216 |
 | 75 | 0,236 | 0,945 | 0,571 | 0,135 |
 | 100 | 0,184 | 0,736 | 0,397 | 0,073 |
 
-- **Fase de ordenação** (início, σ grande): blocos inteiros da grade se movem juntos. O mapa se
-  desdobra e acerta a organização global, ou seja, quem fica perto de quem.
-- **Fase de convergência** (fim, σ pequeno): quase só o vencedor se move, e pouco. Ajuste fino
-  dentro de cada região.
+- **Fase de ordenação** (início, σ grande): blocos inteiros da grade se movem juntos. O mapa se desdobra e acerta a
+  organização global, ou seja, quem fica perto de quem.
+- **Fase de convergência** (fim, σ pequeno): quase só o vencedor se move, e pouco. É o ajuste fino de cada região.
 
-Encolher σ rápido demais é um erro clássico: o mapa "congela" torcido, com regiões vizinhas na grade
-representando dados que nada têm a ver, e isso não se conserta mais.
+#### Por que o peso acaba na média do grupo
 
-### Por que o peso acaba na média do grupo
-
-Cada vitória puxa o neurônio um pouco na direção daquele dado. Como as puxadas vêm de todos os dados
-da região dele, elas se equilibram em torno da média. Partindo de (0,6 ; 0,5) com η = 0,1 e três
-veículos que sempre caem nesse neurônio:
+Cada vitória puxa o neurônio um pouco na direção daquele dado. Como as puxadas vêm de todos os dados da região dele,
+elas se equilibram perto da média. Este é o exemplo do item 5 da seção 5.2.1, passo a passo, com η = 0,1 e h = 1:
 
 | Passo | Dado apresentado | Pesos depois |
 |---|---|---|
+| início | | (0,600 ; 0,500) |
 | 1 | (0,78 ; 0,32) | (0,618 ; 0,482) |
 | 2 | (0,84 ; 0,26) | (0,640 ; 0,460) |
 | 3 | (0,81 ; 0,28) | (0,657 ; 0,442) |
 | … | … | … |
-| 90 (30 passadas) | | **(0,811 ; 0,285)** |
+| 90 (30 passadas) | (0,81 ; 0,28) | **(0,811 ; 0,285)** |
 
-A média dos três veículos é (0,810 ; 0,287). É o mesmo resultado detalhado na seção 5.2.1, item 5:
-o vetor de pesos vira o **retrato do grupo**.
+A média dos três veículos é (0,810 ; 0,287).
 
-### Variações que aparecem na literatura
+#### Variações que aparecem na literatura
 
 | Variação | O que muda |
 |---|---|
 | **On-line** (Kohonen clássico) | Atualiza a cada dado apresentado. É a versão das fórmulas acima |
-| **Em lote (batch)** | Passa a época inteira, depois põe cada neurônio na média ponderada (por h) dos dados que caíram na vizinhança dele. Mais estável e independente da ordem dos dados |
-| **Vizinhança retangular** | h = 1 dentro de um raio e 0 fora, em vez da gaussiana. Mais simples, resultado mais grosseiro |
-| **Com similaridade do cosseno** | Mesma regra, mas os pesos são renormalizados para módulo 1 depois de cada atualização (seção 5.2.1, item 3) |
+| **Em lote (*batch*)** | Passa a época inteira e só então põe cada neurônio na média dos dados que caíram na vizinhança dele, ponderada por h. É mais estável e não depende da ordem dos dados |
+| **Vizinhança retangular** | h = 1 dentro de um raio e 0 fora, em vez da gaussiana. É mais simples, com resultado mais grosseiro |
+| **Com similaridade do cosseno** | Mesma regra, mas os pesos são renormalizados para módulo 1 depois de cada atualização |
 | **Com consciência** (DeSieno, 1988) | Neurônios que vencem demais recebem uma penalidade `− b`, para que os neurônios mortos também tenham chance |
 
-> **Em uma frase:** a cada dado, o vencedor e a vizinhança dele dão um passo na direção desse dado, e
-> tanto o tamanho do passo (η) quanto o tamanho da vizinhança (σ) diminuem ao longo do treino.
+### 5.4.2 A vizinhança em detalhe: o que são h e σ
 
-## 5.4.2 A vizinhança em detalhe: o que são h e σ 
+Os dois símbolos são fáceis de confundir:
 
-São os dois símbolos que carregam quase toda a inteligência do algoritmo, e é fácil confundi-los.
+- **h** é o volume do aprendizado de cada neurônio: que fração do ajuste ele recebe.
+- **σ** é o alcance: até onde, na grade, esse aprendizado ainda chega.
 
-- **h** é o **volume** do aprendizado de cada neurônio: que fração do ajuste ele recebe.
-- **σ** é o **alcance**: até onde na grade esse aprendizado ainda chega.
+Pense numa lanterna apontada para a grade de neurônios. O vencedor é o centro do facho, h é o brilho que chega em
+cada neurônio e σ é a abertura do facho. Treinar uma RNC é ir fechando essa lanterna aos poucos.
 
-Uma imagem que ajuda: pense numa lanterna apontada para a grade de neurônios. O vencedor é o centro
-do facho, **h é o brilho** que chega em cada neurônio e **σ é a abertura do facho**. Treinar uma RNC
-é ir fechando essa lanterna aos poucos.
+#### Lendo os índices de h
 
-### Lendo os índices de h
+Em `h_jv(t)`, j é o neurônio que está sendo atualizado, v é o vencedor daquele dado e t é o instante do treino. Ou
+seja, `h_jv` responde: quanto o neurônio j aprende, se quem venceu foi o v, nesta altura do treino? O valor fica
+sempre entre 0 e 1, e é 1 no próprio vencedor, onde `dist_grade = 0`.
 
-Em `h_jv(t)`: **j** é o neurônio que está sendo atualizado agora, **v** é o vencedor daquele dado e
-**t** é o instante do treino. Ou seja, h_jv responde: *"quanto o neurônio j aprende, dado que quem
-venceu foi o v, nesta altura do treino?"*. Ele vale sempre entre 0 e 1, e vale exatamente 1 no
-próprio vencedor, onde `dist_grade = 0`.
+#### O que σ faz com o perfil de h
 
-Vale repetir o ponto que mais confunde, já levantado na seção 5.4.1: **`dist_grade` é medida na
-grade**, o tabuleiro onde os neurônios estão arrumados, e não entre os vetores de pesos. Dois
-neurônios podem ter pesos parecidíssimos e ainda assim estar em cantos opostos da grade, e aí um não
-arrasta o outro. É essa separação entre "vizinho no mapa" e "parecido nos dados" que organiza o mapa:
-como vizinhos de grade são sempre puxados juntos, eles terminam o treino com pesos parecidos.
-
-### O que σ faz com o perfil de h
-
-σ é o desvio-padrão da gaussiana, medido **em casas da grade**. Sozinho, ele decide o tamanho do
-grupo que se move junto:
+σ é o desvio-padrão da gaussiana, medido em casas da grade. É ele que decide o tamanho do grupo que se move junto.
+A tabela aplica a fórmula de h da seção 5.4.1:
 
 | Distância na grade | 0 | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|---|
 | σ = 3,0 | 1,000 | 0,946 | 0,801 | 0,607 | 0,411 | 0,249 |
-| σ = 2,0 | 1,000 | 0,883 | 0,607 | 0,325 | 0,135 | 0,044 |
+| σ = 2,0 | 1,000 | 0,882 | 0,607 | 0,325 | 0,135 | 0,044 |
 | σ = 1,0 | 1,000 | 0,607 | 0,135 | 0,011 | 0,0003 | 0,000 |
 | σ = 0,85 | 1,000 | 0,500 | 0,063 | 0,002 | 0,00002 | 0,000 |
 | σ = 0,5 | 1,000 | 0,135 | 0,0003 | 0,000 | 0,000 | 0,000 |
 
 ![A vizinhança h e o efeito de σ](vizinhanca_h_sigma.png)
 
-Com σ = 3, um neurônio a 4 casas do vencedor ainda aprende 41% do que o vencedor aprende: pedaços
-grandes da grade viajam em bloco. Com σ = 0,5, o vizinho imediato já recebe só 13,5% e todo o resto
-está parado. A linha de σ = 0,85 é o caso usado na tabela da seção 5.4.1: é o valor que faz o vizinho
-imediato receber exatamente metade do ajuste do vencedor.
+Com σ = 3, um neurônio a 4 casas do vencedor ainda recebe 41% do ajuste dele, e pedaços grandes da grade se movem em
+bloco. Com σ = 0,5, o vizinho imediato já recebe só 13,5%, e todo o resto está parado. A linha de σ = 0,85 é a do
+exemplo da seção 5.4.1, em que o vizinho imediato recebe metade do ajuste do vencedor.
 
-### σ ao longo do treino
+#### σ ao longo do treino
 
-Na prática, começa-se com **σ₀ perto de metade do lado da grade** (numa grade 4×4, σ₀ = 2) e
-deixa-se cair para **abaixo de 1**, quando já quase só o vencedor se move. É esse encolhimento que
-cria as duas fases descritas na seção 5.4.1:
+Costuma-se começar com σ₀ perto de metade do lado da grade (numa grade 4×4, σ₀ = 2) e deixá-lo cair para menos de 1,
+quando quase só o vencedor se move. São as duas fases da seção 5.4.1. Não adianta refinar nada na primeira, porque
+tudo ainda vai se mexer muito.
 
-| Fase | σ | O que acontece |
-|---|---|---|
-| **Ordenação** (início) | grande | O facho é largo e regiões inteiras se movem juntas. O mapa se desenrola e acerta a organização global, ou seja, quem fica perto de quem |
-| **Convergência** (fim) | pequeno | O facho fecha e cada neurônio ajusta o seu grupo em detalhe, sem desarrumar os vizinhos |
+> **Erro clássico:** encolher σ rápido demais. O mapa congela torcido, com regiões vizinhas na grade representando
+> dados que nada têm a ver, e não se conserta mais, porque já não existe vizinhança larga o bastante para
+> desentortá-lo.
 
-Não adianta refinar nada na primeira fase, porque tudo ainda vai se mexer muito. E fechar rápido
-demais é o erro clássico: o mapa congela torcido e não se conserta mais, porque já não existe
-vizinhança larga o bastante para desentortá-lo.
+#### Duas confusões comuns
 
-### Duas confusões comuns
+- **h não é η.** O η é o tamanho do passo naquela época, igual para a rede inteira. O h diz qual fração desse passo
+  cabe a cada neurônio. Os dois encolhem durante o treino por motivos diferentes: η para estabilizar o aprendizado,
+  σ (e portanto h) para focar a vizinhança.
+- **A gaussiana não é obrigatória.** A versão retangular é mais barata, mas cria uma fronteira dura entre quem
+  aprendeu e quem não aprendeu. A gaussiana faz a transição suave, e é a mais usada.
 
-- **h não é η.** O η diz o tamanho do passo **naquela época**, e é igual para a rede inteira. O h diz
-  qual fração desse passo cabe **a cada neurônio**. Os dois encolhem ao longo do treino, mas por
-  motivos diferentes: η para estabilizar o aprendizado, σ (e portanto h) para focar a vizinhança.
-- **A gaussiana não é obrigatória.** Existe a versão retangular, com h = 1 para todos dentro de um
-  raio e 0 fora dele. É mais simples e mais barata, mas cria uma fronteira dura entre quem aprendeu e
-  quem não aprendeu, e o mapa sai mais grosseiro. A gaussiana dá a transição suave, e é a que se
-  costuma usar.
+### 5.5 Pré-processamento dos dados
 
-## 5.5 Pré-processamento dos dados (obrigatório na RNC)
+O material recomenda preparar os dados antes de treinar a RNC, em duas etapas.
 
 **Limpeza:**
-- **Remoção de ruídos e outliers** — via análise exploratória dos dados.
-- **Tratamento de valores ausentes** — remover, preencher com a média ou usar imputação.
+
+- **Ruídos e outliers:** identificar com uma análise exploratória e remover.
+- **Valores ausentes:** remover, preencher com a média ou usar outra técnica de imputação.
 
 **Escala:**
-| Técnica | O que faz |
-|---|---|
-| **Normalização** | Coloca as variáveis numa escala comum (geralmente **0 a 1**). Métodos: **min-max** e **z-score**. Evita que uma variável de faixa maior domine o treinamento |
-| **Escalonamento / Padronização** | Para variáveis com **unidades de medida diferentes**; transforma os dados para **média 0 e desvio-padrão 1** |
 
-## 5.6 Avaliação do desempenho
+| Técnica | O que faz | Fórmula |
+|---|---|---|
+| **Normalização min-max** | Põe cada variável entre 0 e 1 | (valor − mínimo) ÷ (máximo − mínimo) |
+| **Padronização (z-score)** | Deixa cada variável com média 0 e desvio-padrão 1 | (valor − média) ÷ desvio-padrão |
 
-1. **Análise dos grupos formados** — verificar a **similaridade dentro** de cada grupo e a
-   **dissimilaridade entre** os grupos.
-2. **Teste com novos dados** — apresentar dados inéditos e observar a resposta dos neurônios.
+As duas evitam que uma variável de faixa maior domine o treinamento. Com atributos em unidades diferentes, uma delas
+é indispensável, e a seção 5.2.2 explica por quê.
 
-> No código do exercício desta unidade há também uma **regressão linear** aplicada ao conjunto de
-> dados, para apoiar a análise dos resultados e permitir prever novos valores de Y a partir de X.
+> **Sobre os nomes:** o material cita o z-score dentro da normalização "entre 0 e 1" e a padronização em separado. As
+> duas são a mesma técnica, e o resultado dela não fica limitado a 0 e 1.
+
+### 5.6 Avaliação do desempenho
+
+1. **Análise dos grupos formados:** os dados de um mesmo grupo devem ser parecidos, e os grupos devem ser diferentes
+   entre si.
+2. **Teste com novos dados:** apresentar dados inéditos e observar a resposta dos neurônios.
+
+> O código do exercício desta unidade também aplica uma regressão linear ao conjunto de dados, para apoiar a análise
+> e permitir prever novos valores de Y a partir de X.
 
 ---
 
-# UNIDADE 06 — Rede Neural Temporal (RNT)
+## Unidade 6: Rede Neural Temporal (RNT)
 
-## 6.1 Conceito
+### 6.1 Conceito
 
-Rede capaz de **processar e analisar dados sequenciais ao longo do tempo**. Diferente das redes
-tradicionais, que tratam cada entrada de forma **isolada**, a RNT possui **conexões recorrentes**
-que armazenam informações anteriores para decidir em momentos futuros.
+A RNT processa dados sequenciais ao longo do tempo. As redes tradicionais tratam cada entrada de forma isolada; a RNT
+tem conexões recorrentes, que guardam informação anterior para usar em decisões futuras. Ela é adequada quando a
+ordem dos elementos importa, como em séries temporais, linguagem natural e processamento de sinais.
 
-Adequada quando **a ordem e a relação entre os elementos importam**: séries temporais, linguagem
-natural, processamento de sinais.
+> **O conceito é geral, mas o exercício é de previsão.** A RNT serve para qualquer dado sequencial, e o material lista
+> cinco áreas de aplicação (seção 6.2). Já a parte prática da unidade trata de prever uma série histórica: a janela de
+> previsão (`janela_prev`), as métricas MSE, MAE e R² (seção 6.8) e a base de cotações. De um caso para outro, o que
+> muda é basicamente a camada de saída (seção 6.3.3).
 
-> **O conceito é geral, o exercício da unidade é previsão de série temporal.** Vale separar as duas
-> coisas. A RNT apresentada aqui serve para qualquer dado sequencial, e o material lista cinco áreas
-> de aplicação (seção 6.2). Mas **tudo o que é concreto nesta unidade aponta para previsão**: a
-> janela de previsão (`janela_prev`), as métricas MSE, MAE e R² (seção 6.8), e o exercício com
-> cotações. São escolhas de um problema de **regressão sobre uma série histórica**.
-> O que muda de um caso para o outro é basicamente a **camada de saída** (seção 6.3.3): a parte
-> recorrente permanece a mesma.
+### 6.1.1 A conexão recorrente, em detalhe
 
-## 6.1.1 A conexão recorrente, em detalhe
+#### O que muda em relação a uma conexão comum
 
-### O que muda em relação a uma conexão comum
+Numa MLP ou numa CNN, a saída de um neurônio só anda para frente. Quando a próxima amostra chega, nada do que a rede
+calculou antes continua ali.
 
-Numa MLP ou numa CNN, a saída de um neurônio só anda **para frente**: vai para a camada seguinte e
-acabou. Quando a próxima amostra chega, nada do que a rede calculou antes continua ali. É por isso
-que essas redes tratam cada entrada de forma isolada.
-
-A conexão recorrente acrescenta um caminho a mais: a saída do neurônio **volta para ele mesmo**, mas
-no **instante seguinte**. O neurônio passa a ter duas fontes de informação:
+A conexão recorrente acrescenta um caminho: a saída do neurônio volta para ele mesmo, no instante seguinte. Ele passa
+a ter duas fontes de informação:
 
 ```
 h(t) = f( W · x(t)  +  U · h(t−1)  +  b )
-         └────┬────┘   └─────┬────┘
-          o que chega     o que ele
-            agora        já sabia
+          └──┬───┘     └────┬───┘
+        o que chega      o que ele
+           agora         já sabia
 ```
 
 | Símbolo | O que é |
 |---|---|
-| **`h(t)`** | **o novo estado do neurônio no instante atual** |
+| `h(t)` | o novo estado do neurônio no instante atual |
 | `x(t)` | a entrada do instante atual (a cotação de hoje, a palavra atual) |
 | `h(t−1)` | o estado do neurônio no instante anterior, ou seja, a memória |
 | `W` | pesos que leem a entrada nova |
-| `U` | pesos que leem o passado. **Esta é a conexão recorrente** |
+| `U` | pesos que leem o passado: é a conexão recorrente |
 | `f` | a função de ativação, geralmente tanh |
 
-### O papel duplo de h(t)
+#### O papel duplo de h(t)
 
-`h(t)` merece atenção especial, porque ele é **duas coisas ao mesmo tempo**:
+`h(t)` é duas coisas ao mesmo tempo:
 
-| `h(t)` é… | Para quem vai |
+| Papel de `h(t)` | Para quem vai |
 |---|---|
 | a **saída** do neurônio naquele instante | para a camada seguinte, se houver |
 | a **memória** que ele leva para o próximo instante | de volta para ele mesmo, como `h(t−1)` |
 
-É exatamente o mesmo número cumprindo os dois papéis, e é isso que diferencia o neurônio recorrente
-do neurônio comum. Numa MLP a saída é entregue e descartada. Aqui ela é entregue **e guardada**.
+Numa MLP a saída é entregue e descartada. Aqui ela é entregue e guardada. A consequência é que o neurônio só consegue
+lembrar o que ele também mostra na saída: não há um compartimento separado para guardar informação de longo prazo. A
+LSTM resolve isso com um segundo estado, que não é a saída (seção 6.6.2).
 
-Repare na consequência: se `h(t)` é a saída e também a memória, então **o que o neurônio lembra é
-limitado ao que ele consegue dizer**. Não existe um compartimento reservado, separado da saída, para
-guardar informação de longo prazo. A LSTM nasce justamente para resolver isso, acrescentando um
-segundo estado que **não** é a saída (seção 6.6.2).
+A letra `h` vem de *hidden state*, estado oculto. "Oculto" quer dizer apenas que é um valor interno da rede, e não a
+previsão final, que ainda passa pelas camadas densas.
 
-A letra `h` vem de *hidden state*, estado oculto, e o "oculto" aqui só quer dizer que é um valor
-interno da rede: ele não é a previsão final, que ainda passará pelas camadas densas.
+#### Como a informação fica armazenada
 
-### Como a informação fica realmente armazenada
+A rede não guarda um histórico: não existe uma lista dos valores passados em lugar nenhum. O que existe é um vetor de
+estado de tamanho fixo, o `h`, sobrescrito a cada instante. O passado sobrevive só na medida em que influenciou o
+valor atual desse vetor.
 
-Aqui mora o mal-entendido mais comum: **a rede não guarda um histórico**. Não existe uma lista dos
-valores passados em lugar nenhum. O que existe é um **vetor de estado de tamanho fixo**, o `h`, que é
-**sobrescrito a cada instante**. O passado sobrevive apenas na medida em que influenciou o valor
-atual desse vetor.
-
-Dá para ver o efeito com um neurônio só, com `W = 0,5`, `U = 0,8` e `h(0) = 0`, alimentado com um
-único pulso no primeiro instante e silêncio depois:
+Dá para ver o efeito com um neurônio só, com `f = tanh`, `W = 0,5`, `U = 0,8`, `b = 0` e `h(0) = 0`. Ele recebe um único
+pulso no primeiro instante e silêncio depois, e cada linha aplica a fórmula acima:
 
 | Instante | Entrada `x(t)` | Estado `h(t)` |
 |---|---|---|
@@ -2096,38 +2135,34 @@ Dá para ver o efeito com um neurônio só, com `W = 0,5`, `U = 0,8` e `h(0) = 0
 | 5 | 0 | 0,1719 |
 | 6 | 0 | 0,1367 |
 
-A entrada apareceu **uma única vez**, no instante 1, e ainda assim o estado continua diferente de
-zero cinco instantes depois: é o eco dela. Isso é a memória. Repare também que o eco **vai
-enfraquecendo**, porque a cada passo ele é multiplicado por `U = 0,8`. Essa mesma multiplicação
-repetida, vista do lado do treinamento, é exatamente a origem do *vanishing gradient* (seção 6.6.1).
+A entrada apareceu uma única vez, e cinco instantes depois o estado ainda é diferente de zero. Esse eco é a memória.
+Ele enfraquece porque a cada passo é multiplicado por `U = 0,8` e passa pela tanh. No treinamento, essa multiplicação
+repetida dá origem ao *vanishing gradient* (seção 6.6.1).
 
-Três consequências que valem guardar:
+Isso traz consequências:
 
-- **A memória tem tamanho fixo.** Uma camada com 50 neurônios temporais tem 50 números de memória,
-  não importa se a série tem 10 ou 10 mil pontos. Guardar o passado é, necessariamente, **comprimir**
-  o passado.
-- **O que não couber é esquecido.** Como o vetor é sobrescrito a cada instante, informação antiga
-  compete com informação nova pelo mesmo espaço.
-- **O estado inicial costuma ser zero.** No começo da sequência a rede não sabe nada, e por isso as
-  primeiras previsões de uma série costumam ser as piores.
+- **A memória tem tamanho fixo.** Uma camada com 50 neurônios temporais tem 50 números de memória, com uma série de 10
+  ou de 10 mil pontos. Guardar o passado é comprimir o passado.
+- **O que não couber é esquecido.** Informação antiga e informação nova disputam o mesmo espaço.
+- **O estado inicial costuma ser zero.** No começo de cada sequência a rede ainda não sabe nada, e por isso precisa de
+  alguns instantes para que a previsão melhore.
 
-### Desenrolar no tempo
+#### Desenrolar no tempo
 
-Para entender o treinamento, costuma-se **desenrolar** (*unroll*) a rede: desenhar uma cópia dela
-para cada instante da janela, ligadas em fila pelo estado.
+Para entender o treinamento, costuma-se desenrolar (*unroll*) a rede: desenhar uma cópia dela para cada instante da
+janela, ligadas em fila pelo estado.
 
 ```
 x(1) → [rede] → h(1) → [rede] → h(2) → [rede] → h(3) → saída
-                  ↑ x(2)          ↑ x(3)
+                          ↑               ↑
+                         x(2)            x(3)
 ```
 
-O ponto essencial: **são cópias da mesma rede, com os mesmos pesos**. `W` e `U` não mudam de um
-instante para o outro. É o mesmo princípio de compartilhamento de pesos da CNN (Unidade 3), só que
-ali o filtro é reaproveitado ao longo do **espaço** da imagem e aqui os pesos são reaproveitados ao
-longo do **tempo**. E é isso que permite à rede lidar com sequências de qualquer comprimento sem
-mudar de tamanho.
+São cópias da mesma rede, com os mesmos pesos: `W` e `U` não mudam de um instante para o outro. É o compartilhamento de
+pesos da CNN (unidade 3), só que ao longo do tempo em vez do espaço. É isso que permite à rede lidar com sequências de
+qualquer comprimento sem mudar de tamanho.
 
-## 6.2 Aplicações práticas
+### 6.2 Aplicações práticas
 
 | Área | Exemplos |
 |---|---|
@@ -2135,242 +2170,220 @@ mudar de tamanho.
 | **Previsão de séries temporais** | Vendas, demanda de energia, preços de ações |
 | **Processamento de sinais** | Reconhecimento de fala, música, análise de vídeo, detecção de eventos |
 | **Dados biomédicos** | Sinais cerebrais, previsão de eventos médicos, diagnóstico, monitoramento |
-| **Robótica e controle** | Robôs, sistemas de energia, processos industriais — aprendizado em **tempo real** |
+| **Robótica e controle** | Robôs, sistemas de energia e processos industriais, com aprendizado em tempo real |
 
-## 6.3 Arquitetura
+### 6.3 Arquitetura
 
 | Componente | Descrição |
 |---|---|
-| **Neurônios temporais** | Possuem **memória temporal**: armazenam informação do passado. Cada um tem um estado interno chamado **potencial de memória**, atualizado a cada instante de tempo |
+| **Neurônios temporais** | Possuem memória temporal: armazenam informação do passado. Cada um tem um estado interno chamado potencial de memória, atualizado a cada instante de tempo |
 | **Sinapses temporais** | Conexões entre neurônios; cada uma tem um peso que define a importância da informação transmitida |
 | **Camadas ocultas** | Uma ou mais, compostas por neurônios temporais |
 | **Camada de saída** | Configuração varia: neurônios de classificação, de regressão ou de geração de texto |
 
-**Característica-chave:** **conexões retroalimentadas** — a informação flui tanto **para frente
-quanto para trás** na rede.
+A característica principal são as conexões retroalimentadas. O material diz que elas permitem que a informação flua
+"tanto para frente quanto para trás na rede", frase que a seção 6.4.1 esclarece.
 
 ![Arquitetura da Rede Neural Temporal](arquitetura_rnt.png)
 
-Os quatro painéis respondem a perguntas diferentes. O **1** mostra a rede como ela é escrita no
-código, com a conexão recorrente saindo da camada e voltando nela mesma. O **2** mostra a mesma rede
-desenrolada nos cinco instantes da janela, e o essencial ali é que `W` e `U` são **idênticos** em
-todas as cópias. O **3** segue o dado do começo ao fim e marca o ponto em que a dimensão do tempo
-desaparece: da camada densa em diante, sobra apenas o resumo. O **4** torna concreto o que significa
-"armazenar informação": uma entrada que aparece uma única vez continua ecoando no potencial de
-memória vários instantes depois, cada vez mais fraca.
+O painel 1 mostra a rede como ela é escrita no código, com a conexão recorrente saindo da camada e voltando para ela. O
+painel 2 mostra a mesma rede desenrolada nos cinco instantes da janela, com `W` e `U` idênticos em todas as cópias. O
+painel 3 segue o dado do começo ao fim, na rede de exemplo da seção 6.7.1, e marca o ponto em que o tempo desaparece: da
+camada densa em diante, sobra só o resumo. O painel 4 é o gráfico do eco da seção 6.1.1.
 
-## 6.3.1 Neurônios temporais e o potencial de memória
+### 6.3.1 Neurônios temporais e o potencial de memória
 
-> "Neurônios temporais: são unidades de processamento que possuem uma propriedade única chamada
-> memória temporal. Eles são capazes de armazenar informações do passado e atualizá-las ao longo do
-> tempo. Cada neurônio temporal possui um estado interno chamado de **potencial de memória**, que é
-> atualizado a cada instante de tempo."
+O material define assim:
 
-O **potencial de memória** é o `h(t)` da seção 6.1.1: **um número por neurônio**, que resume tudo o
-que aquele neurônio viu até agora. Numa camada com 50 neurônios temporais, o potencial de memória da
-camada é um vetor de 50 números.
+> "Neurônios temporais: são unidades de processamento que possuem uma propriedade única chamada de memória temporal.
+> Eles são capazes de armazenar informações do passado e atualizá-las ao longo do tempo. Cada neurônio temporal possui
+> um estado interno chamado de potencial de memória, que é atualizado a cada instante de tempo."
+
+O potencial de memória é o `h(t)` da seção 6.1.1: um número por neurônio, que resume o que aquele neurônio viu até
+agora. Numa camada com 50 neurônios temporais, ele é um vetor de 50 números.
 
 | | Neurônio da MLP | Neurônio temporal |
 |---|---|---|
-| Estado interno | **nenhum**; calcula e esquece | **potencial de memória**, que persiste entre instantes |
-| O que vê | só a entrada atual | a entrada atual **e** o próprio estado anterior |
-| Mesma entrada, resposta igual? | sempre | **não**: depende do que veio antes |
-| O que faz o tempo passar | nada, cada amostra é independente | cada instante atualiza o potencial |
+| Estado interno | nenhum; calcula e esquece | potencial de memória, que persiste entre instantes |
+| O que vê | só a entrada atual | a entrada atual e o próprio estado anterior |
+| Mesma entrada, resposta igual? | sempre | não; depende do que veio antes |
 
-A última linha é a diferença que realmente importa. Apresente o número 30 a um neurônio de MLP e ele
-sempre devolve a mesma coisa. Apresente 30 a um neurônio temporal e a resposta depende de a série
-vir subindo de 10 para 20 para 30 ou vir caindo de 50 para 40 para 30. **É o contexto que muda a
-resposta**, e o contexto está no potencial de memória.
+A última linha é a diferença que mais importa. Apresente o número 30 a um neurônio de MLP e ele devolve sempre a mesma
+coisa. Com um neurônio temporal, a resposta depende de a série vir subindo (10, 20, 30) ou caindo (50, 40, 30). O
+contexto muda a resposta, e o contexto está no potencial de memória.
 
-> **Cuidado com a palavra "armazenar":** o potencial de memória **não é um histórico**. Ele não
-> guarda os valores passados, guarda um **resumo comprimido** deles, de tamanho fixo, sobrescrito a
-> cada instante. Perguntar "qual era o valor de três instantes atrás?" não tem resposta: aquilo
-> virou parte de um número, misturado com tudo o mais.
+> **Cuidado com a palavra "armazenar":** o potencial de memória é um resumo comprimido, e não um histórico. Perguntar
+> "qual era o valor de três instantes atrás?" não tem resposta, porque aquele valor virou parte de um número, misturado
+> com os demais.
 
-**Na LSTM o estado tem duas partes**, e a disciplina trata as duas pelo mesmo nome:
+Na LSTM o estado tem duas partes, que o material não separa:
 
 | Estado | Papel |
 |---|---|
-| `h` (*hidden state*) | a memória de **curto prazo**; é também o que a célula entrega para a camada seguinte |
-| `c` (*cell state*) | a memória de **longo prazo**; atravessa os instantes quase sem alteração, e é o que permite à LSTM lembrar de coisas distantes |
+| `h` (*hidden state*) | a memória de curto prazo; é também o que a célula entrega para a camada seguinte |
+| `c` (*cell state*) | a memória de longo prazo; atravessa os instantes quase sem alteração, e é o que permite à LSTM lembrar de coisas distantes |
 
-## 6.3.2 Sinapses temporais, em detalhe
+### 6.3.2 Sinapses temporais, em detalhe
 
-> "Sinapses temporais: são as conexões entre os neurônios em uma RNT. Cada sinapse possui um peso
-> associado que determina a importância da informação transmitida de um neurônio para outro. Esses
-> pesos são atualizados durante o treinamento da rede."
+O material define assim:
 
-A definição do PDF vale para qualquer rede. O que torna a sinapse **temporal** é ela ligar dois
-instantes diferentes, e não dois neurônios da mesma passada. Existem duas famílias de pesos:
+> "Sinapses temporais: as sinapses temporais são as conexões entre os neurônios em uma RNT. Cada sinapse possui um peso
+> associado que determina a importância da informação transmitida de um neurônio para outro."
+
+Essa definição vale para qualquer rede. O que torna a sinapse temporal é ela ligar dois instantes diferentes. Existem
+duas famílias de pesos:
 
 | Família | Liga | Símbolo | Papel |
 |---|---|---|---|
 | Sinapse de entrada | o dado do instante atual → o neurônio | `W` | decide quanto a novidade importa |
 | **Sinapse temporal (recorrente)** | o estado do instante anterior → o neurônio | `U` | decide quanto o passado importa |
 
-Isso não é abstração: aparece nomeado no próprio modelo. Montando em Keras a arquitetura típica da
-disciplina, com `neuronios_LSTM = 50` e uma variável por instante, os pesos da camada LSTM são:
+As duas aparecem com nome próprio no Keras. Numa camada LSTM com 50 neurônios (`neuronios_LSTM = 50`) e uma variável por
+instante, os pesos são estes. O fator 4 vem dos quatro portões da célula, explicados na seção 6.6.2:
 
 | Peso | Formato | O que é |
 |---|---|---|
 | `kernel` | (1, 200) | as sinapses de entrada: 1 variável → 4 portões × 50 neurônios |
-| `recurrent_kernel` | (50, 200) | **as sinapses temporais**: 50 estados anteriores → 4 portões × 50 neurônios |
+| `recurrent_kernel` | (50, 200) | as sinapses temporais: 50 estados anteriores → 4 portões × 50 neurônios |
 | `bias` | (200,) | um viés por portão de cada neurônio |
 
-São 200 + 10.000 + 200 = **10.400 parâmetros, e 10.000 deles (96%) são sinapses temporais**. Numa
-LSTM, a esmagadora maioria dos pesos existe para ler o próprio passado, não a entrada nova.
+São 200 + 10.000 + 200 = **10.400 parâmetros**, e 10.000 deles (96%) são sinapses temporais. Quase todos os pesos da
+camada existem para ler o próprio passado. Os formatos e o total foram conferidos criando a camada no Keras.
 
 Duas propriedades decorrem disso:
 
-- **A mesma sinapse é usada em todos os instantes.** Não existe "o peso do instante 3": existe um
-  `U` só, aplicado repetidamente. É o que permite processar sequências de qualquer comprimento.
-- **Reaplicar o mesmo peso é justamente o problema.** Se `U` é reaplicado 100 vezes, o gradiente que
-  volta por esse caminho é multiplicado 100 vezes pelo mesmo fator. Daí o *vanishing* e o *exploding
-  gradient* (seção 6.6.1).
+- **A mesma sinapse é usada em todos os instantes.** Não existe "o peso do instante 3": existe um `U` só, aplicado
+  repetidamente.
+- **Essa repetição tem um custo.** Se `U` é reaplicado 100 vezes, o gradiente que volta por esse caminho é multiplicado
+  100 vezes por um fator parecido. Daí vêm o *vanishing* e o *exploding gradient* (seção 6.6.1).
 
-## 6.3.3 A camada de saída: classificação, regressão e geração de texto
+### 6.3.3 A camada de saída: classificação, regressão e geração de texto
 
-O PDF diz que a camada de saída "pode ter diferentes configurações, como neurônios de classificação,
-neurônios de regressão ou neurônios de geração de texto", sem detalhar. As três são bem diferentes:
+O material diz que a camada de saída "pode ter diferentes configurações, como neurônios de classificação, neurônios de
+regressão ou neurônios de geração de texto", sem detalhar. São três configurações bem diferentes:
 
 | Objetivo | Neurônios na saída | Ativação | Função de perda | O que sai |
 |---|---|---|---|---|
-| **Regressão** (série temporal) | **1** | linear (nenhuma) | `mean_squared_error` | o valor previsto, por exemplo a cotação de amanhã |
-| **Classificação** | **1 por classe** | `softmax` | `categorical_crossentropy` | a probabilidade de cada classe |
-| **Geração de texto** | **1 por item do vocabulário** | `softmax` | `categorical_crossentropy` | a probabilidade de cada palavra ser a próxima |
+| **Regressão** (série temporal) | 1 | linear (nenhuma) | `mean_squared_error` | o valor previsto, por exemplo a cotação de amanhã |
+| **Classificação** | 1 por classe | `softmax` | `categorical_crossentropy` | a probabilidade de cada classe |
+| **Geração de texto** | 1 por item do vocabulário | `softmax` | `categorical_crossentropy` | a probabilidade de cada item ser o próximo |
 
-### Como funciona a saída para geração de texto
+#### Como funciona a saída para geração de texto
 
-Geração de texto é **classificação repetida**: a cada passo, a rede responde "qual é o próximo
-token?", escolhendo entre todos os itens do vocabulário.
+Gerar texto é repetir uma classificação: a cada passo, a rede escolhe o próximo token (a unidade de texto, como uma
+palavra ou um caractere) entre todos os itens do vocabulário.
 
-1. **Vocabulário.** Primeiro define-se o conjunto de tokens possíveis. Se o token for a palavra, o
-   vocabulário tem milhares de itens; se for o caractere, tem umas poucas dezenas.
-2. **Saída do tamanho do vocabulário.** A camada final tem um neurônio por token e um `softmax`, que
-   transforma a saída numa **distribuição de probabilidade**: cada token recebe uma probabilidade, e
-   a soma dá 1.
-3. **Escolha do token.** Pegar sempre o de maior probabilidade (*greedy*) gera texto repetitivo. Na
-   prática **sorteia-se** o próximo token segundo as probabilidades, e a **temperatura** controla a
-   ousadia do sorteio: perto de 0 o texto fica conservador e repetitivo, acima de 1 fica criativo e
-   incoerente.
-4. **Retroalimentação da saída.** O token escolhido vira a **entrada do passo seguinte**, e o laço
-   recomeça. É por isso que esse tipo de geração se chama **autorregressiva**.
+1. **Vocabulário.** Primeiro define-se o conjunto de tokens possíveis. Se o token for a palavra, o vocabulário tem
+   milhares de itens; se for o caractere, algumas dezenas.
+2. **Saída do tamanho do vocabulário.** A camada final tem um neurônio por token e uma softmax, que dá a cada token uma
+   probabilidade. A soma é 1.
+3. **Escolha do token.** Pegar sempre o mais provável (*greedy*) tende a gerar texto repetitivo. Por isso costuma-se
+   sortear o token segundo as probabilidades, e a temperatura controla o sorteio: perto de 0 o texto fica conservador,
+   e acima de 1 fica mais variado e mais incoerente.
+4. **Retroalimentação da saída.** O token escolhido vira a entrada do passo seguinte. É por isso que essa geração se
+   chama autorregressiva.
 5. **Parada.** O laço termina num limite de tamanho ou quando a rede emite um token especial de fim.
 
-### O custo escondido dessa arquitetura
+#### O custo dessa camada de saída
 
-A camada de saída de geração de texto é, de longe, a parte mais cara do modelo. Com 50 neurônios
-LSTM e um vocabulário de 5.000 palavras:
+Na geração de texto, a saída costuma ser a parte mais cara do modelo. Com 50 neurônios LSTM e um vocabulário de 5.000
+palavras:
 
-| Camada | Parâmetros |
-|---|---|
-| LSTM(50) | 10.400 |
-| Saída `Dense(5000)` | **255.000** |
+| Camada | Parâmetros | Conta |
+|---|---|---|
+| `LSTM(50)` | 10.400 | 4 × 50 × (1 + 50 + 1) |
+| Saída `Dense(5000)` | **255.000** | 5.000 × (50 + 1) |
 
-A saída sozinha tem **24 vezes mais parâmetros que a rede recorrente inteira**. É por isso que
-modelos de texto costumam trabalhar com vocabulários reduzidos, com *embeddings*, ou com tokens de
-sub-palavra em vez de palavras inteiras. E é também por isso que o exercício da disciplina usa
-**regressão** e não geração de texto: para prever uma cotação basta **um** neurônio na saída.
+A saída sozinha tem 255.000 ÷ 10.400 ≈ 24,5 vezes mais parâmetros que a camada recorrente. É por isso que modelos de
+texto trabalham com vocabulários reduzidos ou com tokens de sub-palavra. Para prever uma cotação, como no exercício da
+disciplina, basta um neurônio na saída.
 
-## 6.4 Fluxo de informação
+### 6.4 Fluxo de informação
 
-1. **Etapas de tempo discretas** — a cada etapa, os neurônios atualizam seu estado interno com base
-   nas informações recebidas **e na memória armazenada**.
-2. **Retroalimentação temporal** — informações do passado influenciam o presente e o futuro.
-3. **Propagação do erro** — o erro é propagado **ao longo das etapas de tempo** para atualizar os pesos.
+1. **Etapas de tempo discretas:** a cada etapa, os neurônios atualizam o estado interno com a informação recebida e com
+   a memória que já tinham.
+2. **Retroalimentação temporal:** informações do passado influenciam o presente e o futuro.
+3. **Propagação do erro:** o erro volta pelas etapas de tempo para atualizar os pesos.
 
-## 6.4.1 Retroalimentação temporal, em detalhe
+### 6.4.1 Retroalimentação temporal, em detalhe
 
-> "Uma das principais características da RNT é a retroalimentação temporal, que permite que as
-> informações do passado influenciem o processamento no presente e futuro. Isso é alcançado por meio
-> das conexões retroalimentadas, que permitem que as informações fluam entre as camadas e etapas de
-> tempo."
+O material define assim:
 
-### Três coisas diferentes com o mesmo nome
+> "Uma das principais características da RNT é a retroalimentação temporal, que permite que as informações do passado
+> influenciem o processamento no presente e futuro. Isso é alcançado por meio das conexões retroalimentadas, que
+> permitem que as informações fluam entre as camadas e etapas de tempo."
 
-Aqui está a maior fonte de confusão da unidade, e ela começa na própria frase do material de que "a
-informação flui tanto para frente quanto para trás na rede". Existem **três** retroalimentações
-distintas, e elas acontecem em momentos diferentes:
+#### Três coisas diferentes com o mesmo nome
 
-| | Quando acontece | O que circula | Em que direção |
+A frase de que a informação flui "tanto para frente quanto para trás na rede" mistura três retroalimentações, que
+acontecem em momentos diferentes:
+
+| Retroalimentação | Quando acontece | O que circula | Em que direção |
 |---|---|---|---|
-| **1. Retroalimentação de estado** | sempre, inclusive em produção | o estado `h(t−1)` | **para frente no tempo**: do instante 1 para o 2, do 2 para o 3 |
-| **2. Retropropagação do erro (BPTT)** | só durante o treinamento | o gradiente do erro | **para trás no tempo**: do último instante de volta ao primeiro |
-| **3. Retroalimentação da saída** | só em uso autorregressivo | a própria previsão da rede | volta à entrada como o próximo dado |
+| **1. De estado** | sempre, inclusive em produção | o estado `h(t−1)` | para frente no tempo: do instante 1 para o 2, do 2 para o 3 |
+| **2. Do erro (BPTT)** | só durante o treinamento | o gradiente do erro | para trás no tempo: do último instante de volta ao primeiro |
+| **3. Da saída** | só em uso autorregressivo | a própria previsão da rede | de volta à entrada, como o próximo dado |
 
-Repare que **no uso normal nada flui para trás**. A rede só olha para frente: o instante 3 usa o
-estado deixado pelo 2. O "para trás" do material se refere ao treinamento, quando o erro medido no
-fim precisa voltar por todos os instantes para saber o quanto cada um contribuiu. São duas coisas
-diferentes que compartilham a palavra.
+No uso normal, nada flui para trás: o instante 3 usa o estado deixado pelo 2. O "para trás" do material se refere ao
+treinamento, quando o erro medido no fim volta por todos os instantes.
 
-### 1. Retroalimentação de estado: o que torna a rede um sistema dinâmico
+#### 1. Retroalimentação de estado
 
-É o que a seção 6.1.1 descreve: `h(t)` depende de `h(t−1)`. A consequência prática é que **a rede
-deixa de ser uma função pura**. A mesma entrada pode produzir saídas diferentes, porque o resultado
-depende do estado acumulado. Numa MLP, entrada igual significa saída igual, sempre. Numa RNT, não.
+É o que a seção 6.1.1 descreve: `h(t)` depende de `h(t−1)`. Na prática, a mesma entrada pode produzir saídas
+diferentes, porque o resultado depende do estado acumulado.
 
-Isso tem um efeito colateral pouco lembrado: **a ordem em que os dados são apresentados passa a
-importar**, e embaralhar a série destrói a informação. Nas outras redes, embaralhar as amostras é
-recomendado; aqui é proibido.
+Com isso, a ordem dos dados passa a importar. Embaralhar os instantes dentro de uma janela destrói a informação, e
+separar treino e teste ao acaso mistura futuro com passado. O que se pode embaralhar são as janelas de treino já
+montadas, porque cada uma leva a própria sequência completa. É o que o `fit` do Keras faz por padrão.
 
-### 2. Retropropagação do erro: por que o erro precisa voltar no tempo
+#### 2. Retropropagação do erro no tempo
 
-Se a previsão do instante 10 saiu errada, a culpa não é só do que entrou no instante 10: o estado
-que chegou ali foi construído pelos instantes 1 a 9. Para corrigir os pesos, o treinamento precisa
-medir quanto **cada instante passado** contribuiu para o erro de agora, e é isso que o BPTT faz
-(seção 6.5). Como os pesos são os mesmos em todos os instantes, as contribuições de todos eles são
-**somadas** antes de atualizar.
+Se a previsão do instante 10 saiu errada, a culpa não é só do que entrou no instante 10: o estado que chegou ali foi
+construído pelos instantes 1 a 9. O treinamento precisa medir quanto cada instante contribuiu para o erro, e é isso que
+o BPTT faz (seção 6.5). Como os pesos são os mesmos em todos os instantes, as contribuições são somadas antes da
+atualização.
 
-### 3. Retroalimentação da saída: a armadilha da previsão de vários passos
+#### 3. Retroalimentação da saída e a previsão de vários passos
 
-Para prever o próximo valor, a rede usa dados reais. Mas para prever **30 dias à frente** só há uma
-saída: usar a própria previsão do dia 1 como entrada do dia 2, e assim por diante.
+Para prever o próximo valor, a rede usa dados reais. Para prever 30 dias à frente com esse mesmo modelo, a previsão do
+dia 1 vira a entrada do dia 2, e assim por diante.
 
-O problema é que **o erro se acumula e se realimenta**. O erro do dia 1 entra como se fosse dado
-verdadeiro no dia 2, que erra um pouco mais, e assim sucessivamente. Por isso previsões de longo
-prazo em série temporal degradam rápido, e é bom desconfiar de gráficos que mostram uma RNT prevendo
-meses à frente com precisão. Em geração de texto o mesmo mecanismo existe, mas ali ele não é defeito:
-é exatamente o que produz texto novo.
+O problema é que o erro se acumula. O erro do dia 1 entra no dia 2 como se fosse dado verdadeiro, e a previsão se afasta
+cada vez mais. Desconfie de gráficos que mostram uma RNT prevendo meses à frente com precisão. Na geração de texto o
+mecanismo é o mesmo, mas ali ele é desejado: é o que produz texto novo.
 
-## 6.5 Algoritmos de aprendizado
+### 6.5 Algoritmos de aprendizado
 
 | Algoritmo | Descrição |
 |---|---|
-| **BPTT** (*Backpropagation Through Time*) | Extensão do backpropagation: o erro é propagado ao longo das etapas de tempo |
-| **TBPTT** (*Truncated BPTT*) | Divide a sequência temporal em **segmentos menores** — reduz o custo computacional do BPTT |
-| **RTRL** (*Real-Time Recurrent Learning*) | Calcula o gradiente **em tempo real** usando equações de diferenças parciais |
-| **LSTM** (*Long Short-Term Memory*) | Célula de memória recorrente projetada para **resolver o vanishing/exploding gradient**. **É a usada nos exercícios da disciplina** |
+| **BPTT** (*Backpropagation Through Time*) | Extensão da backpropagation: o erro volta por todas as etapas de tempo |
+| **TBPTT** (*Truncated BPTT*) | Divide a sequência em segmentos menores, o que reduz o custo do BPTT |
+| **RTRL** (*Real-Time Recurrent Learning*) | Calcula o gradiente em tempo real, levando as derivadas para frente junto com o estado |
+| **LSTM** (*Long Short-Term Memory*) | Célula de memória recorrente projetada contra o *vanishing* e o *exploding gradient*. É a usada nos exercícios |
 
-> ⚠️ **Atenção ao ler o material**: a tabela acima reproduz a lista do PDF, que apresenta os quatro
-> como "algoritmos de aprendizado". Mas eles não são a mesma categoria de coisa. **BPTT, TBPTT e
-> RTRL são algoritmos de treinamento**: definem como o gradiente é calculado, e podem ser aplicados
-> à mesma rede. **LSTM é uma arquitetura de célula**: muda o que existe dentro do neurônio. Tanto
-> que se pode treinar uma LSTM **com** BPTT, que é exatamente o que o Keras faz no exercício da
-> disciplina. Não são alternativas entre si.
+> **Atenção ao ler o material:** o PDF apresenta os quatro como "algoritmos de aprendizado", mas eles não são a mesma
+> categoria de coisa. BPTT, TBPTT e RTRL são algoritmos de treinamento: definem como o gradiente é calculado. A LSTM é
+> uma arquitetura de célula: muda o que existe dentro do neurônio. Dá para treinar uma LSTM com BPTT, que é o que o
+> Keras faz no exercício da disciplina.
 
 ![BPTT, TBPTT e RTRL comparados](treinamento_rnt.png)
 
-A figura desenha a **mesma** rede de oito instantes nos três painéis, de propósito: o que muda entre
-os algoritmos é só o caminho percorrido pelo gradiente. No BPTT ele volta pelos oito instantes; no
-TBPTT a sequência é cortada e o gradiente não atravessa o corte; no RTRL nada volta, porque as
-derivadas são carregadas para frente junto com o estado, o que permite atualizar os pesos a cada
-instante.
+Os três painéis desenham a mesma rede de oito instantes, e só muda o caminho do gradiente. No BPTT ele volta pelos oito
+instantes. No TBPTT a sequência é cortada, e o gradiente não atravessa o corte. No RTRL nada volta, porque as derivadas
+vão para frente com o estado, o que permite atualizar os pesos a cada instante.
 
-## 6.5.1 Como os pesos sinápticos são atualizados
+### 6.5.1 Como os pesos sinápticos são atualizados
 
-A atualização acontece em **duas etapas separadas**, e confundi-las é fácil:
+A atualização tem duas etapas. Primeiro o BPTT calcula o gradiente, que diz quanto cada peso contribuiu para o erro.
+Depois o otimizador (`sgd`, `adam`, `RMSprop`) aplica a correção.
 
-1. **Calcular o gradiente** — de quanto cada peso é culpado pelo erro. Quem faz isso é o BPTT.
-2. **Aplicar a correção** — quem faz isso é o otimizador (`sgd`, `adam`, `RMSprop`).
+#### O gradiente é uma soma
 
-### A propriedade que muda tudo: o gradiente é uma soma
+Numa MLP, cada peso é usado uma vez por amostra. Numa RNT, o mesmo `U` é usado em todos os instantes da janela. Ele
+recebe, então, uma contribuição por instante, e o gradiente final é a soma delas.
 
-Numa MLP, cada peso é usado **uma vez** por amostra. Numa RNT, o mesmo `U` é usado em **todos os
-instantes** da janela (seção 6.3.2). Então ele não tem "um" gradiente: ele tem **uma contribuição por
-instante**, e o gradiente final é a **soma** de todas elas.
-
-Um exemplo completo com três instantes, `W = 0,5`, `U = 0,8`, `h(0) = 0`, entradas 1,0 / 0,5 / −0,4 e
-alvo 0,2:
+O exemplo tem três instantes e um neurônio com `f = tanh`, `W = 0,5`, `U = 0,8`, `b = 0` e `h(0) = 0`. As entradas são
+1,0, 0,5 e −0,4, e o alvo é 0,2:
 
 | | Valor |
 |---|---|
@@ -2388,71 +2401,68 @@ Decompondo o gradiente de `U` em uma parcela por instante:
 | 1 | +0,00000000 (zero só porque `h(0) = 0`) |
 | **Soma** | **+0,05524339** |
 
-Essa soma é **exatamente** o que a derivada automática do TensorFlow devolve para `U`, com diferença
-de 0,00 × 10⁰. A decomposição não é uma analogia: é literalmente como o gradiente é formado.
+A derivada automática do TensorFlow, aplicada a essa mesma rede, devolve o mesmo valor para `U`: 0,05524339.
 
-E o passo do otimizador, com taxa de aprendizado 0,1:
+O passo do otimizador SGD, com taxa de aprendizado η = 0,1, fica assim:
 
 ```
 U ← U − η · gradiente
 U ← 0,8 − 0,1 × 0,055243 = 0,794476
 ```
 
-### O que essa tabela revela sobre o vanishing gradient
+#### O que essa tabela revela sobre o vanishing gradient
 
-Compare as duas primeiras linhas: o instante 3 contribui com 0,0376 e o instante 2 com 0,0176, **menos
-da metade**. Recuando mais um instante, encolheria de novo, e assim por diante.
+O instante 3 contribui com 0,0376 e o instante 2 com 0,0176, menos da metade. Recuando mais, as parcelas tendem a
+encolher de novo. É o *vanishing gradient* aparecendo numa janela de três passos. Numa janela de 100, a soma seria
+decidida quase só pelos últimos instantes, e a rede aprenderia o passado recente e ignoraria o resto (seção 6.6.1).
 
-É o *vanishing gradient* aparecendo numa janela de apenas três passos. Com uma janela de 100, as
-contribuições dos instantes iniciais seriam tão pequenas que **a soma seria decidida quase só pelos
-últimos instantes** — a rede aprende o passado recente e ignora o resto (seção 6.6.1).
-
-### Em que momento a atualização acontece
+#### Em que momento a atualização acontece
 
 | Protocolo | Quando os pesos mudam |
 |---|---|
-| BPTT (o padrão do Keras) | uma vez por **lote**, depois que a janela inteira foi processada |
+| BPTT (o padrão do Keras) | uma vez por lote, depois que as janelas do lote foram processadas |
 | TBPTT | ao fim de cada trecho |
 | RTRL | a cada instante |
 
-O parâmetro `lote` da seção 6.7 controla exatamente isso: com 100 janelas e lote 2, são 50 janelas por
-lote e **duas atualizações de peso por época**, não 100.
+O parâmetro `lote` da seção 6.7 controla isso. No código da disciplina ele vai direto para o `batch_size` do Keras, que é
+o número de janelas por lote: com 100 janelas e `lote = 2`, são 50 atualizações de peso por época.
 
-### Comparando com a RNC da unidade 05
+#### Comparando com a RNC da unidade 5
 
-| | RNC (unidade 05) | RNT (unidade 06) |
+| | RNC (unidade 5) | RNT (unidade 6) |
 |---|---|---|
-| Existe um alvo? | não, é não supervisionado | **sim**, o próximo valor da série |
+| Existe um alvo? | não, é não supervisionada | sim, o próximo valor da série |
 | Existe erro? | não | sim, a perda |
 | Como o ajuste é calculado | direto: `w ← w + η · h · (x − w)` | pela regra da cadeia, somando os instantes |
-| Quem é ajustado | só o vencedor e a vizinhança | **todos** os pesos |
+| Quem é ajustado | o vencedor e a vizinhança | todos os pesos |
 | Precisa de derivada? | não | sim, de tudo no caminho |
 
-## 6.6 Problemas comuns no treinamento
+O `h` da RNC é a força da vizinhança (seção 5.4.2), e não o estado `h(t)` da RNT.
+
+### 6.6 Problemas comuns no treinamento
 
 | Problema | O que acontece | Como mitigar |
 |---|---|---|
-| ***Vanishing gradient*** | Gradientes diminuem exponencialmente → a rede para de aprender | **Gradiente truncado**, inicialização adequada dos pesos, **LSTM** |
-| ***Exploding gradient*** | Gradientes crescem exponencialmente → instabilidade numérica | Idem |
-| ***Overfitting*** (sobreajuste) | Ajusta-se muito bem ao treino, mas **não generaliza** | **Dropout**, regularização **L1/L2** |
-| ***Underfitting*** (subajuste) | Não captura informações importantes dos dados | Mais capacidade/épocas |
+| ***Vanishing gradient*** | Os gradientes diminuem exponencialmente, e a rede para de aprender o passado distante | LSTM, TBPTT, inicialização adequada dos pesos |
+| ***Exploding gradient*** | Os gradientes crescem exponencialmente e causam instabilidade numérica | Limitar o gradiente (*clipping*), TBPTT, inicialização adequada dos pesos |
+| ***Overfitting*** (sobreajuste) | A rede se ajusta muito bem ao treino, mas não generaliza | Dropout, regularização L1/L2 |
+| ***Underfitting*** (subajuste) | A rede não captura informações importantes dos dados | Mais neurônios ou mais épocas |
 
-**Otimizadores recomendados:** SGD, **Adam**, RMSprop.
+Os otimizadores que o material cita para a RNT são SGD, Adam e RMSprop.
 
-## 6.6.1 Vanishing e exploding gradient, em detalhe
+### 6.6.1 Vanishing e exploding gradient, em detalhe
 
-### De onde vem o problema
+#### De onde vem o problema
 
-Os dois problemas têm **a mesma causa**, e ela é a repetição. Quando o erro volta no tempo, a cada
-etapa ele é multiplicado pelo mesmo fator, porque os pesos são os mesmos em todos os instantes
-(seção 6.3.2). Voltar 100 instantes significa multiplicar 100 vezes pelo mesmo número.
+Os dois problemas têm a mesma causa, a repetição. Quando o erro volta no tempo, a cada etapa ele é multiplicado por um
+fator parecido, porque os pesos são os mesmos em todos os instantes.
 
-E multiplicação repetida não tem meio-termo: ou o resultado desaparece, ou explode. Esta tabela
-mostra quanto sobra do gradiente depois de N etapas:
+E multiplicação repetida não tem meio-termo: ou o resultado desaparece, ou explode. A tabela mostra quanto sobra do
+gradiente depois de N etapas, ou seja, o fator elevado a N:
 
 | Fator por etapa | 5 etapas | 25 etapas | 50 etapas | 100 etapas |
 |---|---|---|---|---|
-| 0,50 | 0,0312 | 3,0 × 10⁻⁸ | 8,9 × 10⁻¹⁶ | 7,9 × 10⁻³¹ |
+| 0,50 | 0,0313 | 3,0 × 10⁻⁸ | 8,9 × 10⁻¹⁶ | 7,9 × 10⁻³¹ |
 | 0,90 | 0,5905 | 0,0718 | 0,0052 | 2,7 × 10⁻⁵ |
 | 0,99 | 0,9510 | 0,7778 | 0,6050 | 0,3660 |
 | **1,00** | **1,0000** | **1,0000** | **1,0000** | **1,0000** |
@@ -2460,15 +2470,13 @@ mostra quanto sobra do gradiente depois de N etapas:
 | 1,10 | 1,6105 | 10,83 | 117,4 | 1,4 × 10⁴ |
 | 1,50 | 7,59 | 2,5 × 10⁴ | 6,4 × 10⁸ | 4,1 × 10¹⁷ |
 
-Leia a tabela de baixo para cima e o problema fica evidente: **só o fator exatamente 1,00 é
-estável**. Qualquer valor um pouco menor leva o gradiente a zero; qualquer valor um pouco maior o
-faz explodir. Com 0,9 sobram 0,0027% do gradiente depois de 100 passos, e a rede simplesmente não
-consegue aprender nada que dependa de 100 instantes atrás.
+Só o fator 1,00 é estável. Um pouco abaixo disso, o gradiente vai a zero; um pouco acima, explode. Com 0,9, sobram
+0,0027% do gradiente depois de 100 passos, e a rede não consegue aprender nada que dependa de 100 instantes atrás.
 
-### Por que o fator quase nunca é 1
+#### Por que o fator quase nunca é 1
 
-O fator de cada etapa é, aproximadamente, o peso recorrente multiplicado pela derivada da ativação.
-E a derivada da `tanh`, que é `1 − tanh²(x)`, tem um teto baixo:
+O fator de cada etapa é, aproximadamente, o peso recorrente multiplicado pela derivada da ativação. A derivada da
+`tanh`, que é `1 − tanh²(x)`, tem um teto baixo:
 
 | x | tanh(x) | derivada |
 |---|---|---|
@@ -2478,83 +2486,77 @@ E a derivada da `tanh`, que é `1 − tanh²(x)`, tem um teto baixo:
 | 2,0 | 0,9640 | 0,0707 |
 | 4,0 | 0,9993 | 0,0013 |
 
-Ela vale no máximo 1, e só no ponto exato x = 0. Assim que o neurônio satura, a derivada despenca.
-Por isso **o vanishing é o caso comum** e o exploding aparece sobretudo quando os pesos recorrentes
-são grandes.
+Ela chega no máximo a 1, e só em x = 0. Quando o neurônio satura, a derivada despenca. Por isso o *vanishing* é o caso
+comum, e o *exploding* aparece sobretudo quando os pesos recorrentes são grandes.
 
-### Os dois se manifestam de formas opostas
+#### Os dois se manifestam de formas opostas
 
 | | *Vanishing gradient* | *Exploding gradient* |
 |---|---|---|
-| Sintoma na perda | ela **melhora e estaciona** | ela **salta, vira `NaN` ou `inf`** |
-| Como você percebe | **quase não percebe** | imediatamente, o treino quebra |
+| Sintoma na perda | melhora e estaciona | salta, vira `NaN` ou `inf` |
+| Como você percebe | quase não percebe | logo, porque o treino quebra |
 | O que a rede aprende | só dependências curtas; ignora o passado distante | nada, os pesos são destruídos |
-| Gravidade real | **pior**, porque é silencioso | assustador, mas fácil de detectar e corrigir |
+| Gravidade | maior, porque é silencioso | menor, porque é fácil de detectar e corrigir |
 
-A assimetria é importante: o exploding avisa, o vanishing não. Uma RNT com vanishing **continua
-treinando e entregando resultado**, só que o resultado usa apenas os últimos instantes, e você pode
-concluir que "a série não tem memória longa" quando o problema era a rede.
+Uma RNT com *vanishing gradient* continua treinando e entregando resultado, só que usa apenas os últimos instantes. Você
+pode concluir que "a série não tem memória longa" quando o problema era a rede.
 
-### Como mitigar
+#### Como mitigar
 
 | Técnica | Contra o quê | O que faz |
 |---|---|---|
-| **Gradiente truncado / clipping** | exploding | corta o gradiente num teto, por exemplo 1,0. Simples e muito eficaz |
-| **TBPTT** | ambos | limita quantas etapas o erro volta, então o fator é elevado a um expoente menor |
+| **Gradient clipping** | *exploding* | corta o gradiente num teto, por exemplo 1,0 |
+| **TBPTT** (gradiente truncado) | ambos | limita quantas etapas o erro volta, então o fator é elevado a um expoente menor. O preço é não aprender dependências mais longas que o trecho |
 | **Inicialização adequada** | ambos | começar com pesos recorrentes de norma perto de 1 mantém o fator perto de 1 |
-| **LSTM** | sobretudo vanishing | muda a arquitetura da célula para criar um caminho com fator ≈ 1 |
+| **LSTM** | sobretudo *vanishing* | muda a célula para criar um caminho com fator perto de 1 |
 
-### Por que a LSTM resolve
+#### Por que a LSTM ajuda
 
-A LSTM acrescenta um segundo estado, o **cell state** `c`, cuja atualização é quase uma soma:
+A LSTM acrescenta um segundo estado, o *cell state* `c`, cuja atualização é quase uma soma. A seção 6.6.2 detalha cada
+termo:
 
 ```
 c(t) = f(t) · c(t−1)  +  i(t) · g(t)
-       └──┬──┘            └────┬───┘
-     portão de esquecer    o que entra de novo
+       └─┬┘              └────┬────┘
+     portão de          o que entra de novo
+   esquecimento
 ```
 
-Ao voltar no tempo por esse caminho, o fator de cada etapa é o **portão de esquecimento** `f(t)`. E
-`f` é aprendido: se aquela informação importa, a rede aprende a deixar `f` perto de 1, e pela tabela
-acima **fator 1 é exatamente o caso estável**. O cell state funciona como uma esteira que atravessa
-os instantes quase sem alteração, e a informação é depositada e retirada dela pelos portões.
+Ao voltar no tempo por esse caminho, o fator de cada etapa é o portão de esquecimento `f(t)`, e ele é aprendido. Se a
+informação importa, a rede aprende a deixar `f` perto de 1, o caso estável da tabela acima. O *cell state* funciona como
+uma esteira que atravessa os instantes quase sem alteração, enquanto os portões depositam e retiram informação dela.
 
-> A LSTM **mitiga**, não elimina. Com sequências muito longas o problema volta, e por isso existem
-> arquiteturas que abandonam a recorrência para tratar a sequência inteira de uma vez (ver seção 6.6.3).
+> A LSTM reduz o problema, mas não o elimina. Com sequências muito longas ele volta, e por isso existem arquiteturas que
+> tratam a sequência inteira de uma vez (seção 6.6.3).
 
 ![Por dentro da célula LSTM](celula_lstm.png)
 
-A linha verde que atravessa a célula de ponta a ponta é o **cell state**, e ela é a razão de tudo:
-repare que o único operador no caminho dela é uma multiplicação pelo portão `f` e uma soma. Não há
-ativação espremendo o sinal ali, e é isso que mantém o fator perto de 1. Os quatro portões laranja
-recebem todos a mesma entrada, a concatenação de `h(t−1)` com `x(t)`, e é por isso que a camada tem
-quatro conjuntos de pesos em vez de um — os `4 × 50` que aparecem no formato `(50, 200)` da seção
-6.3.2.
+A linha verde que atravessa a célula é o *cell state*. No caminho dela só há uma multiplicação pelo portão `f` e uma
+soma, sem nenhuma ativação espremendo o sinal. Os quatro blocos laranja são os portões, e todos recebem a mesma entrada,
+`h(t−1)` junto com `x(t)`.
 
-A tabela do rodapé fecha a comparação entre os três tipos de neurônio vistos na disciplina, e mostra
-o preço da memória: para as mesmas 50 unidades e uma variável de entrada, o neurônio denso custa 100
-parâmetros, o recorrente simples custa 2.600, e a célula LSTM custa **exatamente quatro vezes** o
-recorrente simples, 10.400, que é o preço dos quatro portões.
+A tabela do rodapé compara os três tipos de neurônio e mostra o preço da memória. Com 50 unidades e uma variável de
+entrada, a camada densa tem 50 × (1 + 1) = 100 parâmetros e a recorrente simples, 50 × (1 + 50 + 1) = 2.600. A LSTM tem 4
+vezes isso, 10.400, por causa dos quatro portões.
 
-## 6.6.2 Hidden state, cell state e os portões, em detalhe
+### 6.6.2 Hidden state, cell state e os portões, em detalhe
 
-### Por que dois estados e não um
+#### Por que dois estados e não um
 
-Na seção 6.1.1 ficou claro que, num neurônio recorrente simples, `h` acumula dois papéis: é a saída e
-é a memória. Isso obriga a rede a escolher entre **dizer** e **guardar**. A LSTM separa os dois:
+Num neurônio recorrente simples, `h` acumula dois papéis, o de saída e o de memória (seção 6.1.1). A LSTM separa os dois:
 
 | Estado | Nome | Papel | Sai da célula? |
 |---|---|---|---|
-| `c(t)` | *cell state* | a memória de **longo prazo**; atravessa os instantes quase intacta | **não**, fica dentro |
-| `h(t)` | *hidden state* | a memória de **curto prazo**, que é também a **saída** do instante | **sim** |
+| `c(t)` | *cell state* | a memória de longo prazo, que atravessa os instantes quase intacta | não, fica dentro |
+| `h(t)` | *hidden state* | a memória de curto prazo, que é também a saída do instante | sim |
 
-A analogia que funciona: `c` é o caderno de anotações, `h` é o que você diz em voz alta agora. Você
-pode ter anotado muita coisa e falar só uma parte, e pode falar sem apagar o caderno.
+É como a diferença entre um caderno de anotações (`c`) e o que você diz em voz alta agora (`h`). Você pode ter anotado
+muita coisa e falar só uma parte, sem apagar o caderno.
 
-### Os quatro portões
+#### Os quatro portões
 
-Cada portão é uma **pequena camada neural completa**, com seus próprios pesos de entrada, pesos
-recorrentes e viés. Todos recebem a mesma coisa: a entrada do instante junto com o estado anterior.
+Cada portão é uma pequena camada neural completa, com os próprios pesos de entrada, pesos recorrentes e viés. Todos
+recebem a entrada do instante e o estado anterior. Aqui, σ é a função sigmoid, e não o alcance da vizinhança da RNC:
 
 ```
 f(t) = σ( Wf·x(t) + Uf·h(t−1) + bf )     portão de esquecimento
@@ -2566,40 +2568,39 @@ c(t) = f(t) · c(t−1)  +  i(t) · g(t)
 h(t) = o(t) · tanh( c(t) )
 ```
 
-São **quatro conjuntos de pesos em vez de um**, e é exatamente daí que vem o fator 4 da contagem de
-parâmetros da seção 6.3.2.
+São quatro conjuntos de pesos em vez de um, e daí vem o fator 4 da contagem de parâmetros.
 
 | Portão | Ativação | Faixa | O que decide |
 |---|---|---|---|
-| `f` esquecimento | σ | 0 a 1 | **quanto do passado sobrevive** |
+| `f` esquecimento | σ | 0 a 1 | quanto do passado sobrevive |
 | `i` entrada | σ | 0 a 1 | quanto da novidade entra |
-| `g` candidato | tanh | −1 a 1 | **qual** é a novidade |
+| `g` candidato | tanh | −1 a 1 | qual é a novidade |
 | `o` saída | σ | 0 a 1 | quanto da memória vira resposta agora |
 
-Repare na divisão de trabalho: `g` diz **o que** poderia entrar, e `i` diz **o quanto** disso entra de
-fato. Por isso `g` usa tanh (precisa poder somar ou subtrair da memória) e os outros três usam sigmoide
-(precisam funcionar como válvula, de 0 a 1).
+O `g` diz o que poderia entrar, e o `i` diz quanto disso entra. Por isso `g` usa tanh, que pode somar ou subtrair da
+memória, e os outros usam a sigmoid, que funciona como válvula de 0 a 1.
 
-### Um passo completo, com números
+> Boa parte da literatura fala em três portões (`f`, `i` e `o`) e trata o candidato `g` à parte. Este resumo e as figuras
+> contam os quatro blocos como portões, porque cada um tem o seu conjunto de pesos.
 
-Chegando `c(t−1) = 0,80` e com os portões valendo `f = 0,9`, `i = 0,6`, `g = 0,5` e `o = 0,7`:
+#### Um passo completo, com números
+
+Com `c(t−1) = 0,80` e os portões valendo `f = 0,9`, `i = 0,6`, `g = 0,5` e `o = 0,7` (valores de exemplo):
 
 ```
 c(t) = 0,9 × 0,80  +  0,6 × 0,5  =  0,72 + 0,30  =  1,02
 h(t) = 0,7 × tanh(1,02)  =  0,7 × 0,7699  =  0,5389
 ```
 
-Duas leituras importantes:
+- A memória guardada é 1,02, mas o que sai da célula é 0,5389. O portão de saída liberou 70% do valor que passou pela
+  tanh (0,7699). A célula sabe mais do que diz.
+- Se o portão de esquecimento estivesse fechado (`f = 0`), o resultado seria `c(t) = 0,30`, e o passado inteiro teria
+  sido apagado naquele instante.
 
-- A memória guardada é **1,02**, mas o que sai da célula é **0,5389**. O portão de saída revelou 70%
-  dela. A célula sabe mais do que diz.
-- Se o portão de esquecimento estivesse fechado (`f = 0`), o resultado seria `c(t) = 0,30`: **o passado
-  inteiro teria sido apagado** naquele instante.
+#### O fator de esquecimento em detalhe
 
-### O fator de esquecimento em detalhe
-
-O `f` é o mais importante dos quatro, porque é ele que multiplica a memória a cada instante. Se ele
-ficasse constante, a memória teria uma **meia-vida** previsível:
+O `f` multiplica a memória a cada instante. Se ele ficasse constante, e nada novo entrasse, a memória teria uma
+meia-vida previsível, de ln(0,5) ÷ ln(f) instantes. Depois de 100 instantes, sobraria f¹⁰⁰:
 
 | `f` | Instantes até a memória cair pela metade | Quanto sobra após 100 instantes |
 |---|---|---|
@@ -2609,36 +2610,34 @@ ficasse constante, a memória teria uma **meia-vida** previsível:
 | 0,95 | 13,5 | 5,9 × 10⁻³ |
 | 0,99 | 69,0 | **0,366** |
 | 0,999 | 692,8 | **0,905** |
-| **1,00** | **nunca decai** | **1,000** |
+| **1,00** | nunca decai | **1,000** |
 
-Compare com a tabela da seção 6.6.1 e a conexão fica óbvia: **o fator de esquecimento é o fator de
-multiplicação do gradiente**. Manter `f` perto de 1 é manter a memória e, ao mesmo tempo, manter o
-gradiente vivo. São o mesmo fenômeno visto de dois lados.
+Os valores da última coluna são os da tabela da seção 6.6.1, porque o fator de esquecimento é o fator que multiplica o
+gradiente no caminho do *cell state*. Manter `f` perto de 1 preserva a memória e o gradiente ao mesmo tempo.
 
-> **Três detalhes que costumam passar batido:**
-> 1. **`f` não é um número, é um vetor.** Cada neurônio tem o seu, então a célula pode esquecer uma
->    dimensão da memória e preservar outra no mesmo instante.
-> 2. **`f` é recalculado a cada instante**, a partir de `x(t)` e `h(t−1)`. A rede não aprende "esqueça
->    10% sempre": ela aprende **quando** esquecer, em função do que está vendo.
-> 3. **O viés `bf` costuma ser inicializado com valor positivo** (1,0 é comum), justamente para que
->    `f` comece perto de 1 e a célula nasça lembrando, em vez de nascer esquecendo.
+Três detalhes sobre o `f`:
 
-## 6.6.3 As arquiteturas que abandonaram a recorrência
+1. **Ele é um vetor.** Cada neurônio tem o seu valor, então a célula pode esquecer uma dimensão da memória e preservar
+   outra no mesmo instante.
+2. **Ele é recalculado a cada instante**, a partir de `x(t)` e `h(t−1)`. A rede aprende quando esquecer, conforme o que
+   está vendo.
+3. **O viés `bf` costuma começar com valor positivo.** O Keras usa 1,0 por padrão, para que `f` comece mais perto de 1 e
+   a célula nasça lembrando.
 
-A LSTM ataca o sintoma, mas a causa continua lá: **para o instante 1 influenciar o instante 100, a
-informação precisa atravessar 99 passos**. Cada passo é uma chance de perder o sinal, e além disso
-obriga o cálculo a ser sequencial, porque o instante 2 não pode ser processado antes do 1.
+### 6.6.3 As arquiteturas que abandonaram a recorrência
 
-A saída encontrada foi eliminar a recorrência.
+A LSTM reduz o problema, mas a causa continua lá: para o instante 1 influenciar o instante 100, a informação precisa
+atravessar 99 passos. Cada passo é uma chance de perder o sinal, e o cálculo fica sequencial, porque o instante 2 não
+pode ser processado antes do 1. A saída encontrada foi eliminar a recorrência.
 
-### Mecanismo de atenção e os Transformers
+#### Mecanismo de atenção e os Transformers
 
-A ideia central da **atenção**: em vez de passar a informação de vizinho em vizinho, **cada posição
-olha diretamente para todas as outras**. Para cada par de posições calcula-se uma pontuação de
-relevância, e cada posição monta a sua representação como uma média ponderada de todas as demais, com
-mais peso onde a pontuação foi maior.
+Na atenção, cada posição olha diretamente para todas as outras, em vez de receber a informação de vizinho em vizinho.
+Para cada par de posições calcula-se uma pontuação de relevância, e cada posição monta a sua representação como uma média
+ponderada das demais, com mais peso onde a pontuação foi maior.
 
-O ganho é geométrico:
+Numa sequência de n posições, a RNT precisa de n − 1 passos para ligar a primeira à última. A atenção liga qualquer par
+em 1 passo, ao custo de n² comparações:
 
 | Tamanho da sequência | Passos entre o 1º e o último, na RNT | Passos com atenção | Comparações da atenção |
 |---|---|---|---|
@@ -2646,58 +2645,51 @@ O ganho é geométrico:
 | 100 | 99 | **1** | 10.000 |
 | 1.000 | 999 | **1** | 1.000.000 |
 
-Qualquer par de posições está sempre a **um passo** de distância, não importa o tamanho da sequência.
-Some-se a isso que, sem dependência sequencial, **todas as posições podem ser calculadas ao mesmo
-tempo**, o que aproveita a GPU de um jeito que a recorrência nunca permitiu.
+Além disso, sem dependência sequencial, todas as posições podem ser calculadas ao mesmo tempo, o que aproveita bem a GPU.
 
-| | RNT / LSTM | Atenção (Transformer) |
+| | RNT ou LSTM | Atenção (Transformer) |
 |---|---|---|
-| Caminho entre dois itens distantes | T passos | **1 passo** |
-| Processamento | sequencial, um instante por vez | **paralelo**, tudo de uma vez |
-| Custo por camada | cresce com T | cresce com **T²** |
-| Noção de ordem | vem de graça da recorrência | **não existe**: precisa ser injetada |
+| Caminho entre dois itens distantes | n − 1 passos | 1 passo |
+| Processamento | sequencial, um instante por vez | paralelo, tudo de uma vez |
+| Custo por camada | cresce com n | cresce com n² |
+| Noção de ordem | vem da própria recorrência | não existe; precisa ser acrescentada |
 | Memória de longo alcance | difícil | natural |
 
-As duas últimas linhas são o preço. Como todas as posições são olhadas ao mesmo tempo, o modelo não
-sabe qual veio antes, e a ordem precisa ser somada explicitamente à entrada (*positional encoding*). E
-o número de comparações cresce com o quadrado: para 1.000 posições, um milhão de pares por camada.
+O preço está no custo e na ordem. Para 1.000 posições, são um milhão de pares por camada. E, como todas as posições são
+olhadas ao mesmo tempo, o modelo não sabe qual veio antes, então a ordem é somada à entrada (*positional encoding*).
 
-Essa é a arquitetura por trás dos modelos de linguagem atuais, inclusive os que geram texto.
+Essa é a arquitetura por trás dos modelos de linguagem atuais.
 
-### Convoluções no tempo (TCN)
+#### Convoluções no tempo (TCN)
 
-Há um segundo caminho, menos comentado: usar **convolução 1D** ao longo do tempo, a mesma operação da
-unidade 03, só que deslizando sobre a série em vez da imagem. Com *convoluções dilatadas*, em que cada
-camada pula um número crescente de instantes, poucas camadas alcançam um passado longo, e o cálculo
-também é paralelo.
+Outro caminho é usar convolução 1D ao longo do tempo, a mesma operação da unidade 3 deslizando sobre a série em vez da
+imagem. Com convoluções dilatadas, em que cada camada pula um número crescente de instantes, poucas camadas alcançam um
+passado longo, e o cálculo também é paralelo.
 
-> **Para a disciplina, nada disso substitui a LSTM.** Com séries curtas, poucos dados e uma variável,
-> a LSTM é adequada e muito mais barata. A atenção compensa quando a sequência é longa e há dados
-> suficientes para treinar um modelo grande. Vale conhecer para saber **por que** a LSTM tem limite, e
-> o que existe além dela.
+> **Para a disciplina, nada disso substitui a LSTM.** Com séries curtas, poucos dados e uma variável, ela é adequada e
+> muito mais barata. A atenção compensa quando a sequência é longa e há dados suficientes para treinar um modelo grande.
 
-## 6.7 Parâmetros ajustáveis do modelo (código da disciplina)
+### 6.7 Parâmetros ajustáveis do modelo (código da disciplina)
 
 | Parâmetro | O que controla |
 |---|---|
-| `janela_prev` | **Janela de previsão**: quantos dados históricos o modelo usa para prever o próximo valor. `janela_prev = 5` → usa 5 valores anteriores para prever o 6º |
+| `janela_prev` | Janela de previsão: quantos dados históricos o modelo usa para prever o próximo valor. Com `janela_prev = 5`, usa 5 valores para prever o 6º |
 | Função de perda | `mean_squared_error`, `mean_absolute_error`, `categorical_crossentropy`, `binary_crossentropy` |
-| Otimizador | `sgd`, `adam`, `RMSprop` |
-| `neuronios_LSTM` | Nº de neurônios da camada LSTM — trocam informações da série histórica durante o treino |
-| `neuronios_dense` | Nº de neurônios da camada densa — enviam as informações para a camada de saída |
-| `epocas` | Quantas vezes o modelo percorre o conjunto de dados. **Muitas épocas → aprende demais a base e não generaliza** para dados futuros diferentes |
-| `lote` (batch) | Quantos subconjuntos por época. 100 dados com lote = 2 → **50 dados por lote, 2 baterias por época** |
+| Otimizador | `sgd`, `adam`, `RMSprop` (o PDF escreve "RMSdrop", que não existe no Keras) |
+| `neuronios_LSTM` | Número de neurônios da camada LSTM, que lê a série histórica |
+| `neuronios_dense` | Número de neurônios da camada densa, que recebe o resumo feito pela LSTM. No script da unidade ele se chama `neuronios_densa` |
+| `epocas` | Quantas vezes o modelo percorre o conjunto de dados. Com épocas demais, ele decora a base e não generaliza |
+| `lote` | Quantas janelas entram em cada atualização dos pesos (`batch_size`). Com 100 janelas e `lote = 2`, são 50 lotes por época |
 
-## 6.7.1 `neuronios_LSTM` × `neuronios_dense`: qual a diferença
+> **Diferença em relação ao material:** o PDF define `lote` como o número de subconjuntos por época, e diz que 100 dados
+> com lote 2 dão 2 baterias de 50. O código da disciplina passa esse valor ao `batch_size` do Keras, em que ele é o
+> tamanho de cada subconjunto. Um treino com 100 janelas e `batch_size=2` faz 50 atualizações por época, e não 2.
 
-Os dois parâmetros parecem a mesma coisa, já que ambos são "quantidade de neurônios de uma camada".
-Mas as duas camadas fazem trabalhos completamente diferentes.
+### 6.7.1 `neuronios_LSTM` e `neuronios_dense`: qual a diferença
 
-### A diferença em uma frase
-
-**A camada LSTM enxerga o tempo; a camada densa não.** A LSTM percorre a janela instante por
-instante, mantendo memória entre eles, e no fim entrega **um único vetor**: o resumo da janela. A
-camada densa recebe esse vetor pronto e nunca vê a sequência.
+Os dois parâmetros são "quantidade de neurônios de uma camada", mas as camadas fazem trabalhos diferentes. A LSTM enxerga
+o tempo: percorre a janela instante por instante, com memória entre eles, e no fim entrega um único vetor, o resumo da
+janela. A densa recebe esse resumo pronto e nunca vê a sequência.
 
 ```
 janela de 5 instantes
@@ -2711,20 +2703,25 @@ janela de 5 instantes
 [ saída ]  → o valor previsto
 ```
 
-### As duas lado a lado
+> **No script da unidade 6 não existe essa última etapa.** Ele monta só a LSTM e a camada densa, então a densa já é a
+> saída, e `neuronios_densa` precisa ser 1 para prever um valor. Para ter uma densa intermediária, como na descrição do
+> PDF e no exemplo abaixo, acrescente `model.add(Dense(1))` depois dela. Sem essa linha, um teste com 25 neurônios e
+> lote de 16 parou com erro logo no início do treino (TensorFlow 2.21).
+
+#### As duas lado a lado
 
 | | `neuronios_LSTM` | `neuronios_dense` |
 |---|---|---|
-| Tem estado interno? | **sim**, o potencial de memória | **não**, calcula e esquece |
-| Vê a sequência? | **sim**, um instante por vez | **não**, só o resumo final |
-| Portões | **4 por neurônio** (esquecer, entrar, candidato, sair) | nenhum |
+| Tem estado interno? | sim, o potencial de memória | não, calcula e esquece |
+| Vê a sequência? | sim, um instante por vez | não, só o resumo final |
+| Portões | 4 por neurônio (esquecimento, entrada, candidato, saída) | nenhum |
 | Pesos | `kernel`, `recurrent_kernel` e `bias` | `kernel` e `bias` |
-| O que controla | **quanta memória e quantos padrões temporais** a rede consegue reter | **quanta capacidade de combinar** esse resumo para chegar à resposta |
+| O que controla | quanta memória e quantos padrões temporais a rede consegue reter | quanta capacidade ela tem de combinar esse resumo para chegar à resposta |
 
-### O custo de cada um, medido
+#### O custo de cada um
 
-Para a arquitetura típica da disciplina, `LSTM(50) → Dense(25) → Dense(1)`, com `janela_prev = 5` e
-uma variável por instante (conferido com o Keras):
+O exemplo é a rede `LSTM(50) → Dense(25) → Dense(1)`, com `janela_prev = 5` e uma variável por instante. As contagens
+foram conferidas no Keras:
 
 | Camada | Parâmetros | Conta |
 |---|---|---|
@@ -2733,7 +2730,7 @@ uma variável por instante (conferido com o Keras):
 | `Dense(1)` | 26 | 1 × (25 + 1) |
 | **Total** | **11.701** | |
 
-A camada LSTM sozinha é **89% do modelo**. As fórmulas explicam por quê:
+A camada LSTM sozinha tem 10.400 ÷ 11.701 = 89% dos parâmetros. As fórmulas explicam por quê:
 
 ```
 LSTM :  4 · n · (entrada + n + 1)     → o 4 são os portões, e o n dentro do parêntese
@@ -2741,58 +2738,55 @@ LSTM :  4 · n · (entrada + n + 1)     → o 4 são os portões, e o n dentro d
 Densa:      n · (entrada + 1)         → crescimento linear
 ```
 
-Na prática: **dobrar `neuronios_LSTM` de 50 para 100 multiplica os parâmetros dessa camada por
-3,92** (de 10.400 para 40.800), enquanto dobrar `neuronios_dense` apenas dobra os dela. São botões
-de custo muito diferente.
+Dobrar `neuronios_LSTM` de 50 para 100 multiplica os parâmetros dessa camada por 3,92 (de 10.400 para 40.800). Dobrar
+`neuronios_dense` de 25 para 50 só dobra os dela (de 1.275 para 2.550).
 
-### O que a janela de previsão faz com cada uma
+#### O que a janela de previsão faz com cada uma
 
-| `janela_prev` | `LSTM(50)` | Uma densa de 50 sobre a janela achatada |
+| `janela_prev` | `LSTM(50)` | Densa de 50 sobre a janela: 50 × (janela + 1) |
 |---|---|---|
 | 5 | 10.400 | 300 |
 | 10 | 10.400 | 550 |
 | 30 | 10.400 | 1.550 |
-| 100 | **10.400** | 5.050 |
+| 100 | 10.400 | 5.050 |
 
-A LSTM **não cresce** quando a janela aumenta, porque reaplica os mesmos pesos a cada instante
-(seção 6.3.2). Uma camada densa precisaria de um peso novo para cada posição da janela. É essa
-propriedade que torna a recorrência adequada a sequências, e não apenas a memória em si.
+A LSTM não cresce quando a janela aumenta, porque reaplica os mesmos pesos a cada instante. Uma camada densa precisa de
+um peso novo para cada posição da janela.
 
-### Como ajustar na prática
+#### Como ajustar na prática
 
-- **`neuronios_LSTM` de menos** → a rede não consegue reter os padrões da série e erra por
-  subajuste. **De mais** → decora a série de treino, e em séries curtas isso acontece fácil, porque
-  10.400 parâmetros para algumas centenas de pontos já é muita capacidade.
-- **`neuronios_dense`** é o botão barato. Mexer nele muda pouco o total de parâmetros e ajusta a
-  capacidade de transformar o resumo na resposta final.
-- Como a camada LSTM domina a contagem, **comece ajustando `neuronios_LSTM`** e use
-  `neuronios_dense` para o ajuste fino.
+- **`neuronios_LSTM`** de menos leva ao subajuste, porque a rede não consegue reter os padrões da série. De mais, a rede
+  decora o treino, e em séries curtas isso acontece fácil: 10.400 parâmetros já são muita capacidade para algumas
+  centenas de pontos.
+- **`neuronios_dense`** é o botão barato. Muda pouco o total de parâmetros e ajusta a capacidade de transformar o resumo
+  em resposta.
+- Como a LSTM domina a contagem, comece por `neuronios_LSTM` e deixe `neuronios_dense` para o ajuste fino.
 
-## 6.8 Como avaliar o modelo (console do Spyder)
+### 6.8 Como avaliar o modelo (console do Spyder)
 
-| Métrica | Leitura |
+| Métrica | Como ler |
 |---|---|
-| **MSE** (Erro Médio Quadrático) | **Quanto menor, melhor** |
-| **MAE** (Erro Médio Absoluto) | **Quanto menor, melhor** |
-| **R²** (Coeficiente de Determinação) | **Quanto mais próximo de 1, melhor** |
+| **MSE** (erro quadrático médio) | Média dos erros ao quadrado, que pesa mais os erros grandes. Quanto menor, melhor |
+| **MAE** (erro absoluto médio) | Média do tamanho dos erros, na unidade da própria série. Quanto menor, melhor |
+| **R²** (coeficiente de determinação) | Parte da variação da série que o modelo explica. Quanto mais próximo de 1, melhor |
 
-> **Método de estudo recomendado pelo material:** faça o **máximo de combinações possíveis** entre os
-> parâmetros. **Anote a cada treino** os valores escolhidos e os resultados obtidos, para poder
-> comparar e voltar à melhor configuração.
+O material recomenda testar o máximo de combinações entre os parâmetros e anotar, a cada treino, os valores escolhidos e
+os resultados, para poder comparar e voltar à melhor configuração.
 
 ---
 
-# UNIDADE 07 — RNC e RNT: Duplo Treinamento
+## Unidade 7: RNC e RNT, duplo treinamento
 
-## 7.1 O que muda em relação às unidades 5 e 6
+### 7.1 O que muda em relação às unidades 5 e 6
 
-Mesmos conceitos e arquiteturas — **muda a forma de usar**:
-- **RNC**: **treinamento duplo** (dois modelos no mesmo código).
-- **RNT**: **nova base de dados**, mesma estrutura de código.
+Os conceitos e as arquiteturas são os mesmos. Muda a forma de usar:
 
-## 7.2 RNC — treinamento duplo
+- **RNC:** treinamento duplo, com dois modelos no mesmo código.
+- **RNT:** nova base de dados, com a mesma estrutura de código.
 
-**Base de dados** (veículos automotores):
+### 7.2 RNC: treinamento duplo
+
+A base descreve veículos automotores:
 
 | Coluna | Unidade |
 |---|---|
@@ -2800,9 +2794,9 @@ Mesmos conceitos e arquiteturas — **muda a forma de usar**:
 | `Eficiencia` | km/L |
 | `CO2` | gramas por quilômetro (g/km) |
 
-No modelo simples (unidade 5), agrupava-se **cilindrada × eficiência**. Agora, a **mesma estrutura**
-é reaproveitada para incluir a variável **CO2**, treinando **dois modelos ao mesmo tempo** e
-apresentando **resultados e métricas conjuntas** na fase de teste.
+No modelo simples (unidade 5), agrupavam-se cilindrada e eficiência. Agora a mesma estrutura inclui a variável CO₂,
+treina dois modelos na mesma execução e apresenta os resultados e as métricas em conjunto na fase de teste. O trecho
+abaixo é do material; `data` é a tabela (`DataFrame` do pandas) com a base já carregada:
 
 ```python
 # Extrair as colunas de interesse
@@ -2815,37 +2809,38 @@ eficiencia = data['Eficiencia'].values
 co2        = data['CO2'].values
 ```
 
-## 7.3 RNT — nova base
+### 7.3 RNT: nova base
 
-**Nenhuma alteração na estrutura do código** — apenas o carregamento de uma base diferente:
+A estrutura do código não muda. Muda só a base carregada:
 
 | Modelo | Base |
 |---|---|
-| Unidade 6 | Valores de **ações em dólar** ao longo de um período |
-| Unidade 7 | **Cotação do dólar (em reais)** em um período diferente |
+| Unidade 6 | Valores de ações, em dólar, ao longo de um período |
+| Unidade 7 | Cotação do dólar, em reais, em um período diferente |
 
-> 🔑 **A lição da unidade:** a configuração de parâmetros que funcionou bem para uma série temporal
-> **pode não ser ideal para outra**. Cada série exige **ajuste fino** durante o treinamento.
-
-**Parâmetros a reajustar:** janela de previsão, função de perda, otimizador, nº de neurônios LSTM,
-nº de neurônios da camada densa, épocas, tamanho do lote.
+A lição da unidade é que a configuração que funcionou bem para uma série temporal pode não servir para outra. Cada base
+nova pede um novo ajuste da janela de previsão, da função de perda, do otimizador, do número de neurônios LSTM e densos,
+das épocas e do tamanho do lote.
 
 ---
 
-# UNIDADE 08 — RNC e RNT: Continuação (Múltiplas Variáveis)
+## Unidade 8: RNC e RNT, continuação (múltiplas variáveis)
 
-## 8.1 RNC — treinamento triplo
+### 8.1 RNC: treinamento triplo
 
-Agora são **três combinações de variáveis** treinadas dentro do mesmo código, gerando resultados e
-métricas conjuntas:
+Agora são três combinações de variáveis treinadas no mesmo código, com resultados e métricas em conjunto:
 
 | Combinação | Par de variáveis |
 |---|---|
-| `combinacao1` | Cilindrada × Eficiência |
-| `combinacao2` | Cilindrada × CO2 |
-| `combinacao3` | Eficiência × CO2 |
+| `combinacao1` | Cilindrada e eficiência |
+| `combinacao2` | Cilindrada e CO₂ |
+| `combinacao3` | Eficiência e CO₂ |
+
+O trecho do material continua o da seção 7.2:
 
 ```python
+import numpy as np
+
 # Concatenar os dados combinados em um único array
 
 # Cilindrada x Eficiência
@@ -2858,51 +2853,59 @@ inshape2 = combinacao2.shape[1]
 
 # Eficiencia x CO2
 combinacao3 = np.column_stack((eficiencia, co2))
-inshape3 = combinacao2.shape[1]   # ⚠️ ver observação abaixo
+inshape3 = combinacao2.shape[1]   # assim no material; ver a observação abaixo
 ```
 
-> ⚠️ **Atenção ao ler o material**: a última linha do PDF traz `inshape3 = combinacao2.shape[1]`.
-> Como as três combinações têm o mesmo número de colunas (2), o código **funciona por coincidência**,
-> mas o correto conceitualmente é `combinacao3.shape[1]`. Vale saber disso para não replicar o padrão
-> em bases onde as combinações tenham dimensões diferentes.
+> **Atenção ao ler o material:** a última linha usa `combinacao2`, mas deveria ser `combinacao3.shape[1]`. O código
+> funciona porque as três combinações têm 2 colunas. Numa base em que elas tivessem tamanhos diferentes, daria erro.
 
-## 8.2 RNT — treinar, salvar e reutilizar ⭐
+### 8.2 RNT: treinar, salvar e reutilizar
 
-Esta é a novidade real da unidade: **mudança no formato de treinamento e teste**.
+A novidade da unidade é a separação entre treinamento e uso:
 
 ```
-Unidade 7:  treina → testa → prevê        (tudo no mesmo script, sempre retreinando)
-Unidade 8:  treina → SALVA o modelo no computador
-            ↓
-            novo arquivo Python → CARREGA o modelo → prevê (sem retreinar)
+Unidade 7:  treina → testa → prevê        (tudo no mesmo script, retreinando a cada execução)
+
+Unidade 8:  script 1: treina → salva o modelo no computador
+            script 2: carrega o modelo → prevê, sem retreinar
 ```
 
-**Vantagem:** uma vez treinado, o modelo pode ser aplicado no futuro **sem repetir o treinamento**,
-agilizando a utilização.
+Uma vez treinado, o modelo pode ser usado depois sem repetir o treinamento. A etapa de treino continua exigindo o ajuste
+dos mesmos parâmetros listados na seção 7.3.
 
-**Mas atenção:** a etapa de treinamento continua exigindo configuração correta de: janela de previsão,
-função de perda, otimizador, neurônios LSTM, neurônios da camada densa, épocas e tamanho do lote.
+### 8.3 Conclusão da disciplina
 
-## 8.3 Conclusão da disciplina
-
-1. É possível **treinar dois ou mais modelos que compartilham a mesma base**, usando apenas **uma
-   estrutura de código**.
-2. **Salvar um modelo treinado** para aplicações futuras é eficiente e evita retreinos.
+1. É possível treinar dois ou mais modelos que compartilham a mesma base com uma única estrutura de código.
+2. Salvar o modelo treinado evita retreinos nas aplicações futuras.
 
 ---
 
-# 📊 Tabelas de síntese
+## Tabelas de síntese
 
-## Qual rede escolher?
+### Qual rede escolher
+
+```mermaid
+flowchart TD
+    A{"Os dados têm rótulo<br/>ou valor a prever?"}
+    A -- Não --> B["RNC (SOM)<br/>agrupar por semelhança"]
+    A -- Sim --> C{"A ordem no tempo<br/>importa?"}
+    C -- Sim --> D["RNT (LSTM)<br/>séries e sequências"]
+    C -- Não --> E{"São imagens<br/>ou vídeo?"}
+    E -- Sim --> F["CNN<br/>visão computacional"]
+    E -- Não --> G["MLP<br/>atributos em tabela"]
+```
+
+Comece pela pergunta do topo e siga a resposta até uma caixa sem saída: ela traz a rede indicada. A tabela dá o motivo de
+cada escolha:
 
 | Se o problema é... | Use | Por quê |
 |---|---|---|
-| Classificar/prever a partir de atributos tabulares, sem estrutura espacial | **MLP** | Fully connected, simples, supervisionada |
-| Reconhecer objetos/padrões em **imagens ou vídeo** | **CNN** | Convolução preserva a estrutura espacial |
-| **Agrupar** dados **sem rótulos** conhecidos | **RNC (SOM/Kohonen)** | Não supervisionada, auto-organizável |
-| Prever valores futuros de uma **série histórica** ou processar **sequências** | **RNT (RNN/LSTM)** | Conexões recorrentes = memória temporal |
+| Classificar ou prever a partir de atributos em tabela, sem estrutura espacial | **MLP** | Totalmente conectada, simples, supervisionada |
+| Reconhecer objetos ou padrões em imagens ou vídeo | **CNN** | A convolução preserva a estrutura espacial |
+| Agrupar dados sem rótulos conhecidos | **RNC** (SOM) | Não supervisionada, auto-organizável |
+| Prever valores futuros de uma série histórica ou processar sequências | **RNT** (LSTM) | As conexões recorrentes dão memória temporal |
 
-## Função de perda por tipo de problema
+### Função de perda por tipo de problema
 
 | Problema | Função de perda |
 |---|---|
@@ -2911,100 +2914,126 @@ função de perda, otimizador, neurônios LSTM, neurônios da camada densa, épo
 | Regressão (padrão) | `mean_squared_error` (MSE) |
 | Regressão com **outliers** | `mean_absolute_error` (MAE) ou `logcosh` |
 
-## Função de ativação por posição
+### Função de ativação por posição
 
 | Posição | Função recomendada |
 |---|---|
-| Camadas ocultas | **ReLU** |
-| Saída — classificação multiclasse | **Softmax** |
-| Saída — classificação binária | **Sigmoid** |
-| Entradas simétricas em torno de zero | **Tangente hiperbólica** |
+| Camadas ocultas | ReLU |
+| Saída, classificação multiclasse | **Softmax** |
+| Saída, classificação binária | **Sigmoid** |
+| Saída, regressão ou série temporal | Linear (nenhuma) |
+| Entradas simétricas em torno de zero | Tangente hiperbólica |
 
-## Métrica por tipo de problema
+### Métrica por tipo de problema
 
 | Problema | Métricas |
 |---|---|
-| Classificação | Acurácia, Precisão, Recall, F1-Score |
-| Regressão / Série temporal | MSE ↓, MAE ↓, R² → 1 |
+| Classificação | Acurácia, precisão, recall, F1-Score (quanto maiores, melhor) |
+| Regressão ou série temporal | MSE e MAE (quanto menores, melhor) e R² (quanto mais perto de 1, melhor) |
 
 ---
 
-# 📖 Glossário
+## Glossário
 
 | Termo | Definição |
 |---|---|
-| **Peso / sinapse** | Valor da conexão entre dois neurônios; é o que a rede aprende |
-| **Perceptron** | Neurônio da camada de entrada de uma MLP |
-| **Fully connected / Densa** | Camada em que cada neurônio se liga a todos os da camada adjacente |
-| **Função de ativação** | Cálculo interno que dispara o sinal entre neurônios |
-| **Função de perda / custo** | Mede a discrepância entre previsão e valor real |
-| **Otimizador** | Algoritmo que ajusta os pesos para minimizar a perda |
-| **Backpropagation** | Retropropagação do erro da saída para as camadas anteriores |
-| **BPTT** | Backpropagation aplicado ao longo das etapas de tempo (RNT) |
-| **Época** | Uma passagem completa do conjunto de treinamento pela rede |
-| **Batch / lote / amostras** | Quantidade de dados processados antes de atualizar os pesos |
+| **Backpropagation** | Retropropagação do erro, da saída para as camadas anteriores, que calcula o gradiente de cada peso |
+| **BMU (neurônio vencedor)** | Neurônio competitivo mais parecido com o dado de entrada |
+| **BPTT** | Backpropagation aplicada ao longo das etapas de tempo (RNT) |
+| **Canal** | Fatia 2D de um volume: uma cor, na imagem de entrada; uma característica aprendida, nas camadas seguintes |
+| **Cell state (`c`)** | Memória de longo prazo da LSTM |
+| **Convergência** | Ponto em que o treino deixa de trazer melhora significativa |
 | **Convolução** | Aplicação de filtros a regiões da imagem para extrair características |
-| **Pooling** | Redução da dimensionalidade espacial (padrão: MaxPooling 2×2) |
-| **Flatten** | Conversão dos mapas de características em vetor unidimensional |
-| **Stride** | Tamanho do passo da convolução |
-| **Overfitting** | Modelo ajustado demais ao treino; não generaliza |
-| **Underfitting** | Modelo que não captura os padrões relevantes dos dados |
-| **Dropout / L1 / L2** | Técnicas de regularização contra overfitting |
-| **Vanishing / Exploding gradient** | Gradientes que somem ou explodem ao longo do tempo em RNTs |
-| **Convergência** | Ponto em que não há mais melhoria significativa de performance |
-| **SOM / Kohonen** | Mapa auto-organizável = rede neural competitiva |
-| **BMU (neurônio vencedor)** | Neurônio competitivo mais similar ao dado de entrada |
-| **Vizinhança topológica** | Organização em grade dos neurônios competitivos |
+| **Dropout, L1 e L2** | Técnicas de regularização contra o overfitting |
+| **Época** | Uma passagem completa do conjunto de treinamento pela rede |
+| **Filtro** | Um kernel por canal de entrada, mais um viés; gera um mapa de características |
+| **Flatten** | Conversão dos mapas de características em um vetor |
+| **Fully connected (densa)** | Camada em que cada neurônio se liga a todos os da camada vizinha |
+| **Função de ativação** | Transforma a soma ponderada do neurônio na saída dele |
+| **Função de perda (custo)** | Mede a diferença entre a previsão e o valor real |
+| **Gradiente** | Quanto, e em que direção, a perda muda quando um peso muda |
+| **Hidden state (`h`)** | Estado do neurônio recorrente: a saída do instante e a memória de curto prazo |
 | **Janela de previsão** | Quantos valores passados a RNT usa para prever o próximo |
-| **LSTM** | Célula de memória recorrente que resolve o vanishing gradient |
-| **Validação cruzada** | Técnica para calibrar hiperparâmetros e avaliar generalização |
+| **Kernel** | Matriz 2D de pesos que atua sobre um canal |
+| **Lote (*batch*)** | Grupo de amostras processado antes de cada atualização dos pesos |
+| **LSTM** | Célula de memória recorrente que reduz o *vanishing gradient* |
+| **Mapa de características** | Grade 2D produzida por um filtro |
+| **Otimizador** | Algoritmo que ajusta os pesos para diminuir a perda |
+| **Overfitting** | O modelo se ajusta demais ao treino e não generaliza |
+| **Perceptron** | Neurônio que faz a soma ponderada e a ativação (o material usa o nome para a camada de entrada; ver a seção 2.2) |
+| **Peso (sinapse)** | Valor da conexão entre dois neurônios; é o que a rede aprende |
+| **Pooling** | Redução do mapa de características (padrão: MaxPooling 2×2) |
+| **SOM (Kohonen)** | Mapa auto-organizável, o mesmo que rede neural competitiva |
+| **Stride** | Tamanho do passo da janela |
+| **Taxa de aprendizado (η)** | Tamanho do passo na atualização dos pesos |
+| **Underfitting** | O modelo não captura os padrões relevantes dos dados |
+| **Validação cruzada** | Treina e testa em partes alternadas dos dados para estimar melhor o desempenho |
+| **Vanishing e exploding gradient** | Gradientes que somem ou explodem ao voltar no tempo em RNTs |
+| **Viés (*bias*)** | Valor somado à soma ponderada do neurônio, também aprendido |
+| **Vizinhança topológica** | Organização dos neurônios competitivos em grade; vizinhos aprendem juntos |
 
 ---
 
-# ✅ Autoavaliação
+## Autoavaliação
 
-Responda sem consultar o resumo; depois confira.
+Responda sem consultar o resumo e depois confira na seção indicada.
 
 **Conceitos gerais**
-1. Qual a diferença essencial entre um problema de **regressão** e um de **previsão de série temporal**?
-2. Por que a quantidade de elementos, e não a complexidade, justifica o uso de RNAs para reconhecer dígitos manuscritos?
+
+1. Qual a diferença essencial entre um problema de regressão e um de previsão de série temporal? ([seção 1.3](#13-os-quatro-tipos-de-problema))
+2. Por que a quantidade de elementos, e não a complexidade, justifica o uso de RNAs para reconhecer dígitos
+   manuscritos? ([seção 1.4](#14-por-que-usar-rnas-em-vez-de-fazer-manualmente))
 
 **MLP**
-3. Numa imagem 28×28 com 10 classes, quantos neurônios em cada camada? Qual a regra prática para a oculta?
-4. Se a base tem 20 elementos, divisão 70/30, épocas = 7 e amostras = 2 — quantos elementos passam por época e no total?
-5. Por que a softmax fica na camada de saída e não nas ocultas?
+
+3. Numa imagem 28×28 com 10 classes, quantos neurônios há em cada camada? Qual a regra prática para a oculta? ([seção 2.4](#24-como-dimensionar-as-camadas))
+4. A base tem 20 elementos, com divisão 70/30, 7 épocas e lote de 2. Quantos lotes há por época, e quantas atualizações
+   de peso no treino inteiro? ([seção 2.9](#29-épocas-e-lotes))
+5. Por que a softmax fica na camada de saída, e não nas ocultas? ([seção 2.5](#25-funções-de-ativação))
 
 **CNN**
-6. Qual a função de cada uma das quatro camadas: convolução, pooling, flatten e densa?
-7. Por que aumentar o número de filtros nas camadas mais profundas?
-8. Um batch size maior deixa o treino mais rápido — qual o custo disso?
 
-**MLP × CNN**
-9. Por que a CNN tende a superar a MLP no MNIST?
-10. Cite dois parâmetros exclusivos da CNN que não existem na MLP.
+6. Qual a função de cada uma das quatro camadas: convolução, pooling, flatten e densa? ([seção 3.8](#38-as-camadas-de-uma-cnn-juntas))
+7. Por que aumentar o número de filtros nas camadas mais profundas? ([seção 3.12](#312-hierarquia-de-características-o-que-cada-camada-aprende))
+8. Um lote maior deixa o treino mais rápido. Qual o custo disso? ([seção 3.18](#318-épocas-e-tamanho-do-lote-batch-size))
+
+**MLP e CNN**
+
+9. Por que a CNN tende a superar a MLP no MNIST? ([seção 3.1](#31-conceito-e-por-que-não-usar-uma-mlp-para-imagens))
+10. Cite dois parâmetros da CNN que não existem na MLP. ([seção 3.5](#35-padding-stride-e-o-cálculo-das-dimensões))
 
 **RNC**
-11. Por que a RNC **não precisa** de dados rotulados?
-12. No algoritmo de Kohonen, o que acontece com os **vizinhos** do neurônio vencedor — e por que isso importa?
-13. Por que a normalização é obrigatória antes de treinar uma RNC?
+
+11. Por que a RNC não precisa de dados rotulados? ([seção 5.2](#52-princípios-básicos))
+12. No algoritmo de Kohonen, o que acontece com os vizinhos do neurônio vencedor, e por que isso importa? ([seção 5.4](#54-algoritmo-de-kohonen-os-6-passos))
+13. Em que caso é indispensável normalizar os dados antes de treinar uma RNC, e por quê? ([seção 5.2.2](#522-o-espaço-de-dados-onde-os-dados-e-os-neurônios-moram))
 
 **RNT**
-14. O que é a **janela de previsão** e como ela afeta o modelo?
-15. Qual problema o LSTM resolve, e por que ele surge nas RNTs?
-16. Qual a diferença entre BPTT e TBPTT?
-17. Como interpretar MSE, MAE e R² ao avaliar o modelo?
+
+14. O que é a janela de previsão, e como ela afeta o modelo? ([seção 6.7](#67-parâmetros-ajustáveis-do-modelo-código-da-disciplina))
+15. Qual problema a LSTM reduz, e por que ele surge nas RNTs? ([seção 6.6.1](#661-vanishing-e-exploding-gradient-em-detalhe))
+16. Qual a diferença entre BPTT e TBPTT? ([seção 6.5](#65-algoritmos-de-aprendizado))
+17. Como interpretar MSE, MAE e R² ao avaliar o modelo? ([seção 6.8](#68-como-avaliar-o-modelo-console-do-spyder))
 
 **Unidades 7 e 8**
-18. Qual a vantagem de treinar múltiplos modelos dentro de um mesmo código?
-19. Por que a mesma configuração de parâmetros pode falhar ao trocar a base da série temporal?
-20. Qual a vantagem prática de salvar o modelo treinado em disco?
+
+18. Qual a vantagem de treinar vários modelos dentro de um mesmo código? ([seção 7.2](#72-rnc-treinamento-duplo))
+19. Por que a mesma configuração de parâmetros pode falhar ao trocar a base da série temporal? ([seção 7.3](#73-rnt-nova-base))
+20. Qual a vantagem prática de salvar o modelo treinado em disco? ([seção 8.2](#82-rnt-treinar-salvar-e-reutilizar))
 
 ---
 
-# 📚 Referências dos materiais
+## Referências
 
-- **BRAGA, A. P.; CARVALHO, A. C. P. L. F.; LUDERMIR, T. B.** *Redes neurais artificiais: Teoria e aplicações*. Rio de Janeiro, RJ: LTC, 2000. p. 262.
-- **HAYKIN, S.** *Redes neurais: Princípios e prática*. 2. ed. Porto Alegre, RS: Bookman, 2007.
-- **SILVA, F. M. et al.** *Inteligência artificial*. Porto Alegre, RS: SAGAH, 2019.
-- **SILVA, I. N.; SPATTI, D. H.; FLAUZINO, R. A.** *Redes neurais artificiais: Para engenharia e ciências aplicadas*. São Paulo, SP: Artliber, 2010. p. 399.
-- **FACELI, K. et al.** *Inteligência artificial: Uma abordagem de aprendizagem de máquina*. Rio de Janeiro, RJ: LTC, 2011.
+Bibliografia indicada nos PDFs da disciplina:
+
+- BRAGA, A. P.; CARVALHO, A. C. P. L. F.; LUDERMIR, T. B. *Redes neurais artificiais: Teoria e aplicações*. Rio de Janeiro, RJ: LTC, 2000. p. 262.
+- FACELI, K. et al. *Inteligência artificial: Uma abordagem de aprendizagem de máquina*. Rio de Janeiro, RJ: LTC, 2011.
+- HAYKIN, S. *Redes neurais: Princípios e prática*. 2. ed. Porto Alegre, RS: Bookman, 2007.
+- SILVA, F. M. et al. *Inteligência artificial*. Porto Alegre, RS: SAGAH, 2019.
+- SILVA, I. N.; SPATTI, D. H.; FLAUZINO, R. A. *Redes neurais artificiais: Para engenharia e ciências aplicadas*. São Paulo, SP: Artliber, 2010. p. 399.
+
+Citadas nas figuras e nas seções sobre a RNC:
+
+- DESIENO, D. Adding a conscience to competitive learning. *IEEE International Conference on Neural Networks*, 1988.
+- KOHONEN, T. *Self-Organizing Maps*. Springer, 2001.

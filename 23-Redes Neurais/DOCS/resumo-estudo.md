@@ -19,8 +19,38 @@ perguntas do utilizador.
 2. **Sem ⭐ nos títulos novos.** O utilizador vem removendo as estrelas que existiam.
 3. **Todo número é conferido por script antes de entrar.** Sem exceção. Vários achados da sessão
    vieram de medir em vez de supor.
-4. **A numeração das seções muda a cada inserção.** Sempre reconferir com `grep "^## "` antes de
-   citar um número de seção.
+4. **A numeração das seções muda a cada inserção.** Sempre reconferir com `grep "^### "` antes de
+   citar um número de seção. As figuras também citam seções (3.10, 5.2.1 e 5.4.2).
+5. **Níveis de título desde a sessão 6:** um único `#`; unidades em `##`; seções `x.y` e `x.y.z` em
+   `###`; subtítulos em `####`. O `## Índice` lista todos os `##` e `###`: título novo ou alterado
+   exige atualizar o índice.
+6. **Notas sobre erros do PDF** usam o rótulo "Diferença em relação ao material" ou "Atenção ao ler o
+   material". Sem emojis, e negrito só onde o leitor precisa parar.
+
+## Revisão da sessão 6 (2026-12-22, skill `criar-doc`)
+
+Documento inteiro relido e reescrito onde preciso, sem mudar a numeração: introdução, índice com
+links, dois diagramas Mermaid renderizados, glossário em ordem alfabética, autoavaliação com link para
+a seção da resposta, cerca de 520 negritos a menos.
+
+**Erros que estavam no Resumo e foram corrigidos:**
+
+- 2.9: época × lote (14 amostras, lote 2 e 7 épocas dão 49 atualizações).
+- 2.10: sigmoid(0,358) = 0,589 e perda 0,530 (estavam 0,588 e 0,531).
+- 3.9: índices do gradiente (`x_(p+i−1, q+j−1)`). 3.11: 11×11 posições, e não 13×13; quase 29 vezes
+  menos parâmetros, e não dez.
+- 5.2.2: a tabela da maldição da dimensionalidade não era reproduzível. Agora é a mediana de 100
+  sorteios com semente 0, e o código está no texto (contraste de 103,6 em 2D e 0,14 em 784D).
+- 5.4: h(σ = 2, d = 1) = 0,882. 5.5: min-max e z-score estavam misturados.
+- 6.4.1: embaralhar janelas prontas é permitido; o que não se embaralha são os instantes.
+- 6.7: `lote` é o `batch_size` (100 janelas com lote 2 são 50 atualizações por época).
+- 6.7.1: nota de que o script da unidade 6 é só LSTM → Dense, com a densa como saída.
+
+**Rótulos de figuras que ficaram imprecisos** (as imagens não foram alteradas):
+
+- `arquitetura_rnt.png`, painel 3: diz "arquitetura típica da disciplina", mas é uma rede de exemplo.
+- `voronoi_rnc.png`, painel 2: diz "unidade 3× maior"; são os valores que são multiplicados por 3.
+- `celula_lstm.png`: diz que a LSTM "resolve" o *vanishing gradient*; o texto diz "reduz".
 
 ## Estado por unidade
 
@@ -101,7 +131,7 @@ Voronoi com as três mediatrizes calculadas para A = (0,2;0,9), B = (0,6;0,5), C
 das regiões conferidas em malha fina de 6001×6001: **A 24,12%, B 45,00%, C 30,87%**. O efeito da
 unidade de medida: multiplicar um eixo por 3 faz **30,5% do espaço trocar de dono**, enquanto
 multiplicar **todos** os eixos pelo mesmo fator não muda nada (prova: ‖s·x − s·w‖ = s·‖x − w‖).
-Maldição da dimensionalidade medida: o contraste das distâncias cai de 82,7× em 2D para 0,16× em
+Maldição da dimensionalidade medida: o contraste das distâncias cai de 103,6 em 2D para 0,14 em
 784D, com a ressalva de que dados reais vivem numa superfície de dimensão menor.
 
 Fecha respondendo "normalização é obrigatória?": **o algoritmo não exige, a metodologia sim**, porque
@@ -113,8 +143,7 @@ diferentes** entre si.
 A regra `w_j(t+1) = w_j(t) + η(t) · h_jv(t) · [x(t) − w_j(t)]` com o papel de cada termo; o efeito da
 taxa de aprendizado; a função de vizinhança gaussiana com o alerta de que `dist_grade` é medida **na
 grade**, não no espaço dos dados; o passo completo com 3 neurônios; as duas fases do treino
-(ordenação e convergência); por que o peso acaba na média do grupo; esboço de código comentado; e
-tabela de variações (on-line, batch, vizinhança retangular, cosseno, consciência).
+(ordenação e convergência); por que o peso acaba na média do grupo; e tabela de variações (on-line, batch, vizinhança retangular, cosseno, consciência).
 
 Três observações a preservar: nenhum neurônio é empurrado para longe do dado (não há ajuste
 negativo); todos são atualizados a cada dado, mas com forças tão diferentes que só o vencedor e a
@@ -154,8 +183,13 @@ Keras de verdade em vez de confiar nas fórmulas.
 
 | Unidade | O que o PDF traz | O correto |
 |---|---|---|
+| 02 | cada neurônio da camada de entrada é um perceptron com ativação | a camada de entrada só repassa os valores |
+| 02 | o dígito 4 ativa "o quarto neurônio" | é o quinto, de índice 4 |
+| 02 | 7 rodadas de 2 elementos, com os pesos atualizados no fim da época | 7 lotes por época, com uma atualização por lote |
+| 05 | z-score dentro da normalização "entre 0 e 1" | z-score é a padronização, sem limite em 0 e 1 |
 | 08 | `inshape3 = combinacao2.shape[1]` | `combinacao3.shape[1]` (funciona por coincidência, as três têm 2 colunas) |
 | 06 | "RMSdrop" | `RMSprop` |
+| 06 | `lote` é o número de subconjuntos por época | é o tamanho de cada lote (`batch_size`) |
 | 06 | BPTT, TBPTT, RTRL e LSTM como "algoritmos de aprendizado" | os três primeiros são algoritmos; LSTM é arquitetura de célula |
 
 ## Figuras e onde estão
