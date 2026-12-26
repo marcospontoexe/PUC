@@ -52,12 +52,37 @@ a seção da resposta, cerca de 520 negritos a menos.
 - `voronoi_rnc.png`, painel 2: diz "unidade 3× maior"; são os valores que são multiplicados por 3.
 - `celula_lstm.png`: diz que a LSTM "resolve" o *vanishing gradient*; o texto diz "reduz".
 
+## Sessão 7 (2026-12-24): unidades 1 e 2 ilustradas
+
+A pedido do utilizador (lista em `rascunho.md`): 21 figuras, descritas em [figuras.md](figuras.md), e estas explicações
+novas:
+
+- **1.5:** o que quer dizer "Considera a estrutura espacial?", com um teste no MNIST de pixels embaralhados. Refeito depois
+  do checkpoint: o texto dava a entender que a MLP já treinada continuava acertando com os pixels embaralhados. Agora são
+  três situações: treino e teste originais (MLP 92,9%, CNN 96,7%); rede nova com treino e teste embaralhados (92,5% e
+  88,3%); treino original e teste embaralhado (7,7% e 10,4%, nível do chute).
+- **2.6 (refeita em 2026-12-25):** o que são as linhas azul (certo é 1) e laranja (certo é 0) da entropia cruzada
+  binária. As probabilidades da softmax aparecem com três casas (0,659; 0,242; 0,099), iguais às da conta, também na 2.5.
+- **2.7 (refeita em 2026-12-25):** figura `vale_da_perda` e contas para as curvas de mesma perda, para "íngreme na
+  vertical" (direção do mapa, não altura) e para o primeiro passo do SGD.
+- **2.10:** por que o gradiente de um peso depende do que vem depois; por que a derivada da perda é multiplicada pela da
+  ativação; taxa de aprendizado; fórmulas do RMSprop e do Adam; a perda termo a termo; "um gradiente por peso" num lote
+  de 2 frutas; ciclo completo com figura e pseudocódigo novo.
+- **2.11:** como os pesos são ajustados na validação cruzada e no walk-forward (lote a lote em cada treino; a média é das
+  notas, nunca dos pesos).
+
+**Edições do próprio utilizador na 2.10, a preservar:** negrito em forward pass e backpropagation no item 5, "no final de
+um lote tira-se a média das perdas", "(SGD)" sem ressalva e "recomendado quando não é uma série temporal".
+
+A rede da fruta (2 entradas, 2 ocultos, 1 saída) é o exemplo único das seções 2.2 e 2.10. Mudar um peso dela exige rodar
+`scripts-figuras/numeros.py`, refazer as figuras e corrigir o texto.
+
 ## Estado por unidade
 
 | Unidade | Estado |
 |---|---|
-| 01 Introdução | resumo original |
-| 02 MLP | **aprofundada** |
+| 01 Introdução | resumo original + 3 figuras (sessão 7) |
+| 02 MLP | **aprofundada** e ilustrada (17 figuras, sessão 7) |
 | 03 CNN | **aprofundada** (reescrita quase completa) |
 | 04 Comparativo | resumo original + a atividade prática |
 | 05 RNC | **aprofundada** (4 seções novas + 4 figuras) |

@@ -2,12 +2,33 @@
 
 Detalhe do tópico indexado em [../CONTEXTO.md](../CONTEXTO.md).
 
-## ⚠️ Risco de perda
+## ⚠️ Scripts das oito figuras antigas: perdidos
 
-**Todos os scripts geradores vivem no scratchpad da sessão** (`AppData\Local\Temp\claude\...`), que
-é volátil e não persiste entre sessões. Este ficheiro guarda os parâmetros e decisões de cada figura
-para que possam ser refeitas, mas mover os scripts para o repositório seria mais seguro. **Decisão
-pendente do utilizador.**
+Eles viviam no scratchpad de outra sessão, que é volátil. Em 2026-12-24 foram procurados pelo nome na pasta temporária,
+no repositório e em `C:\RN`, e não apareceram. As imagens continuam na raiz do projeto. Este ficheiro guarda os
+parâmetros e as decisões de cada uma, para que o script possa ser reescrito se for preciso alterá-las. O
+`valida_paleta.py`, citado adiante, também se perdeu.
+
+## As 21 figuras das unidades 1 e 2 (sessão 7, 2026-12-24)
+
+Ficam em [../figuras/](../figuras/). Os scripts estão em [scripts-figuras/](scripts-figuras/): cada função gera um PNG,
+e o nome da função pode ser passado como argumento (`python passo.py neuronio`). A saída vai para `figuras/`, ou para a
+pasta da variável `DESTINO_FIGURAS`.
+
+| Script | Função → arquivo (seção do Resumo) |
+|---|---|
+| `esquemas.py` | `rede_exemplo` → `rede_mlp_exemplo` (1.1); `ciclo` → `ciclo_treinamento` (1.2); `espacial` → `estrutura_espacial` (1.5); `ida_volta` → `mlp_ida_e_volta` (2.2); `ligacoes` → `totalmente_conectada` (2.3); `epocas` → `epocas_e_lotes` (2.9) |
+| `graficos.py` | `ativacao` → `funcoes_ativacao` (2.5); `perdas` → `funcoes_perda` (2.6); `vale` → `vale_da_perda`, `otimizadores` (2.7); `derivada` → `derivada_ativacao`, `taxa` → `taxa_aprendizado`, `adam` → `adam_rmsprop` (2.10); `regularizacao` → `regularizacao_l1_l2` (2.11) |
+| `passo.py` | `neuronio`, `cadeia` → `cadeia_gradiente`, `perda` → `perda_amostra`, `por_peso` → `gradiente_por_peso`, `ciclo_completo` (2.10); `cruzada` → `validacao_cruzada`, `walk` → `walk_forward` (2.11) |
+
+- `numeros.py` calcula todos os valores e grava `numeros.json`; `espacial.py` treina MLP e CNN no MNIST normal e no
+  embaralhado, testa cada rede nos dois tipos de imagem e grava `espacial.json` (uns 80 s). As figuras leem os JSON, então dá para mexer no desenho sem treinar de novo.
+- `estilo.py` tem as cores e os elementos comuns: azul = dados indo; laranja = erro e gradiente; verde = pesos ajustados
+  ou resultado.
+- Os 9 gradientes foram conferidos no TensorFlow (diferença de 5,6e-17) e os passos dos otimizadores, no Keras (até
+  0,001).
+- O texto do Resumo cita os mesmos números das figuras. Se um JSON mudar, o texto precisa mudar junto.
+- Em `otimizadores`, as taxas foram escolhidas à mão para o caminho ficar visível. O texto avisa que não é um ranking.
 
 ## As oito figuras
 

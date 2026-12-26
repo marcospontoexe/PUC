@@ -79,14 +79,14 @@ Ambos mantiveram 10/10 no conjunto 1.
 
 ## Relatório entregue
 
-`atividade_1/Atividade_Somativa_1_Respondida.docx`, montado a partir do template via `python-docx`,
+`atividade_1/Relatório final.docx` (e `.pdf`). A versão gerada na época chamava-se
+`Atividade_Somativa_1_Respondida.docx` e já não está na pasta. Foi montada a partir do template via `python-docx`,
 com tabelas de parâmetros, previsões e loss/métrica para MLP e CNN nas Partes 1 e 2, a análise da
 Parte 3 (as duas perguntas da orientação) e a seção "Experimento complementar — Data Augmentation"
 com 3 tabelas e 5 parágrafos.
 
 ## Pendências
 
-- **"Nome Completo:" na capa não foi preenchido.** Não há nome real disponível, e o e-mail do
-  utilizador não é um nome verificável. Nunca inferir.
+- Nome na capa: resolvido. O utilizador já o preencheu (conferido em 2026-12-24).
 - Os gráficos de treino (`plt.show()` dos 4 scripts) não foram salvos em arquivo, porque a execução
   automatizada usou backend `Agg`. Para tê-los: rodar no Spyder ou pedir para gerá-los.

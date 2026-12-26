@@ -139,6 +139,15 @@ necessidade de resolver problemas complexos demais para tratar à mão. Os eleme
 | **Camada de saída** | Produz o resultado (classe, valor previsto...) |
 | **Pesos (sinapses)** | Conexões entre neurônios. São os números que a rede ajusta quando aprende |
 
+A figura mostra esses elementos numa rede MLP (a rede multicamadas, assunto da unidade 2) com uma camada
+oculta. Três medidas de uma fruta entram pela esquerda, quatro neurônios ocultos fazem as contas, e cada
+neurônio da saída responde por uma classe: maçã ou laranja.
+
+![Rede MLP com uma camada oculta](figuras/rede_mlp_exemplo.png)
+
+Cada linha é um peso. São 3 × 4 = 12 entre a entrada e a camada oculta e 4 × 2 = 8 entre ela e a saída, o que
+dá 20 pesos. Uma rede com mais camadas ocultas segue o mesmo desenho, com mais colunas no meio.
+
 ### 1.2 Como acontece o treinamento
 
 1. Os dados entram pela camada de entrada.
@@ -147,6 +156,15 @@ necessidade de resolver problemas complexos demais para tratar à mão. Os eleme
 4. A função de perda mede o erro entre previsão e valor real.
 5. Os pesos são ajustados para reduzir esse erro.
 6. Repete-se até o erro ser minimizado.
+
+Na figura, os números são os passos dessa lista. As setas azuis levam os dados até a previsão. As laranja
+levam o erro até os pesos, que são corrigidos antes da próxima volta.
+
+![O ciclo de treinamento e a queda do erro](figuras/ciclo_treinamento.png)
+
+O gráfico da direita vem de um treino feito para este resumo: uma rede pequena, com 9 números para ajustar, e
+200 frutas simuladas. Cada época é uma passagem por todas as frutas. O erro começa em 0,68, cai depressa até
+0,29 na época 20 e quase não muda dali até o fim, em 0,28.
 
 > Nem sempre dá para chegar ao erro mínimo. O treino segue até obter um modelo satisfatório para o
 > problema, mesmo que ele ainda erre de vez em quando.
@@ -184,6 +202,42 @@ necessidade de resolver problemas complexos demais para tratar à mão. Os eleme
 
 No aprendizado supervisionado, cada dado de treino vem com a resposta certa (o rótulo). No não
 supervisionado não há rótulo, e a rede organiza os dados pelas semelhanças entre eles.
+
+A coluna "Considera a estrutura espacial?" diz se a rede usa a posição dos dados, ou seja, se ela sabe quais
+deles são vizinhos. Isso importa em imagens: um pixel escuro sozinho não diz nada, mas vários em sequência
+formam o traço de um número.
+
+- **MLP: não.** A imagem entra como uma lista de números, e a rede não sabe quais deles eram vizinhos.
+- **CNN: sim.** Ela examina blocos de pixels vizinhos, com a convolução e o pooling (unidade 3).
+- **RNC e RNT: não se aplica.** A grade da RNC organiza os neurônios, e não as posições dentro do dado. Na RNT,
+  o que conta é a ordem no tempo: qual valor veio antes de qual.
+
+Um teste mostra a diferença. No MNIST, uma base pública de dígitos manuscritos, todos os pixels foram trocados
+de lugar, com a mesma troca em todas as imagens. Os valores continuam lá; só a vizinhança se perde. O acerto foi
+medido em três situações. Elas mudam as imagens do treino, com que a rede aprende, e as do teste, que ela nunca
+viu:
+
+![Acerto da MLP e da CNN com pixels originais e embaralhados](figuras/estrutura_espacial.png)
+
+1. **Treino e teste com a imagem original.** É o ponto de partida: a MLP acerta 92,9%, e a CNN, 96,7%.
+2. **Treino e teste com a imagem embaralhada.** Aqui a rede é outra: começa com pesos sorteados e aprende do
+   zero, já vendo as imagens embaralhadas. A MLP acerta 92,5%, quase o mesmo da situação 1, porque nunca usou a
+   vizinhança. A CNN cai para 88,3%: os blocos que ela examina passaram a juntar pixels sem relação entre si.
+3. **Treino com a original, teste com a embaralhada.** São as redes treinadas da situação 1, sem novo treino. As duas
+   deixam de reconhecer os dígitos: a MLP acerta 7,7%, e a CNN, 10,4%. É o nível de quem chuta um dos 10
+   dígitos (1 ÷ 10 = 10%).
+
+A MLP da situação 3 falha porque cada peso que sai da entrada está preso a uma posição da lista de pixels. No
+treino, ele se ajusta ao que costuma aparecer naquela posição. Se os pixels trocam de lugar depois, chega ali o
+valor de outro ponto da imagem, e o peso aprendido não serve mais. Na situação 2 isso não acontece: como a troca
+é sempre a mesma, cada posição recebe o mesmo ponto da imagem no treino e no teste.
+
+Portanto, não considerar a estrutura espacial quer dizer que a MLP não aproveita a vizinhança para aprender. Não
+quer dizer que, depois de treinada, ela continue acertando se os pixels mudarem de lugar.
+
+Fonte: treinos feitos para este resumo. Cada valor é a média de 3 treinos com 10.000 imagens e 4 épocas, medida
+nas 10.000 imagens de teste. A MLP tem uma camada oculta de 64 neurônios; a CNN, duas convoluções (16 e 32
+filtros).
 
 A LSTM (*Long Short-Term Memory*) é uma variante da RNT que mantém uma memória interna para aprender
 dependências de longo prazo. É ela que aparece nos exercícios da disciplina.
@@ -237,6 +291,15 @@ pelos pesos, soma tudo e passa o resultado por uma função de ativação, que g
 rede compara a previsão com a resposta certa e ajusta os pesos pela retropropagação do erro
 (*backpropagation*), detalhada na seção 2.10.
 
+A figura traz uma rede pequena que responde se uma fruta é maçã (1) ou não (0). Ela volta na seção 2.10, com
+todas as contas. Dentro dos círculos, Σ é a soma ponderada e f é a função de ativação.
+
+![Os dados vão até a previsão e o erro volta até os pesos](figuras/mlp_ida_e_volta.png)
+
+Na ida, a massa e a cor da fruta, já convertidas para a faixa de 0 a 1, atravessam a rede e viram a previsão
+0,59, ou seja, 59% de chance de ser maçã. O certo era 1. Na volta, essa diferença percorre o caminho contrário
+e diz quanto corrigir em cada peso.
+
 > **Diferença em relação ao material:** o PDF chama de perceptron cada neurônio da camada de entrada e
 > diz que ele aplica uma função de ativação. No uso comum, o perceptron é o neurônio que faz a soma
 > ponderada e a ativação, ou seja, o das camadas ocultas e de saída. A camada de entrada só repassa os
@@ -246,6 +309,13 @@ rede compara a previsão com a resposta certa e ajusta os pesos pela retropropag
 
 Cada neurônio de uma camada está ligado a todos os neurônios das camadas vizinhas, a anterior e a
 seguinte. Os cálculos passam de camada em camada até chegar à saída.
+
+![Ligação com todos os neurônios e ligação local](figuras/totalmente_conectada.png)
+
+À esquerda, o neurônio azul recebe um valor de cada um dos 4 da entrada e envia o dele para os 3 da saída. Os
+outros neurônios fazem o mesmo, por isso a quantidade de pesos cresce depressa: 4 × 5 + 5 × 3 = 35 pesos nesta
+rede pequena, mais 8 vieses (o viés é um número próprio de cada neurônio, somado à conta dele). À direita, para
+comparar, está a ligação local da CNN, em que cada neurônio recebe só um trecho da camada anterior.
 
 ### 2.4 Como dimensionar as camadas
 
@@ -281,6 +351,20 @@ São as funções que transformam a soma ponderada de cada neurônio na saída d
 | **Tangente hiperbólica** (tanh) | `(e^x - e^(-x)) / (e^x + e^(-x))`: leva qualquer valor para entre -1 e 1 | Entradas simétricas em torno de zero |
 | **Softmax** | Transforma os valores da camada em probabilidades, uma por neurônio, que somam 1 | Camada de saída em classificação multiclasse |
 
+Nos gráficos, o eixo horizontal é a soma ponderada `z` que o neurônio calculou, e a altura da curva é a saída
+dele.
+
+![ReLU, sigmoid, tangente hiperbólica e softmax](figuras/funcoes_ativacao.png)
+
+A sigmoid e a tanh ficam quase planas nas pontas: a partir de certo valor, aumentar `z` já não muda a saída.
+Isso pesa no treino, como mostra a seção 2.10. A softmax não tem uma curva só, porque a saída de cada neurônio
+depende dos outros da camada. No exemplo, os valores 2,0, 1,0 e 0,1 viram 65,9%, 24,2% e 9,9%. A conta do
+primeiro é:
+
+```
+e^2,0 ÷ (e^2,0 + e^1,0 + e^0,1) = 7,389 ÷ (7,389 + 2,718 + 1,105) = 0,659
+```
+
 ### 2.6 Funções de perda (função custo)
 
 Medem a diferença entre as previsões e os dados reais, e assim mostram se a rede está aprendendo.
@@ -292,10 +376,30 @@ Medem a diferença entre as previsões e os dados reais, e assim mostram se a re
 | **Entropia cruzada binária** | Classificação com apenas 2 classes |
 | **Erro absoluto médio (MAE)** | Regressão (média das diferenças absolutas) |
 
+Todas dão uma nota ao erro, e quanto maior a nota, pior a previsão. O que muda é o peso que cada uma dá aos
+erros grandes. Na figura, `ln` é o logaritmo natural e `ŷ` é a previsão da rede.
+
+![Quanto cada função de perda castiga o erro](figuras/funcoes_perda.png)
+
+- **MSE e MAE:** um erro de 3 custa 3 no MAE e 3² = 9 no MSE. Por elevar ao quadrado, o MSE castiga muito mais
+  os erros grandes.
+- **Entropia cruzada binária:** a resposta certa só pode ser 1 ou 0 (é maçã ou não é), e `ŷ` é a chance que a rede
+  dá ao 1. Cada linha da figura vale para uma das duas respostas:
+  - **Linha azul:** a resposta certa é 1. A perda é −ln(ŷ) e cai conforme `ŷ` se aproxima de 1.
+  - **Linha laranja:** a resposta certa é 0. A perda é −ln(1 − ŷ) e cai conforme `ŷ` se aproxima de 0.
+
+  Com `ŷ` = 0,9, a rede aposta alto no 1. Se a resposta certa é 1, a perda é −ln(0,9) = 0,11. Se é 0, a mesma
+  aposta custa −ln(1 − 0,9) = 2,30. As linhas se cruzam em `ŷ` = 0,5, quando a rede está em dúvida, e ali a perda é
+  0,69 nos dois casos.
+- **Entropia cruzada:** só conta a probabilidade dada à classe certa. Os valores da figura são os da softmax da seção
+  2.5: 0,659 (65,9%) para a classe A, 0,242 (24,2%) para a B e 0,099 (9,9%) para a C. Se a certa é a A, a perda é
+  −ln(0,659) = 0,42. Se fosse a C, seria −ln(0,099) = 2,31.
+
 ### 2.7 Otimizadores
 
 Ajustam os pesos dos neurônios durante o treinamento. Todos partem do gradiente, a medida de quanto a
-perda muda quando um peso muda (seção 2.10).
+perda muda quando um peso muda, e usam uma taxa de aprendizado, o número que regula o tamanho de cada ajuste.
+A seção 2.10 explica os dois.
 
 | Otimizador | Característica |
 |---|---|
@@ -305,6 +409,74 @@ perda muda quando um peso muda (seção 2.10).
 | **Adagrad** | Adapta a taxa de aprendizado para cada parâmetro individualmente; bom quando os pesos têm escalas muito diferentes |
 
 > A convergência é o ponto em que o treino deixa de trazer melhora significativa.
+
+Para comparar o caminho de cada um, imagine uma rede com só dois pesos. Cada combinação de valores dos dois dá uma
+perda, assim como cada ponto de um terreno tem uma altitude. Treinar é andar por esse terreno até o ponto mais
+baixo. No exemplo, o terreno é um vale, e a altura dele sai desta fórmula:
+
+```
+perda = (peso 1² + 15 × peso 2²) ÷ 2
+```
+
+![O vale da perda em três dimensões, visto de cima e em corte](figuras/vale_da_perda.png)
+
+**O que são as curvas do mapa.** São como as curvas de nível de um mapa de relevo: todos os pontos de uma curva têm a
+mesma perda. O número sobre a linha é essa perda (a menor curva, sem número, é a de 0,3). Os pontos P e Q servem de
+prova:
+
+| Ponto | Peso 1 | Peso 2 | Perda |
+|---|---|---|---|
+| P | −4 | 0 | ((−4)² + 15 × 0²) ÷ 2 = 16 ÷ 2 = 8 |
+| Q | −1 | 1 | ((−1)² + 15 × 1²) ÷ 2 = 16 ÷ 2 = 8 |
+
+Os pesos são bem diferentes, mas a perda é igual, então P e Q estão na mesma curva, a escura. Andar em cima de uma
+curva não melhora a rede. Para a perda cair, é preciso passar para uma curva mais de dentro, até chegar à estrela.
+
+**O que quer dizer íngreme na vertical e quase plano na horizontal.** Vertical e horizontal são as direções do mapa
+visto de cima, e não a altura do vale. Andar na vertical é mudar o peso 2; na horizontal, é mudar o peso 1. Compare
+um passo de tamanho 1 em cada direção, saindo do fundo, onde a perda é 0:
+
+| Direção no mapa | O que muda | Perda depois do passo |
+|---|---|---|
+| Horizontal (seta azul) | peso 1, de 0 para 1 | 1² ÷ 2 = 0,5 |
+| Vertical (seta laranja) | peso 2, de 0 para 1 | 15 × 1² ÷ 2 = 7,5 |
+
+O passo é igual, mas na vertical a perda sobe 15 vezes mais (7,5 ÷ 0,5). Uma direção é ladeira forte; a outra, chão
+quase plano. No mapa, o sinal disso é o espaço entre as curvas: onde estão apertadas, a perda muda depressa; onde
+estão afastadas, muda devagar.
+
+**Onde entra o gradiente.** Ele é a inclinação do terreno no ponto em que a rede está, com um valor para cada peso. O
+tamanho diz quão íngreme é aquela direção. O sinal diz o que acontece ao aumentar o peso: positivo, a perda sobe;
+negativo, ela cai. Neste vale, a derivada da fórmula dá um gradiente igual ao próprio peso 1 na horizontal e a
+15 × peso 2 na vertical.
+
+Veja o primeiro passo do SGD, com início em (−4; 1,5) e taxa 0,12. A regra é
+`peso novo = peso − taxa × gradiente`:
+
+| | Peso 1 (horizontal) | Peso 2 (vertical) |
+|---|---|---|
+| Valor no início | −4 | 1,5 |
+| Gradiente | −4 | 15 × 1,5 = 22,5 |
+| Valor depois do passo | −4 − 0,12 × (−4) = −3,52 | 1,5 − 0,12 × 22,5 = −1,2 |
+
+O fundo está em (0; 0). O peso 2, na direção íngreme, recebeu um gradiente tão grande que passou do zero e parou do
+outro lado do vale. O peso 1, que tinha mais caminho pela frente, andou só 0,48. No passo seguinte, o gradiente do
+peso 2 fica negativo (15 × −1,2 = −18) e o leva de volta para 0,96. É o vaivém do primeiro painel da próxima figura.
+
+Nela, o ponto laranja é o início, cada ponto azul é um passo, e a estrela é o fundo do mesmo vale:
+
+![Caminho do SGD, Adagrad, RMSprop e Adam até a menor perda](figuras/otimizadores.png)
+
+- **SGD:** o gradiente é muito maior na direção íngreme, então ele vai e volta na vertical e avança pouco na
+  horizontal.
+- **Adagrad:** divide o passo pelo acumulado dos gradientes desde o início, e os passos vão encolhendo.
+- **RMSprop:** faz uma divisão parecida, mas só com os gradientes recentes. Os passos ficam de tamanho parecido
+  nas duas direções.
+- **Adam:** junta a isso uma espécie de embalo. Por isso passa do fundo do vale e depois volta.
+
+Fonte: simulação feita para este resumo, com a fórmula de perda acima, início em (−4; 1,5) e 30 passos. As taxas,
+escritas nos painéis, foram escolhidas à mão para o caminho ficar visível. A figura não é um ranking: com outras
+taxas, a ordem de chegada muda.
 
 ### 2.8 Métricas de desempenho
 
@@ -334,6 +506,11 @@ Configuração: épocas = 7, lote = 2
 Cada época:   14 elementos ÷ 2 por lote = 7 lotes
 Treino todo:  7 épocas × 7 lotes = 49 lotes, e cada elemento é visto 7 vezes
 ```
+
+A figura desenha a mesma conta. Os pesos são ajustados no fim de cada lote, e o lote seguinte já começa com os
+pesos novos. Os 6 elementos de teste ficam de fora dos ajustes.
+
+![Divisão da base, lotes de uma época e total de atualizações](figuras/epocas_e_lotes.png)
 
 > **Diferença em relação ao material:** o PDF da unidade 2 lê esse exemplo como 7 rodadas de 2 elementos,
 > que somariam os 14, com os pesos atualizados no fim de cada época. O Keras não funciona assim, e o
@@ -380,13 +557,83 @@ perda_do_lote = média( L(y_i, ŷ_i) )
 este peso um pouquinho, a perda sobe ou desce, e quanto? A resposta é o gradiente (`∂perda/∂peso`).
 
 A rede é uma cadeia de camadas, então o gradiente de um peso do início depende de tudo o que vem depois
-dele. A backpropagation resolve isso com a regra da cadeia do cálculo, de trás para frente:
+dele. O motivo é que o peso não mexe na perda diretamente. Na rede da fruta (seção 2.2), veja o caminho do peso
+`w`, que liga a entrada `x1` ao primeiro neurônio oculto, o `h1`:
+
+```
+w muda → a soma z1 do neurônio oculto muda → a saída a1 dele muda
+       → a soma z do neurônio de saída muda → a previsão ŷ muda → a perda muda
+```
+
+Parece uma fila de dominós. O peso empurra só a primeira peça, e o que chega à última depende de quanto cada
+peça empurra a seguinte. Se uma peça do meio quase não se mexe, o peso quase não altera a perda, por maior que
+seja o empurrão inicial. Para saber o efeito de `w`, portanto, é preciso conhecer todos os elos depois dele.
+
+A regra da cadeia do cálculo transforma isso em conta: mede quanto cada elo repassa ao seguinte e multiplica
+tudo.
+
+![A cadeia que liga um peso do início à perda](figuras/cadeia_gradiente.png)
+
+Cada elo é uma derivada, isto é, quanto um valor muda quando o anterior muda um pouquinho. Os valores são os da
+fruta com `x1` = 0,8 e resposta certa 1. As contas de onde eles saem estão logo adiante, em
+[Uma amostra atravessando a rede, com números](#uma-amostra-atravessando-a-rede-com-números).
+
+| Elo | O que ele responde | Conta | Valor |
+|---|---|---|---|
+| de `w` para `z1` | quanto a soma muda com o peso | é a própria entrada `x1` | 0,8 |
+| de `z1` para `a1` | quanto a ReLU deixa passar | 1 se `z1` é positivo, 0 se é negativo | 1 |
+| de `a1` para `z` | quanto a saída ouve esse neurônio | é o peso que liga os dois | 0,7 |
+| de `z` para `ŷ` | quanto a sigmoid deixa passar | ŷ × (1 − ŷ) = 0,5886 × 0,4114 | 0,242 |
+| de `ŷ` para a perda | quanto a perda muda com a previsão | a perda é −ln(ŷ), e a derivada dela é −1 ÷ ŷ = −1 ÷ 0,5886 | −1,699 |
+
+```
+gradiente de w = −1,699 × 0,242 × 0,7 × 1 × 0,8 = −0,230
+```
+
+O sinal negativo diz que aumentar `w` faz a perda cair. Dá para conferir refazendo a conta da rede com `w` = 0,51
+em vez de 0,50: a perda vai de 0,5301 para 0,5278. A queda, de 0,0023, é o aumento de 0,01 vezes 0,230.
+
+Os dois últimos elos da tabela aparecem no gradiente de todos os pesos da rede. Por isso a conta vai de trás para
+frente: o que foi calculado na saída é aproveitado nas camadas anteriores, sem refazer nada. A ordem é esta:
 
 ```
 1. Calcula o erro na camada de saída (a derivada da perda, ponderada pela derivada da ativação)
 2. Propaga esse erro para a camada anterior, multiplicando pelos pesos que ligam as duas
+   e pela derivada da ativação dessa camada
 3. Repete até a primeira camada que tem pesos
 ```
+
+**Por que a derivada da perda é ponderada pela derivada da ativação.** Ponderada, aqui, quer dizer multiplicada.
+São os dois últimos elos da cadeia, e cada um responde a uma pergunta:
+
+- A derivada da perda (−1,699) diz quanto a perda muda quando a previsão `ŷ` muda.
+- A derivada da ativação (0,242) diz quanto a previsão `ŷ` muda quando a soma `z` muda.
+
+O treino não consegue mexer em `ŷ` diretamente. Ele mexe nos pesos, os pesos mudam `z`, e essa mudança ainda
+precisa atravessar a sigmoid para chegar à previsão. O erro foi medido depois da sigmoid, e o ajuste é feito antes
+dela. A derivada da ativação faz a conversão entre os dois lados.
+
+![A sensibilidade da sigmoid no meio e na ponta da curva](figuras/derivada_ativacao.png)
+
+À esquerda, `z` sobe 1 em dois lugares da curva. No meio, a previsão sobe 0,21; na ponta, onde a sigmoid já está
+quase plana, sobe só 0,01. O gráfico da direita mostra a derivada, que mede essa sensibilidade em cada ponto: 0,242
+em `z` = 0,358 e 0,018 em `z` = 4. Sem a multiplicação, a rede trataria os dois casos como se fossem iguais.
+
+No exemplo, −1,699 × 0,242 = −0,411. Esse é o erro da camada de saída, e ele é igual a `ŷ − y` = 0,589 − 1. A conta
+fica simples assim porque a sigmoid está junto da entropia cruzada binária: −1/ŷ × ŷ·(1 − ŷ) = ŷ − 1.
+
+Com o erro da saída pronto, os outros passos são multiplicações. O gradiente de um peso é o erro do neurônio em que ele
+chega vezes o valor que entrou por ele:
+
+```
+peso de h1 para a saída:  −0,411 × 0,44     = −0,181
+erro que chega ao h1:     −0,411 × 0,7 × 1  = −0,288
+peso w, de x1 para h1:    −0,288 × 0,8      = −0,230   (o mesmo valor da cadeia)
+```
+
+Usar a sigmoid com a entropia cruzada tem uma vantagem. Se a rede erra com convicção (`z` = −4 e resposta certa 1), o
+erro da camada de saída é −0,982, uma correção forte. Com o MSE no lugar da entropia cruzada, seria −0,035: a sigmoid
+está quase plana naquele ponto, e a rede quase não aprenderia com um erro enorme.
 
 No final, cada peso tem o seu gradiente: um número que diz em que direção, e com que força, aquele peso
 contribuiu para o erro do lote.
@@ -403,9 +650,62 @@ peso_novo = peso_antigo − taxa_de_aprendizado × gradiente
 - A taxa de aprendizado controla o tamanho do passo. Grande demais, o treino oscila sem convergir;
   pequena demais, fica lento.
 
+Com taxa 0,1 e um lote só com aquela fruta, o peso `w` passaria de 0,5 para 0,5 − 0,1 × (−0,230) = 0,523.
+
+A figura mostra o efeito da taxa, representada pela letra grega η (eta). A curva é a perda para cada valor de um
+único peso, e o melhor valor é 2. Os quatro treinos partem do mesmo ponto laranja, com o peso em −2.
+
+![Quatro taxas de aprendizado na mesma curva de perda](figuras/taxa_aprendizado.png)
+
+| Taxa η | Peso depois do 1º passo | Perda depois de 6 passos (começa em 16) | O que acontece |
+|---|---|---|---|
+| 0,02 | −2 + 0,02 × 8 = −1,84 | 9,80 | anda no sentido certo, mas devagar |
+| 0,30 | −2 + 0,30 × 8 = 0,4 | menos de 0,001 | chega ao fundo |
+| 0,95 | −2 + 0,95 × 8 = 5,6 | 4,52 | passa do ponto e volta, e demora a se acertar |
+| 1,05 | −2 + 1,05 × 8 = 6,4 | 50,2 | cada pulo cai mais longe, e a perda cresce |
+
+Fonte: cálculo próprio, com perda = (w − 2)² e gradiente = 2·(w − 2), que vale −8 no ponto de partida. A taxa boa
+depende da curva, então 0,30 não é uma recomendação. No Keras, o padrão é 0,01 no SGD e 0,001 no Adam e no
+RMSprop.
+
 Otimizadores como Adam e RMSprop partem da mesma ideia, mas ajustam o tamanho do passo de cada peso com
 base no histórico dos gradientes. Em geral convergem mais rápido e dependem menos de uma taxa de
 aprendizado escolhida a dedo.
+
+O problema que eles atacam é usar a mesma taxa para todos os pesos. No SGD, um peso de gradiente grande dá saltos
+enormes, e um de gradiente pequeno quase não sai do lugar. Cada um corrige isso à sua maneira:
+
+- **RMSprop:** guarda, para cada peso, uma média recente dos gradientes ao quadrado (`v`) e divide o gradiente pela
+  raiz dela. É como medir o gradiente em relação ao tamanho que ele costuma ter.
+- **Adam:** faz essa mesma divisão e ainda troca o gradiente do momento pela média dos gradientes recentes (`m`). Se
+  eles apontam ora para um lado, ora para o outro, a média quase se anula. Se insistem no mesmo lado, ela se mantém.
+
+```
+RMSprop:  v = 0,9 × v + 0,1 × gradiente²
+          peso_novo = peso_antigo − taxa × gradiente ÷ √v
+
+Adam:     m = 0,9 × m + 0,1 × gradiente
+          v = 0,999 × v + 0,001 × gradiente²
+          peso_novo = peso_antigo − taxa × m ÷ √v
+```
+
+Os valores 0,9 e 0,999 são os padrões do Keras. No Adam, `m` e `v` ainda passam por uma correção, porque as duas
+médias começam em zero e sairiam pequenas demais nos primeiros passos.
+
+![Tamanho do passo de dois pesos com SGD, RMSprop e Adam](figuras/adam_rmsprop.png)
+
+A figura acompanha dois pesos por 20 atualizações. O peso A recebe um gradiente grande que troca de sinal (4, −3,6,
+4, −3,6...), e o peso B, um gradiente pequeno e constante (0,04). A altura da barra é o passo dividido pela taxa.
+
+- **SGD:** o passo é o próprio gradiente. O de A é até 100 vezes maior que o de B (4 ÷ 0,04), e a barra de B nem
+  aparece.
+- **RMSprop:** os dois pesos terminam com passos de tamanho próximo de 1. B passa a andar de verdade, e A
+  continua indo e voltando, agora com pulos menores. As primeiras barras são mais altas porque `v` começa em zero e
+  ele não tem a correção do Adam.
+- **Adam:** as idas e vindas de A quase se cancelam, e B dá um passo de tamanho 1 em todas as atualizações.
+
+Fonte: simulação feita para este resumo com as fórmulas acima. Os passos foram comparados com os dos otimizadores do
+Keras, e a diferença não passou de 0,001.
 
 #### Uma amostra atravessando a rede, com números
 
@@ -423,6 +723,12 @@ a = função_de_ativação(z)                  ← decide o quanto o neurônio d
 
 O valor `a` vira uma das entradas de todos os neurônios da camada seguinte, e o processo se repete até a
 saída.
+
+![Os dois neurônios ocultos por dentro](figuras/neuronio.png)
+
+A figura abre os dois neurônios ocultos da rede da fruta. Eles recebem as mesmas entradas, mas cada um tem os
+próprios pesos e o próprio viés, então reagem de forma diferente: o `h1` dispara com 0,44 e o `h2` fica em 0. O item
+3 refaz essas contas por escrito.
 
 **3. A conta completa.** A rede do exemplo tem 2 entradas, 2 neurônios ocultos e 1 saída, e decide se uma
 fruta é maçã (1) ou não (0). Os atributos já normalizados são a massa, `x1 = 0,8`, e a intensidade da cor,
@@ -451,25 +757,93 @@ Saída:
 A rede estima 58,9% de chance de ser maçã. O neurônio `h2` ficou em 0 para esta amostra, e isso é normal:
 é assim que a ReLU introduz a não linearidade.
 
-**4. A perda dessa amostra.** Se o rótulo verdadeiro é `y = 1`, a entropia cruzada binária (seção 2.6) dá:
+**4. A perda dessa amostra.** A rede respondeu 58,9% de chance de ser maçã. A perda dá uma nota a essa resposta,
+comparando-a com o rótulo verdadeiro, `y`. Como só há duas respostas possíveis, maçã (1) ou não (0), a função usada é
+a entropia cruzada binária (seção 2.6):
 
 ```
-L = −[y·ln(ŷ) + (1−y)·ln(1−ŷ)] = −ln(0,589) ≈ 0,530
+L = −[ y·ln(ŷ) + (1−y)·ln(1−ŷ) ]
 ```
 
-Quanto mais perto de 1 estivesse `ŷ`, menor seria a perda.
+A fórmula tem dois termos, mas só um conta em cada amostra. O rótulo funciona como uma chave que liga um e desliga o
+outro:
 
-**5. O que ainda não aconteceu.** Nenhum peso mudou até aqui, porque o forward pass só produz a previsão
-e a perda. A backpropagation também não roda amostra por amostra: todas as amostras do lote passam pela
-rede (em paralelo, com multiplicação de matrizes, que é o que a GPU acelera), tira-se a média das perdas e
-só então ela roda, uma vez. Sai daí um gradiente por peso e uma atualização por lote.
+- Se a fruta é maçã (`y = 1`), o segundo termo é multiplicado por 0 e some. Sobra L = −ln(ŷ).
+- Se não é maçã (`y = 0`), quem some é o primeiro. Sobra L = −ln(1 − ŷ).
+
+Esta fruta é maçã. Com a previsão em quatro casas (0,5886), para não perder precisão, a conta fica assim:
+
+```
+L = −[ 1 × ln(0,5886) + 0 × ln(0,4114) ] = −[ −0,530 + 0 ] = 0,530
+```
+
+![A perda da amostra na curva e na fórmula](figuras/perda_amostra.png)
+
+O logaritmo de um número entre 0 e 1 é negativo, e o sinal de menos na frente deixa a perda positiva. O logaritmo foi
+escolhido pelo formato da curva: a perda é zero quando a rede dá 100% de chance à resposta certa e sobe cada vez mais
+depressa conforme essa chance se aproxima de zero. Com a resposta certa igual a 1:
+
+| Previsão ŷ | Perda −ln(ŷ) | Como ler |
+|---|---|---|
+| 0,99 | 0,010 | acertou com convicção |
+| 0,90 | 0,105 | acertou com folga |
+| 0,589 (a nossa) | 0,530 | acertou, mas com pouca certeza |
+| 0,50 | 0,693 | ficou em dúvida |
+| 0,10 | 2,303 | errou com convicção |
+
+Quanto mais perto de 1 estivesse `ŷ`, menor seria a perda. Repare que a rede acertou, já que 0,589 passa de 0,5, e
+mesmo assim a perda não é zero: ainda há o que melhorar. E a perda não é uma porcentagem, então 0,530 não quer dizer
+53% de erro. Ela serve para comparar uma previsão com outra.
+
+**5. O que ainda não aconteceu.** Nenhum peso mudou até aqui, porque o **forward pass** só produz a previsão
+e a perda. A **backpropagation** também não roda amostra por amostra: todas as amostras do lote passam pela
+rede (em paralelo, com multiplicação de matrizes, que é o que a GPU acelera), no final de um lote tira-se a
+média das perdas e só então a backpropagation roda, uma vez. Sai daí um gradiente por peso e uma atualização
+por lote.
+
+Para ver isso com números, junte ao lote uma segunda fruta, com `x1` = 0,2 e `x2` = 0,9, que não é maçã (`y = 0`). Os
+pesos são os mesmos, e a perda do lote é a média das duas:
+
+```
+h1 = ReLU(0,2 × 0,5 + 0,9 × (−0,2) + 0,1)     = 0,02
+h2 = ReLU(0,2 × (−0,3) + 0,9 × 0,6 − 0,1)     = 0,38
+ŷ  = Sigmoid(0,02 × 0,7 + 0,38 × 0,9 + 0,05)  = Sigmoid(0,406) ≈ 0,600
+
+perda da fruta 2 = −ln(1 − ŷ)                 = 0,9166   (com ŷ sem arredondar)
+perda do lote    = (0,5301 + 0,9166) ÷ 2      ≈ 0,723
+```
+
+"Um gradiente por peso" quer dizer que a backpropagation não devolve um número só para a rede inteira. Esta rede tem 9
+parâmetros (6 pesos e 3 vieses), então saem 9 gradientes. Cada um responde por um único peso: se só ele subir um
+pouquinho, a perda do lote sobe ou desce, e quanto?
+
+![Os 9 gradientes do lote e a atualização de cada peso](figuras/gradiente_por_peso.png)
+
+Leia uma linha por vez, da esquerda para a direita. Na primeira, que é o peso `w` de `x1` para `h1`:
+
+1. A fruta 1 pede para o peso subir (gradiente −0,230), e a fruta 2 pede para ele descer (0,084).
+2. O gradiente do peso é a média das duas: (−0,230 + 0,084) ÷ 2 = −0,073. A fruta 1 pesou mais.
+3. O otimizador faz uma única atualização, com taxa 0,1: 0,5 − 0,1 × (−0,073) = 0,507.
+
+Cada uma das outras linhas segue a mesma conta com os próprios números, por isso uns pesos sobem e outros descem. Os
+zeros da fruta 1 estão nas linhas ligadas ao `h2`: a ReLU desligou esse neurônio para ela, então mexer um pouco
+nesses pesos não mudaria a perda dela.
+
+As duas colunas de frutas estão na figura só para mostrar de onde vem a média. Na prática, a rede não faz uma
+backpropagation para cada fruta: a derivada da média das perdas é igual à média das derivadas, e uma passagem única
+sobre a perda do lote já entrega a coluna "gradiente do peso".
+
+Com os pesos novos, a perda das mesmas duas frutas cai de 0,723 para 0,704. É pouco, mas o treino repete isso a cada
+lote.
+
+Fonte: cálculo próprio com a rede da fruta e SGD; os 9 gradientes foram conferidos no TensorFlow.
 
 #### Época, lote e atualizações no exemplo da seção 2.9
 
 Com 14 elementos de treino, 7 épocas e lote de 2:
 
 ```
-14 elementos ÷ lote de 2  =  7 lotes por época
+14 elementos ÷ lote de 2 amostras =  7 lotes por época
 1 época  =  7 lotes  =  7 forward pass + 7 backpropagation + 7 atualizações de peso
 7 épocas × 7 lotes  =  49 atualizações no treinamento inteiro
 ```
@@ -481,23 +855,39 @@ em 49 atualizações. O tamanho do lote muda esse número e também o nome da t�
 |---|---|---|
 | 14 (todo o treino de uma vez) | *Batch Gradient Descent* | 1 |
 | 2 (o exemplo da seção 2.9) | *Mini-batch Gradient Descent* | 7 |
-| 1 | *Stochastic Gradient Descent* (SGD, no sentido estrito) | 14 |
+| 1 | *Stochastic Gradient Descent* (SGD) | 14 |
 
 > No Keras, o otimizador chamado `SGD` normalmente trabalha com mini-lotes. O nome "estocástico" ficou,
 > mas quase ninguém mais treina com lote de tamanho 1.
 
 #### O ciclo completo em pseudocódigo
 
+O treino tem dois laços, um dentro do outro. O de fora conta as épocas. O de dentro percorre os lotes, e é nele que os
+pesos mudam:
+
+![Os dois laços do treinamento](figuras/ciclo_completo.png)
+
+Em pseudocódigo, com o que cada passo recebe e o que entrega:
+
 ```
+pesos = valores pequenos sorteados
+
 para cada ÉPOCA (1 a N):
-    embaralha os dados de treino (opcional, mas recomendado)
+    embaralha os dados de treino (recomendado quando não é uma série temporal)
+
     para cada LOTE dentro da época:
-        1. forward pass  → gera previsões do lote
-        2. calcula perda → compara previsão com valor real
-        3. backpropagation → calcula o gradiente de CADA peso
-        4. otimizador atualiza CADA peso usando seu gradiente
-    ao final da época: avalia perda/métrica no conjunto de validação, se houver
+        1. forward pass      previsões  = rede(amostras do lote, pesos)
+        2. perda             perda      = média dos erros entre previsões e valores reais
+        3. backpropagation   gradientes = um para CADA peso, da saída para a entrada
+        4. otimizador        CADA peso  = peso − taxa × gradiente desse peso
+
+    fim da época: mede a perda e a métrica no conjunto de validação, se houver
+                  (aqui os pesos não mudam)
 ```
+
+O passo 4 está na forma do SGD; o Adam e o RMSprop trocam só essa linha. Em séries temporais, o que não se pode
+embaralhar é a ordem dos instantes, como explica a seção 6.4.1. No Keras, o ciclo inteiro cabe numa chamada:
+`model.fit(X_train, y_train, epochs=7, batch_size=2)`.
 
 ### 2.11 Técnicas contra overfitting e de validação
 
@@ -535,6 +925,22 @@ Somam à função de perda uma penalidade pelo tamanho dos pesos, o que força a
 - **Por que funciona:** pesos muito grandes fazem a rede reagir de forma extrema a pequenas variações da
   entrada, sinal de que ela está decorando o ruído do treino. Penalizá-los suaviza o modelo.
 
+A figura mostra de onde vem a diferença. Em cima está a força com que cada penalidade puxa um peso para zero,
+conforme o tamanho dele. Embaixo está o resultado num neurônio com 8 entradas, em que só a 1, a 4 e a 6 influenciam a
+resposta.
+
+![Como L1 e L2 puxam os pesos para zero](figuras/regularizacao_l1_l2.png)
+
+- **L1:** puxa com a mesma força um peso grande e um pequeno. No exemplo, cada um perde 0,3 de tamanho. O peso da
+  entrada 1 cai de 1,75 para 1,45, e os que tinham menos de 0,3 chegam a zero. Das 5 entradas sem influência, 4 saem da
+  conta; a 7 resiste, com −0,12.
+- **L2:** puxa em proporção ao tamanho, então o puxão quase some quando o peso fica pequeno. No exemplo, todos encolhem
+  um terço: o da entrada 1 vai de 1,75 para 1,17, e o da 7, de −0,42 para −0,28. Nenhum zera.
+
+Fonte: simulação feita para este resumo, com 40 amostras e entradas sem correlação entre si, nos modelos
+`LinearRegression` (sem penalidade), `Lasso` (L1, alpha = 0,3) e `Ridge` (L2, alpha = 20) do scikit-learn. Numa
+rede treinada no Keras com SGD ou Adam, os pesos com L1 ficam muito perto de zero, mas raramente em zero exato.
+
 ```python
 from tensorflow.keras.layers import Dense
 from tensorflow.keras.regularizers import l2
@@ -569,6 +975,32 @@ teste, e o desempenho final é a média das k rodadas (*k-fold cross-validation*
 - **Por que funciona:** numa divisão única, a parte de teste pode ter saído fácil ou difícil por sorte. Com
   k rodadas em partes diferentes, a estimativa do desempenho fica mais confiável.
 
+**Como os pesos são ajustados.** Durante cada treino, em tempo real, lote a lote, do jeito que a seção 2.10 mostra.
+Os pesos das rodadas nunca são somados nem viram média. Cada rodada é um treino separado:
+
+1. Cria-se um modelo novo, com pesos sorteados. Aproveitar os da rodada anterior seria trapaça, porque eles já viram a
+   parte que agora serve de teste.
+2. O modelo treina com k−1 partes, por várias épocas, e os pesos mudam a cada lote.
+3. Os pesos são congelados e o modelo prevê a parte de teste. Sai uma nota.
+4. O modelo é descartado. Fica só a nota.
+
+A média do final é a das notas:
+
+![Cinco rodadas de validação cruzada](figuras/validacao_cruzada.png)
+
+No exemplo da figura, (95,6 + 97,4 + 96,5 + 96,5 + 98,2) ÷ 5 = 96,8% de acerto. Com uma divisão só, a estimativa
+poderia ter saído 95,6% ou 98,2%, dependendo da sorte.
+
+Tirar a média dos pesos não funcionaria. Cada rodada parte de um sorteio diferente e chega a uma combinação própria, em
+que os pesos só fazem sentido juntos. Nesse mesmo exemplo, um dos pesos terminou as cinco rodadas valendo 0,205, −0,171,
+−0,220, 0,211 e 0,479. A média, 0,101, não corresponde a nenhuma das redes treinadas.
+
+O modelo que vai para o uso sai de um treino a mais, do zero e com todos os dados, usando a configuração aprovada nas
+rodadas. A média das notas é a estimativa do desempenho dele.
+
+Fonte: treinos feitos para este resumo com a base de câncer de mama do scikit-learn (569 exames, tumor maligno ou
+benigno) e uma MLP de 8 neurônios ocultos, em 30 épocas com lote de 32.
+
 > A validação cruzada comum embaralha os dados entre os folds, e por isso não serve para séries temporais
 > (unidade 6): ela treinaria com dados do futuro para prever o passado, usando uma informação que o modelo
 > não teria na vida real.
@@ -587,9 +1019,22 @@ Rodada 3: treino[1..12]  → testa em [13]
 
 Existe também a variante com janela de tamanho fixo, que desliza em vez de crescer.
 
+![Walk-forward com janela que cresce e com janela fixa](figuras/walk_forward.png)
+
 - **Por que funciona:** simula o uso real, em que se prevê o próximo valor só com o que já aconteceu. Uma
   divisão única, com o período mais antigo no treino e o mais recente no teste, também respeita a ordem,
   mas mede o desempenho num período só.
+
+**Como os pesos são ajustados.** Igual à validação cruzada: lote a lote, dentro do treino de cada rodada, e sem média de
+pesos. O ponto de teste é previsto com os pesos congelados, e a média do final é a dos erros. A diferença está na ordem.
+Quando a rodada 2 começa, o instante 11 já aconteceu, então ele deixa de ser teste e entra no treino.
+
+Cada rodada pode começar de dois jeitos:
+
+- **Do zero**, com pesos novos. É o mais simples de interpretar e o mais demorado, com um treino completo para cada ponto
+  previsto.
+- **Dos pesos da rodada anterior**, com algumas épocas a mais que já incluem o ponto novo. É mais rápido, e aqui não é
+  trapaça: tudo o que esses pesos viram está no passado do ponto que falta prever.
 
 ### 2.12 Conclusão da unidade
 

@@ -192,7 +192,7 @@ não foi alterado** e continua na versão longa, com travessões. O pedido foi s
   continua com as combinadas.
 - **O `.docx` parte do próprio template**, o que preserva estilos, margens, cabeçalho com o brasão,
   rodapé e numeração de página da PUCPR.
-- **"Nome completo:" ficou em branco** na capa, para o utilizador preencher.
+- Nome na capa: resolvido. O utilizador já o preencheu (conferido em 2026-12-24).
 - O enunciado lista como entregáveis só as previsões a partir da cilindrada, sem mencionar a
   terceira que o código acrescentou. As três estão no relatório.
 
