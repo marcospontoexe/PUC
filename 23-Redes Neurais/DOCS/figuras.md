@@ -9,7 +9,11 @@ no repositório e em `C:\RN`, e não apareceram. As imagens continuam na raiz do
 parâmetros e as decisões de cada uma, para que o script possa ser reescrito se for preciso alterá-las. O
 `valida_paleta.py`, citado adiante, também se perdeu.
 
-## As 21 figuras das unidades 1 e 2 (sessão 7, 2026-12-24)
+**Trocar só um rótulo:** [scripts-figuras/rotulos_antigos.py](scripts-figuras/rotulos_antigos.py) apaga a faixa do texto e
+escreve outro com a mesma fonte. Foi usado em 2026-12-27 em `arquitetura_rnt.png`, `voronoi_rnc.png` e `celula_lstm.png`. Ele
+parte dos originais, que estão no commit `86b8050`.
+
+## As 24 figuras das unidades 1 e 2 (sessão 7, 2026-12-24)
 
 Ficam em [../figuras/](../figuras/). Os scripts estão em [scripts-figuras/](scripts-figuras/): cada função gera um PNG,
 e o nome da função pode ser passado como argumento (`python passo.py neuronio`). A saída vai para `figuras/`, ou para a
@@ -18,7 +22,7 @@ pasta da variável `DESTINO_FIGURAS`.
 | Script | Função → arquivo (seção do Resumo) |
 |---|---|
 | `esquemas.py` | `rede_exemplo` → `rede_mlp_exemplo` (1.1); `ciclo` → `ciclo_treinamento` (1.2); `espacial` → `estrutura_espacial` (1.5); `ida_volta` → `mlp_ida_e_volta` (2.2); `ligacoes` → `totalmente_conectada` (2.3); `epocas` → `epocas_e_lotes` (2.9) |
-| `graficos.py` | `ativacao` → `funcoes_ativacao` (2.5); `perdas` → `funcoes_perda` (2.6); `vale` → `vale_da_perda`, `otimizadores` (2.7); `derivada` → `derivada_ativacao`, `taxa` → `taxa_aprendizado`, `adam` → `adam_rmsprop` (2.10); `regularizacao` → `regularizacao_l1_l2` (2.11) |
+| `graficos.py` | `ativacao` → `funcoes_ativacao` (2.5); `perdas` → `funcoes_perda` (2.6); `vale` → `vale_da_perda`, `primeiro_passo` → `primeiro_passo_sgd`, `otimizadores`, `formatos` → `formatos_da_perda`, `tres_pesos` → `perda_tres_pesos` (2.7); `derivada` → `derivada_ativacao`, `taxa` → `taxa_aprendizado`, `adam` → `adam_rmsprop` (2.10); `regularizacao` → `regularizacao_l1_l2` (2.11) |
 | `passo.py` | `neuronio`, `cadeia` → `cadeia_gradiente`, `perda` → `perda_amostra`, `por_peso` → `gradiente_por_peso`, `ciclo_completo` (2.10); `cruzada` → `validacao_cruzada`, `walk` → `walk_forward` (2.11) |
 
 - `numeros.py` calcula todos os valores e grava `numeros.json`; `espacial.py` treina MLP e CNN no MNIST normal e no
@@ -28,6 +32,10 @@ pasta da variável `DESTINO_FIGURAS`.
 - Os 9 gradientes foram conferidos no TensorFlow (diferença de 5,6e-17) e os passos dos otimizadores, no Keras (até
   0,001).
 - O texto do Resumo cita os mesmos números das figuras. Se um JSON mudar, o texto precisa mudar junto.
+- As cinco figuras da 2.7 usam a mesma perda, (peso 1² + 15 × peso 2²) ÷ 2, e as mesmas curvas (1,5; 4; 8; 14; 22), com
+  duas exceções: `perda_tres_pesos` soma 5 × peso 3², e `formatos_da_perda` usa o MSE de duas redes reais em x = −2 a 2:
+  `w·x + b` com alvo 2x + 1, e `w2·tanh(w1·x)` com alvo 2·tanh(x). Os caminhos do SGD nela saem de (−0,7; 1,4) e
+  (−1,4; 0,7), com taxa 0,05 e 400 passos; outros inícios podem cair no mesmo fundo e desmentir a legenda.
 - Em `otimizadores`, as taxas foram escolhidas à mão para o caminho ficar visível. O texto avisa que não é um ranking.
 
 ## As oito figuras

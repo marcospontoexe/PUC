@@ -112,7 +112,7 @@ saiu. Nos pontos em que o material é impreciso, o texto avisa e explica a difer
 | 1 | Introdução às redes neurais | Identificar o tipo de problema e escolher a rede adequada |
 | 2 | MLP (*Multi-Layer Perceptron*) | Montar e parametrizar uma MLP; instalar o ambiente |
 | 3 | CNN (*Convolutional Neural Network*) | Entender convolução, pooling, flatten e camadas densas |
-| 4 | Comparativo entre MLP e CNN | Treinar as duas no MNIST e comparar o desempenho |
+| 4 | Comparativo entre MLP e CNN | Treinar as duas no MNIST (base de dígitos manuscritos) e comparar o desempenho |
 | 5 | RNC (Rede Neural Competitiva, ou SOM) | Agrupar dados sem rótulo com o algoritmo de Kohonen |
 | 6 | RNT (Rede Neural Temporal, RNN ou LSTM) | Prever séries temporais com memória de longo prazo |
 | 7 | RNC e RNT: duplo treinamento | Treinar 2 modelos no mesmo código; trocar a base da RNT |
@@ -319,8 +319,8 @@ comparar, está a ligação local da CNN, em que cada neurônio recebe só um tr
 
 ### 2.4 Como dimensionar as camadas
 
-A regra prática da unidade, aplicada à classificação de dígitos de 0 a 9 em imagens de 28×28 pixels. É o
-formato do MNIST, uma base pública de dígitos manuscritos que volta a aparecer nas unidades 3 e 4.
+A tabela traz a regra prática da unidade, aplicada à classificação de dígitos de 0 a 9 em imagens de 28×28
+pixels. É o formato do MNIST, a base do teste da seção 1.5, que volta a aparecer nas unidades 3 e 4.
 
 | Camada | Regra | Cálculo do exemplo |
 |---|---|---|
@@ -365,6 +365,9 @@ primeiro é:
 e^2,0 ÷ (e^2,0 + e^1,0 + e^0,1) = 7,389 ÷ (7,389 + 2,718 + 1,105) = 0,659
 ```
 
+É por dar uma probabilidade a cada classe que a softmax fica na saída. Nas camadas ocultas ela atrapalharia: como a
+soma é sempre 1, um neurônio só sobe se os outros descem, e ali cada um precisa reagir por conta própria.
+
 ### 2.6 Funções de perda (função custo)
 
 Medem a diferença entre as previsões e os dados reais, e assim mostram se a rede está aprendendo.
@@ -399,7 +402,7 @@ erros grandes. Na figura, `ln` é o logaritmo natural e `ŷ` é a previsão da r
 
 Ajustam os pesos dos neurônios durante o treinamento. Todos partem do gradiente, a medida de quanto a
 perda muda quando um peso muda, e usam uma taxa de aprendizado, o número que regula o tamanho de cada ajuste.
-A seção 2.10 explica os dois.
+Os dois aparecem com números mais abaixo, e a seção 2.10 mostra de onde o gradiente sai numa rede.
 
 | Otimizador | Característica |
 |---|---|
@@ -418,11 +421,25 @@ baixo. No exemplo, o terreno é um vale, e a altura dele sai desta fórmula:
 perda = (peso 1² + 15 × peso 2²) ÷ 2
 ```
 
+**De onde vem essa fórmula.** Ela não está no material nem saiu de uma rede treinada. Foi montada para este resumo, com
+dois pesos para caber num desenho, e cada parte tem uma função:
+
+* **Os quadrados** fazem a perda crescer sempre que um peso se afasta de zero, para qualquer lado. É o que forma o vale.
+* **O 15** faz a perda reagir 15 vezes mais ao peso 2 que ao peso 1. É o que cria uma direção íngreme e outra quase
+  plana. Outro número bem maior que 1 também serviria.
+* **O ÷ 2** só simplifica o gradiente. A derivada de peso² é 2 × peso, e a divisão por 2 cancela esse 2.
+
+Numa rede de verdade, ninguém escolhe a fórmula do terreno. Ela é a função de perda (seção 2.6) aplicada às previsões da
+rede e aos dados de treino, então cada rede e cada base têm o seu.
+
+Um vale parecido aparece, por exemplo, num neurônio com duas entradas e MSE, quando os valores de uma são 4 vezes maiores
+que os da outra. O MSE eleva tudo ao quadrado, então uma direção fica 16 vezes mais íngreme (4²). É um dos motivos para
+normalizar os dados antes do treino (seção 4.3).
+
 ![O vale da perda em três dimensões, visto de cima e em corte](figuras/vale_da_perda.png)
 
 **O que são as curvas do mapa.** São como as curvas de nível de um mapa de relevo: todos os pontos de uma curva têm a
-mesma perda. O número sobre a linha é essa perda (a menor curva, sem número, é a de 0,3). Os pontos P e Q servem de
-prova:
+mesma perda. O número escrito sobre cada linha é essa perda: 1,5; 4; 8; 14 e 22. Os pontos P e Q servem de prova:
 
 | Ponto | Peso 1 | Peso 2 | Perda |
 |---|---|---|---|
@@ -432,38 +449,72 @@ prova:
 Os pesos são bem diferentes, mas a perda é igual, então P e Q estão na mesma curva, a escura. Andar em cima de uma
 curva não melhora a rede. Para a perda cair, é preciso passar para uma curva mais de dentro, até chegar à estrela.
 
-**O que quer dizer íngreme na vertical e quase plano na horizontal.** Vertical e horizontal são as direções do mapa
-visto de cima, e não a altura do vale. Andar na vertical é mudar o peso 2; na horizontal, é mudar o peso 1. Compare
-um passo de tamanho 1 em cada direção, saindo do fundo, onde a perda é 0:
+As cinco curvas do mapa são só uma amostra: entre uma e outra há infinitas outras, uma para cada valor de perda. Entre a
+de 1,5 e a de 4, por exemplo, passa a da perda 2, onde está o ponto (2; 0): (2² + 15 × 0²) ÷ 2 = 2. As demais não foram
+desenhadas só para não poluir o grafico.
+
+Compare um passo de tamanho 1 em cada direção, saindo do fundo, onde a perda é 0:
 
 | Direção no mapa | O que muda | Perda depois do passo |
 |---|---|---|
 | Horizontal (seta azul) | peso 1, de 0 para 1 | 1² ÷ 2 = 0,5 |
 | Vertical (seta laranja) | peso 2, de 0 para 1 | 15 × 1² ÷ 2 = 7,5 |
 
-O passo é igual, mas na vertical a perda sobe 15 vezes mais (7,5 ÷ 0,5). Uma direção é ladeira forte; a outra, chão
-quase plano. No mapa, o sinal disso é o espaço entre as curvas: onde estão apertadas, a perda muda depressa; onde
-estão afastadas, muda devagar.
+O passo é igual, mas na vertical a perda sobe 15 vezes mais (7,5 ÷ 0,5).
 
-**Onde entra o gradiente.** Ele é a inclinação do terreno no ponto em que a rede está, com um valor para cada peso. O
-tamanho diz quão íngreme é aquela direção. O sinal diz o que acontece ao aumentar o peso: positivo, a perda sobe;
-negativo, ela cai. Neste vale, a derivada da fórmula dá um gradiente igual ao próprio peso 1 na horizontal e a
+Uma direção é ladeira forte, e a outra direção é um chão quase plano.
+
+No mapa, o sinal disso é o espaço entre as curvas:
+* onde estão apertadas, a perda muda depressa.
+* onde estão afastadas, muda devagar.
+
+**Onde entra o gradiente:** O gráfico anterior é da perda. O gradiente é a inclinação (que tem um sinal positivo ou negatio) desse terreno no ponto em que a rede está,
+com um valor para cada peso. O tamanho diz quão íngreme é aquela direção.
+
+O sinal diz o que acontece ao aumentar o peso:
+* positivo, a perda sobe.
+* negativo, ela cai.
+
+Neste vale, a derivada da fórmula dá um gradiente igual ao próprio peso 1 na horizontal e a
 15 × peso 2 na vertical.
 
-Veja o primeiro passo do SGD, com início em (−4; 1,5) e taxa 0,12. A regra é
-`peso novo = peso − taxa × gradiente`:
+**O primeiro passo do SGD, conta por conta.** O treino começa com peso 1 = −4, peso 2 = 1,5 e taxa 0,12. O fundo está
+em (0; 0), então os dois pesos precisam chegar a zero. Cada um é ajustado sozinho, com as mesmas três contas:
 
-| | Peso 1 (horizontal) | Peso 2 (vertical) |
-|---|---|---|
-| Valor no início | −4 | 1,5 |
-| Gradiente | −4 | 15 × 1,5 = 22,5 |
-| Valor depois do passo | −4 − 0,12 × (−4) = −3,52 | 1,5 − 0,12 × 22,5 = −1,2 |
+1. **Gradiente:** a inclinação no ponto em que o peso está.
+2. **Passo:** taxa × gradiente. É quanto o peso vai andar.
+3. **Peso novo:** peso atual − passo. O sinal de menos faz o peso andar para o lado em que a perda desce.
 
-O fundo está em (0; 0). O peso 2, na direção íngreme, recebeu um gradiente tão grande que passou do zero e parou do
-outro lado do vale. O peso 1, que tinha mais caminho pela frente, andou só 0,48. No passo seguinte, o gradiente do
-peso 2 fica negativo (15 × −1,2 = −18) e o leva de volta para 0,96. É o vaivém do primeiro painel da próxima figura.
+![O primeiro passo do SGD no peso 1 e no peso 2](figuras/primeiro_passo_sgd.png)
 
-Nela, o ponto laranja é o início, cada ponto azul é um passo, e a estrela é o fundo do mesmo vale:
+Peso 1, o da curva suave (horizontal no mapa):
+
+```
+gradiente = peso 1 = −4
+passo     = 0,12 × (−4) = −0,48
+peso novo = −4 − (−0,48) = −4 + 0,48 = −3,52
+```
+
+* O gradiente é negativo, ou seja, aumentar o peso faz a perda cair. Por isso ele aumenta, de −4 para −3,52.
+* Faltavam 4 para chegar ao fundo, e ele andou só 0,48.
+
+Peso 2, o da curva íngreme (vertical no mapa):
+
+```
+gradiente = 15 × peso 2 = 15 × 1,5 = 22,5
+passo     = 0,12 × 22,5 = 2,7
+peso novo = 1,5 − 2,7 = −1,2
+```
+
+* O gradiente é positivo, ou seja, aumentar o peso faz a perda subir. Por isso ele diminui, de 1,5 para −1,2.
+* Faltava só 1,5 para chegar ao fundo, mas o passo foi de 2,7. O peso 2 passou do zero e parou do outro lado do vale.
+
+A taxa foi a mesma para os dois. A diferença no tamanho do passo veio do gradiente.
+
+No segundo passo, o gradiente do peso 2 fica negativo (15 × (−1,2) = −18) e o leva de volta:
+−1,2 − 0,12 × (−18) = 0,96. É o vaivém que aparece no painel do SGD.
+
+Na próxima figura, o ponto laranja é o início, cada ponto azul é um passo, e a estrela é o fundo do mesmo vale:
 
 ![Caminho do SGD, Adagrad, RMSprop e Adam até a menor perda](figuras/otimizadores.png)
 
@@ -475,18 +526,89 @@ Nela, o ponto laranja é o início, cada ponto azul é um passo, e a estrela é 
 - **Adam:** junta a isso uma espécie de embalo. Por isso passa do fundo do vale e depois volta.
 
 Fonte: simulação feita para este resumo, com a fórmula de perda acima, início em (−4; 1,5) e 30 passos. As taxas,
-escritas nos painéis, foram escolhidas à mão para o caminho ficar visível. A figura não é um ranking: com outras
-taxas, a ordem de chegada muda.
+escritas nos painéis, foram escolhidas à mão para o caminho ficar visível.
+
+A figura não é um ranking: com outras taxas, a ordem de chegada muda.
+
+#### Dúvidas comuns sobre o gráfico da perda
+
+**Por que a estrela fica em (0; 0)?** Por causa da fórmula escolhida para o exemplo, e não por regra. Nela, `peso 1²` e
+`15 × peso 2²` nunca são negativos. A menor soma possível é 0, e ela só acontece com os dois pesos em zero. A escolha
+serve para deixar as contas curtas.
+
+Numa rede de verdade, a estrela fica nos valores que fazem a rede errar menos. O exemplo da esquerda, na figura abaixo,
+é um neurônio que aprende 5 pontos da reta y = 2x + 1:
+
+| x | −2 | −1 | 0 | 1 | 2 |
+|---|---|---|---|---|---|
+| y (resposta certa) | −3 | −1 | 1 | 3 | 5 |
+
+A previsão dele é `w × x + b`, em que `w` é o peso e `b` é o viés. A perda só chega a zero com w = 2 e b = 1, então a
+estrela fica em (2; 1).
+
+![A perda de um neurônio e a de uma rede com camada oculta](figuras/formatos_da_perda.png)
+
+**Todo gráfico da perda tem forma de tigela?** Não. A tigela aparece em casos simples, como o do neurônio da esquerda com
+o MSE. Com camada oculta, os pesos passam pela função de ativação e multiplicam uns aos outros, e o terreno ganha outras
+formas. No exemplo da direita há duas:
+
+* **Mais de um vale.** Os pesos (1; 2) e (−1; −2) fazem a mesma previsão, porque os dois sinais trocados se cancelam. São
+  dois fundos, os dois com perda 0.
+* **Sela.** É o ponto (0; 0), marcado com um X. Dali a perda desce para dois lados e sobe para os outros dois, como numa
+  sela de cavalo. O gradiente ali é zero, e o treino ficaria parado com uma perda de 2,41.
+
+Redes maiores podem ter ainda mínimos locais, que são vales menos fundos que o melhor, e planaltos, regiões quase
+planas em que o treino mal avança.
+
+Por isso, o ponto de partida importa. Os dois caminhos azuis usam o mesmo SGD e chegam a fundos diferentes. É também um
+dos motivos para os pesos começarem com valores sorteados, e não todos em zero.
+
+A tigela continua boa para estudar, porque perto de um fundo o terreno costuma ter essa forma.
+
+**E se fossem três pesos?** O terreno não caberia mais no desenho. Com dois pesos, cada um ocupa um eixo, e a perda ocupa
+o terceiro, que é a altura. Com três pesos, os três eixos já estão ocupados, e não sobra um para a perda.
+
+| Quantidade de pesos | O que dá para desenhar | Pontos com a mesma perda formam |
+|---|---|---|
+| 1 | uma curva, como a da taxa de aprendizado na seção 2.10 | pontos soltos |
+| 2 | um terreno, ou o mapa dele | curvas |
+| 3 | só o mapa, agora em três dimensões | cascas, uma dentro da outra |
+| 4 ou mais | só fatias, com dois pesos de cada vez | algo que não dá para ver por inteiro |
+
+A figura acrescenta ao exemplo um terceiro peso, com a parcela 5 × peso 3², e mostra dois jeitos de
+olhar para o resultado:
+
+![Cascas de mesma perda e fatias com o peso 3 parado](figuras/perda_tres_pesos.png)
+
+* **Cascas:** cada casca é a versão em três dimensões de uma curva do mapa. O fundo está no centro, como o caroço de uma
+  fruta.
+* **Fatias:** o peso 3 fica parado num valor, e desenha-se o mapa dos outros dois. Com peso 3 = 1, a menor perda da fatia
+  é 5 × 1² ÷ 2 = 2,5. Com peso 3 = 2, é 5 × 2² ÷ 2 = 10.
+
+No treino, quase nada muda. O gradiente passa a ter três números, um por peso, e cada peso segue com as mesmas três
+contas. No ponto (−4; 1,5; 1), por exemplo, o gradiente é (−4; 15 × 1,5; 5 × 1) = (−4; 22,5; 5).
+
+A MLP da seção 1.5 tem 784 × 64 + 64 + 64 × 10 + 10 = 50.890 números para ajustar, entre pesos e vieses. Ninguém consegue
+desenhar esse terreno, e nem é preciso: para treinar, basta o gradiente de cada um.
+
+Fonte: contas feitas para este resumo. Na rede com camada oculta, as respostas certas são 2 × tanh(x), para os mesmos 5
+valores de x. Os caminhos do SGD têm taxa 0,05 e 400 passos, com os 5 pontos num lote só.
 
 ### 2.8 Métricas de desempenho
 
-Nas fórmulas, VP são os verdadeiros positivos, FP os falsos positivos e FN os falsos negativos.
+Estas são as métricas de classificação. As de regressão (MSE, MAE e R²) estão nas seções 3.17 e 6.8.
+
+Nas fórmulas, positivo é a classe que se quer encontrar. Se for maçã:
+
+- **VP** (verdadeiros positivos) são as maçãs que a rede chamou de maçã.
+- **FP** (falsos positivos) são as outras frutas que ela chamou de maçã.
+- **FN** (falsos negativos) são as maçãs que ela deixou passar.
 
 | Métrica | O que mede |
 |---|---|
 | **Acurácia** | Acertos ÷ total de previsões. É a mais básica e a mais usada |
-| **Precisão** | VP ÷ (VP + FP): dos que previ como positivos, quantos eram mesmo |
-| **Recall** (sensibilidade) | VP ÷ (VP + FN): dos que eram positivos, quantos encontrei |
+| **Precisão** | VP ÷ (VP + FP): dos previstos como positivos, quantos eram mesmo |
+| **Recall** (sensibilidade) | VP ÷ (VP + FN): dos que eram positivos, quantos a rede encontrou |
 | **F1-Score** | 2 · precisão · recall ÷ (precisão + recall), a média harmônica das duas |
 
 ### 2.9 Épocas e lotes
@@ -668,7 +790,7 @@ Fonte: cálculo próprio, com perda = (w − 2)² e gradiente = 2·(w − 2), qu
 depende da curva, então 0,30 não é uma recomendação. No Keras, o padrão é 0,01 no SGD e 0,001 no Adam e no
 RMSprop.
 
-Otimizadores como Adam e RMSprop partem da mesma ideia, mas ajustam o tamanho do passo de cada peso com
+Otimizadores como **Adam** e **RMSprop** partem da mesma ideia, mas ajustam o tamanho do passo de cada peso com
 base no histórico dos gradientes. Em geral convergem mais rápido e dependem menos de uma taxa de
 aprendizado escolhida a dedo.
 
@@ -955,13 +1077,13 @@ Acompanha uma métrica no conjunto de validação a cada época e interrompe o t
 melhorar por N épocas seguidas (o parâmetro *patience*).
 
 - **Por que funciona:** o erro de validação costuma descer, chegar a um mínimo e voltar a subir enquanto o
-  erro de treino continua caindo. Essa virada é o overfitting começando, e o early stopping guarda o
-  modelo daquele ponto.
+  erro de treino continua caindo. Essa virada é o overfitting começando. Com `restore_best_weights=True`, o
+  modelo termina com os pesos da melhor época, e não com os da última.
 
 ```python
 from tensorflow.keras.callbacks import EarlyStopping
 
-# supõe que model, X_train e y_train já existem; 20% do treino vira validação
+# supõe que model já foi compilado e que X_train e y_train já existem; 20% do treino vira validação
 es = EarlyStopping(monitor='val_loss', patience=5, restore_best_weights=True)
 model.fit(X_train, y_train, validation_split=0.2, epochs=200, callbacks=[es])
 ```
@@ -1038,7 +1160,7 @@ Cada rodada pode começar de dois jeitos:
 
 ### 2.12 Conclusão da unidade
 
-Parâmetros mal escolhidos levam a uma função de perda muito alta e a uma precisão muito baixa. O material
+Parâmetros mal escolhidos levam a uma perda muito alta e a poucos acertos. O material
 destaca as funções de ativação e de perda, o número de neurônios na camada oculta, a divisão entre treino e
 teste (70/30) e o número de épocas.
 
@@ -1106,7 +1228,8 @@ nas outras:
    MAPA      a grade 2D que UM filtro produz na saída
 ```
 
-A relação entre filtro, mapa e canal cabe em uma linha:
+Volume é a pilha de grades que entra numa camada ou sai dela, com altura × largura × canais. A relação entre filtro,
+mapa e canal cabe em uma linha:
 
 > 1 filtro → 1 mapa de características → 1 canal da saída.
 
@@ -1798,7 +1921,7 @@ anterior encontrou:
 
 | Camada | Do que ela parte | O que ela passa a detectar |
 |---|---|---|
-| 1 | pixels | bordas e gradientes |
+| 1 | pixels | bordas e mudanças graduais de tom |
 | 2 | mapas de bordas | cantos, curvas e texturas |
 | 3 | mapas de cantos e curvas | partes de objetos, como um olho ou uma roda |
 | 4 em diante | mapas de partes | objetos inteiros, como um rosto ou um carro |
@@ -1831,11 +1954,11 @@ São as mesmas da MLP (seção 2.5): ReLU, sigmoid, tangente hiperbólica e soft
 
 | Função | Uso |
 |---|---|
-| **Categorical crossentropy** | Classificação multiclasse com classes mutuamente exclusivas |
-| **Binary crossentropy** | Classificação binária |
+| **Categorical crossentropy** | Classificação multiclasse em que cada dado é de uma classe só. É a entropia cruzada da seção 2.6 |
+| **Binary crossentropy** | Classificação binária. É a entropia cruzada binária da seção 2.6 |
 | **MSE** (*Mean Squared Error*) | Regressão; sensível a desvios grandes (erro elevado ao quadrado) |
 | **MAE** (*Mean Absolute Error*) | Regressão; menos sensível a desvios grandes (valores absolutos) |
-| **Categorical hinge** | Multiclasse; versão adaptada da *hinge* usada em classificação binária |
+| **Categorical hinge** | Multiclasse; só dá perda zero quando a classe certa vence as outras com folga de 1. Adapta a *hinge*, usada em classificação binária |
 | **Logcosh** | Regressão; é o logaritmo do cosseno hiperbólico do erro. Parecida com o MSE nos erros pequenos e com o MAE nos grandes, e por isso menos sensível a *outliers* (valores muito fora do padrão) |
 
 ### 3.16 Otimizadores (lista ampliada da CNN)
@@ -1846,9 +1969,9 @@ São as mesmas da MLP (seção 2.5): ReLU, sigmoid, tangente hiperbólica e soft
 | **SGD** | O mais simples; taxa de aprendizado fixa; costuma convergir mais devagar que o Adam |
 | **RMSprop** | Variação do SGD com taxa adaptativa, calculada pela média móvel dos quadrados dos gradientes |
 | **Adadelta** | Extensão do Adagrad, parecida com o RMSprop; na versão original não exige taxa de aprendizado inicial |
-| **Adagrad** | Taxa maior para parâmetros raros, menor para frequentes; como ela só diminui, treinos longos podem travar |
-| **Adamax** | Variante do Adam com norma infinita em vez de L2; útil quando a escala dos gradientes varia muito |
-| **Nadam** | Adam com o gradiente acelerado de Nesterov; bom com gradientes esparsos |
+| **Adagrad** | Taxa maior para os pesos que recebem gradiente poucas vezes, menor para os que recebem sempre; como ela só diminui, treinos longos podem travar |
+| **Adamax** | Variante do Adam que divide o passo pelo maior gradiente recente (norma infinita), e não pela média dos quadrados (norma L2); útil quando a escala dos gradientes varia muito |
+| **Nadam** | Adam com o gradiente acelerado de Nesterov, que mede o gradiente um passo à frente; bom com gradientes esparsos, em que quase todos os valores são zero |
 
 ### 3.17 Métricas de desempenho
 
@@ -1860,7 +1983,7 @@ São as mesmas da MLP (seção 2.5): ReLU, sigmoid, tangente hiperbólica e soft
 
 ### 3.18 Épocas e tamanho do lote (*batch size*)
 
-| Conceito | Definição | Trade-off |
+| Conceito | Definição | O que se ganha e o que se perde |
 |---|---|---|
 | **Época** | Uma passagem completa de todo o conjunto de treinamento pela rede | Com mais épocas, a rede aprende padrões mais complexos, mas pode cair em overfitting |
 | **Tamanho do lote** (*batch size*) | Quantidade de amostras processadas em paralelo antes de atualizar os pesos | Maior: acelera o treino, mas exige mais memória. Menor: atualiza mais vezes e ajuda a escapar de mínimos locais, mas deixa o treino mais lento |
@@ -1879,8 +2002,8 @@ observar o efeito no desempenho.
 
 | | MLP | CNN |
 |---|---|---|
-| Tipo | Feedforward, densamente conectada | Convolucional |
-| Como extrai características | Não extrai: cada neurônio se liga a todos os da camada seguinte e recebe os pixels como estão | A convolução extrai as características e o pooling reduz a dimensionalidade |
+| Tipo | Densamente conectada: cada neurônio se liga a todos os da camada seguinte | Convolucional: cada neurônio vê só um trecho da camada anterior |
+| Como extrai características | Não extrai: recebe os pixels como estão | A convolução extrai as características e o pooling reduz a dimensionalidade |
 | Adequada para | Classificação simples | Classificação de imagens |
 
 ### 4.3 Pré-processamento (MNIST)
@@ -1996,9 +2119,9 @@ A tabela aplica essa fórmula a quatro veículos de exemplo e aos três neurôni
 Dois pontos dessa tabela:
 
 - **Cada neurônio cobre uma região.** Os veículos em que A vence formam a região de A, e o mesmo vale para B e C.
-  O espaço inteiro fica dividido assim, e a fronteira entre duas regiões é a mediatriz do segmento que liga os
-  dois vetores de pesos. Essa divisão se chama diagrama de Voronoi. A "sensibilidade" do material é isso: um
-  neurônio é sensível aos padrões que caem na região dele.
+  O espaço inteiro fica dividido assim. A fronteira entre duas regiões é a mediatriz do segmento que liga os dois
+  vetores de pesos, isto é, a reta que cruza esse segmento no meio, em ângulo reto. Essa divisão se chama diagrama
+  de Voronoi. A "sensibilidade" do material é isso: um neurônio é sensível aos padrões que caem na região dele.
 - **Sempre existe um vencedor, mesmo que ninguém esteja perto.** O veículo (0,80 ; 0,30) está a 0,283 de B, quatro
   vezes a distância entre os outros três e os seus vencedores (0,071), e é atribuído a B do mesmo jeito. O valor
   da menor distância também é informação: se for grande, o dado é atípico para o mapa, o que permite usar a RNC
@@ -2101,7 +2224,7 @@ da seção 5.3, é o caso do neurônio C, que é vizinho de B na grade e também
 
 | Problema | O que acontece | Como evitar |
 |---|---|---|
-| **Neurônio morto** | Um neurônio inicializado longe de todos os dados nunca vence, então nunca aprende e fica inútil | Inicializar os pesos dentro da faixa dos dados; usar vizinhança larga no início do treino; variante com consciência (DeSieno, 1988) |
+| **Neurônio morto** | Um neurônio inicializado longe de todos os dados nunca vence, então nunca aprende e fica inútil | Inicializar os pesos dentro da faixa dos dados; usar vizinhança larga no início do treino; usar a variante com consciência, que penaliza quem vence demais (DeSieno, 1988) |
 | **Poucos neurônios** | Cada região fica grande e grupos diferentes acabam no mesmo neurônio | Aumentar a grade |
 | **Neurônios demais** | Cada neurônio cobre poucos dados e o mapa fragmenta grupos que deveriam estar juntos | Reduzir a grade e avaliar a coesão dos grupos (seção 5.6) |
 | **Atributos em escalas diferentes** | Um atributo domina a distância (item 4) | Normalizar antes de treinar |
@@ -2277,15 +2400,15 @@ eixo seriam necessários 10⁷⁸⁴ exemplos.
 
 ```
 Camada de Entrada  →  Camada Competitiva  →  Camada de Saída
-(1 neurônio por        (1 neurônio por         (1 neurônio por
- dimensão do dado)      grupo/cluster)          classe/categoria)
+(1 neurônio por        (1 neurônio por         (mapa que mostra
+ dimensão do dado)      grupo/cluster)          quem venceu)
 ```
 
 | Componente | Papel |
 |---|---|
 | **Neurônios de entrada** | Recebem os dados brutos ou pré-processados. Há um neurônio por dimensão: dados com 10 dimensões pedem 10 |
 | **Neurônios competitivos** | São o centro da RNC. Cada um tem um vetor de pesos, que é a posição dele no espaço de entrada, e se especializa numa região |
-| **Neurônios de saída** | Formam o mapa (grade 2D ou multidimensional); ativados pela similaridade entre pesos e entrada |
+| **Neurônios de saída** | Mostram o resultado da competição num mapa com o formato da grade (ver a observação no fim da seção) |
 | **Conexões** | Entrada → todos os competitivos; competitivos → saída |
 
 ![Arquitetura da Rede Neural Competitiva](arquitetura_rnc.png)
@@ -2295,6 +2418,11 @@ ligam aos 16 neurônios da grade. Vence o neurônio com os pesos mais próximos 
 se aproximam desse dado. Não há viés (*bias*, na figura), porque o neurônio competitivo mede distância em vez de
 fazer soma ponderada. O −b tracejado mostra onde ele entraria na variante com consciência (DeSieno, 1988), que
 penaliza quem vence demais.
+
+> **Diferença em relação ao material:** o PDF descreve a saída de dois jeitos, como um neurônio por classe e como a
+> grade que forma o mapa, com pesos próprios. Na rede de Kohonen, os pesos e a grade são da camada competitiva, e a
+> saída só informa qual neurônio venceu, como na figura. Ela dá o grupo do dado, e não uma classe: para ter classes,
+> alguém precisa dar nome aos grupos depois do treino.
 
 ### 5.4 Algoritmo de Kohonen: os 6 passos
 
@@ -2517,8 +2645,8 @@ ordem dos elementos importa, como em séries temporais, linguagem natural e proc
 
 > **O conceito é geral, mas o exercício é de previsão.** A RNT serve para qualquer dado sequencial, e o material lista
 > cinco áreas de aplicação (seção 6.2). Já a parte prática da unidade trata de prever uma série histórica: a janela de
-> previsão (`janela_prev`), as métricas MSE, MAE e R² (seção 6.8) e a base de cotações. De um caso para outro, o que
-> muda é basicamente a camada de saída (seção 6.3.3).
+> previsão (`janela_prev`, quantos valores passados a rede usa para prever o próximo), as métricas MSE, MAE e R² (seção
+> 6.8) e a base de cotações. De um caso para outro, o que muda é basicamente a camada de saída (seção 6.3.3).
 
 ### 6.1.1 A conexão recorrente, em detalhe
 
@@ -2657,7 +2785,7 @@ A última linha é a diferença que mais importa. Apresente o número 30 a um ne
 coisa. Com um neurônio temporal, a resposta depende de a série vir subindo (10, 20, 30) ou caindo (50, 40, 30). O
 contexto muda a resposta, e o contexto está no potencial de memória.
 
-> **Cuidado com a palavra "armazenar":** o potencial de memória é um resumo comprimido, e não um histórico. Perguntar
+> **Cuidado com a palavra "armazenar":** o potencial de memória é um resumo comprimido, e não um histórico. A pergunta
 > "qual era o valor de três instantes atrás?" não tem resposta, porque aquele valor virou parte de um número, misturado
 > com os demais.
 
@@ -2765,8 +2893,8 @@ acontecem em momentos diferentes:
 
 | Retroalimentação | Quando acontece | O que circula | Em que direção |
 |---|---|---|---|
-| **1. De estado** | sempre, inclusive em produção | o estado `h(t−1)` | para frente no tempo: do instante 1 para o 2, do 2 para o 3 |
-| **2. Do erro (BPTT)** | só durante o treinamento | o gradiente do erro | para trás no tempo: do último instante de volta ao primeiro |
+| **1. De estado** | sempre, no treino e no uso | o estado `h(t−1)` | para frente no tempo: do instante 1 para o 2, do 2 para o 3 |
+| **2. Do erro** (BPTT, *Backpropagation Through Time*, seção 6.5) | só durante o treinamento | o gradiente do erro | para trás no tempo: do último instante de volta ao primeiro |
 | **3. Da saída** | só em uso autorregressivo | a própria previsão da rede | de volta à entrada, como o próximo dado |
 
 No uso normal, nada flui para trás: o instante 3 usa o estado deixado pelo 2. O "para trás" do material se refere ao
@@ -2837,14 +2965,23 @@ O exemplo tem três instantes e um neurônio com `f = tanh`, `W = 0,5`, `U = 0,8
 | `h(3)` | 0,236187 |
 | Perda `(h(3) − alvo)²` | 0,001309 |
 
-Decompondo o gradiente de `U` em uma parcela por instante:
+A regra é a da seção 2.10: o gradiente de um peso é o erro do neurônio vezes o valor que entrou por ele. Aqui, quem entra
+por `U` é o estado do instante anterior. O erro sai do instante 3 e volta no tempo, e a cada instante é multiplicado por
+`U` e pela derivada da tanh, que é 1 − h²:
 
-| Instante em que `U` foi usado | Contribuição para o gradiente |
-|---|---|
-| 3 (o mais recente) | **+0,03764752** |
-| 2 | +0,01759587 |
-| 1 | +0,00000000 (zero só porque `h(0) = 0`) |
-| **Soma** | **+0,05524339** |
+```
+erro no instante 3 = 2 × (h(3) − alvo) × (1 − h(3)²)       = 2 × 0,036187 × 0,944216     = 0,068336
+erro no instante 2 = erro no instante 3 × U × (1 − h(2)²)  = 0,068336 × 0,8 × 0,696493   = 0,038077
+```
+
+A tabela dá a parcela de cada instante, calculada com os valores sem arredondar:
+
+| Instante em que `U` foi usado | Conta | Contribuição para o gradiente |
+|---|---|---|
+| 3 (o mais recente) | erro no instante 3 × `h(2)` = 0,068336 × 0,550915 | **+0,03764752** |
+| 2 | erro no instante 2 × `h(1)` = 0,038077 × 0,462117 | +0,01759587 |
+| 1 | erro no instante 1 × `h(0)`, e `h(0)` é 0 neste exemplo | 0 |
+| **Soma** | | **+0,05524339** |
 
 A derivada automática do TensorFlow, aplicada a essa mesma rede, devolve o mesmo valor para `U`: 0,05524339.
 
@@ -2931,8 +3068,8 @@ O fator de cada etapa é, aproximadamente, o peso recorrente multiplicado pela d
 | 2,0 | 0,9640 | 0,0707 |
 | 4,0 | 0,9993 | 0,0013 |
 
-Ela chega no máximo a 1, e só em x = 0. Quando o neurônio satura, a derivada despenca. Por isso o *vanishing* é o caso
-comum, e o *exploding* aparece sobretudo quando os pesos recorrentes são grandes.
+Ela chega no máximo a 1, e só em x = 0. Quando a saída encosta em −1 ou 1 (o neurônio satura), a derivada despenca.
+Por isso o *vanishing* é o caso comum, e o *exploding* aparece sobretudo quando os pesos recorrentes são grandes.
 
 #### Os dois se manifestam de formas opostas
 
@@ -2952,7 +3089,7 @@ pode concluir que "a série não tem memória longa" quando o problema era a red
 |---|---|---|
 | **Gradient clipping** | *exploding* | corta o gradiente num teto, por exemplo 1,0 |
 | **TBPTT** (gradiente truncado) | ambos | limita quantas etapas o erro volta, então o fator é elevado a um expoente menor. O preço é não aprender dependências mais longas que o trecho |
-| **Inicialização adequada** | ambos | começar com pesos recorrentes de norma perto de 1 mantém o fator perto de 1 |
+| **Inicialização adequada** | ambos | começar com pesos recorrentes de tamanho (norma) perto de 1 mantém o fator perto de 1 |
 | **LSTM** | sobretudo *vanishing* | muda a célula para criar um caminho com fator perto de 1 |
 
 #### Por que a LSTM ajuda
@@ -3239,9 +3376,13 @@ A base descreve veículos automotores:
 | `Eficiencia` | km/L |
 | `CO2` | gramas por quilômetro (g/km) |
 
-No modelo simples (unidade 5), agrupavam-se cilindrada e eficiência. Agora a mesma estrutura inclui a variável CO₂,
-treina dois modelos na mesma execução e apresenta os resultados e as métricas em conjunto na fase de teste. O trecho
-abaixo é do material; `data` é a tabela (`DataFrame` do pandas) com a base já carregada:
+No modelo simples (unidade 5), agrupavam-se cilindrada e eficiência. Agora a mesma estrutura inclui a variável CO₂ e
+treina dois modelos na mesma execução: um com cilindrada e eficiência, o outro com cilindrada e CO₂.
+
+A vantagem é que os resultados e as métricas dos dois saem juntos na fase de teste. Dá para comparar os agrupamentos e
+procurar novas relações entre as variáveis sem duplicar o código.
+
+O trecho abaixo é do material; `data` é a tabela (`DataFrame` do pandas) com a base já carregada:
 
 ```python
 # Extrair as colunas de interesse
@@ -3263,9 +3404,9 @@ A estrutura do código não muda. Muda só a base carregada:
 | Unidade 6 | Valores de ações, em dólar, ao longo de um período |
 | Unidade 7 | Cotação do dólar, em reais, em um período diferente |
 
-A lição da unidade é que a configuração que funcionou bem para uma série temporal pode não servir para outra. Cada base
-nova pede um novo ajuste da janela de previsão, da função de perda, do otimizador, do número de neurônios LSTM e densos,
-das épocas e do tamanho do lote.
+A lição da unidade é que a configuração que funcionou bem para uma série temporal pode não servir para outra, porque cada
+série tem o próprio ritmo, a própria escala e o próprio nível de ruído. Cada base nova pede um novo ajuste da janela de
+previsão, da função de perda, do otimizador, do número de neurônios LSTM e densos, das épocas e do tamanho do lote.
 
 ---
 
@@ -3403,8 +3544,11 @@ cada escolha:
 | **Lote (*batch*)** | Grupo de amostras processado antes de cada atualização dos pesos |
 | **LSTM** | Célula de memória recorrente que reduz o *vanishing gradient* |
 | **Mapa de características** | Grade 2D produzida por um filtro |
+| **Mínimo local** | Vale da perda menos fundo que o melhor, em que o treino pode ficar preso |
 | **Otimizador** | Algoritmo que ajusta os pesos para diminuir a perda |
+| **Outlier** | Valor muito fora do padrão dos outros |
 | **Overfitting** | O modelo se ajusta demais ao treino e não generaliza |
+| **Padding** | Borda de zeros posta em volta da imagem antes da convolução |
 | **Perceptron** | Neurônio que faz a soma ponderada e a ativação (o material usa o nome para a camada de entrada; ver a seção 2.2) |
 | **Peso (sinapse)** | Valor da conexão entre dois neurônios; é o que a rede aprende |
 | **Pooling** | Redução do mapa de características (padrão: MaxPooling 2×2) |
@@ -3416,6 +3560,7 @@ cada escolha:
 | **Vanishing e exploding gradient** | Gradientes que somem ou explodem ao voltar no tempo em RNTs |
 | **Viés (*bias*)** | Valor somado à soma ponderada do neurônio, também aprendido |
 | **Vizinhança topológica** | Organização dos neurônios competitivos em grade; vizinhos aprendem juntos |
+| **Walk-forward validation** | Validação cruzada para séries temporais: treina no passado e testa no instante seguinte |
 
 ---
 

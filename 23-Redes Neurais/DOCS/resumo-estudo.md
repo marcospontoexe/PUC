@@ -46,7 +46,7 @@ a seção da resposta, cerca de 520 negritos a menos.
 - 6.7: `lote` é o `batch_size` (100 janelas com lote 2 são 50 atualizações por época).
 - 6.7.1: nota de que o script da unidade 6 é só LSTM → Dense, com a densa como saída.
 
-**Rótulos de figuras que ficaram imprecisos** (as imagens não foram alteradas):
+**Rótulos de figuras que ficaram imprecisos** (corrigidos em 2026-12-27 com `scripts-figuras/rotulos_antigos.py`):
 
 - `arquitetura_rnt.png`, painel 3: diz "arquitetura típica da disciplina", mas é uma rede de exemplo.
 - `voronoi_rnc.png`, painel 2: diz "unidade 3× maior"; são os valores que são multiplicados por 3.
@@ -54,7 +54,7 @@ a seção da resposta, cerca de 520 negritos a menos.
 
 ## Sessão 7 (2026-12-24): unidades 1 e 2 ilustradas
 
-A pedido do utilizador (lista em `rascunho.md`): 21 figuras, descritas em [figuras.md](figuras.md), e estas explicações
+A pedido do utilizador (lista em `rascunho.md`): 24 figuras, descritas em [figuras.md](figuras.md), e estas explicações
 novas:
 
 - **1.5:** o que quer dizer "Considera a estrutura espacial?", com um teste no MNIST de pixels embaralhados. Refeito depois
@@ -65,11 +65,28 @@ novas:
   binária. As probabilidades da softmax aparecem com três casas (0,659; 0,242; 0,099), iguais às da conta, também na 2.5.
 - **2.7 (refeita em 2026-12-25):** figura `vale_da_perda` e contas para as curvas de mesma perda, para "íngreme na
   vertical" (direção do mapa, não altura) e para o primeiro passo do SGD.
+- **2.7 (ampliada em 2026-12-27):** a tabela do primeiro passo virou três contas por peso, com a figura
+  `primeiro_passo_sgd`. Todas as curvas dos mapas têm número (saiu a de 0,3). Subseção nova "Dúvidas comuns sobre o
+  gráfico da perda": estrela fora de (0; 0), terrenos que não são tigela (`formatos_da_perda`) e três pesos
+  (`perda_tres_pesos`). O utilizador editou a 2.7 em 2026-12-27 e tirou a frase sobre as direções do mapa: não recolocar.
 - **2.10:** por que o gradiente de um peso depende do que vem depois; por que a derivada da perda é multiplicada pela da
   ativação; taxa de aprendizado; fórmulas do RMSprop e do Adam; a perda termo a termo; "um gradiente por peso" num lote
   de 2 frutas; ciclo completo com figura e pseudocódigo novo.
 - **2.11:** como os pesos são ajustados na validação cruzada e no walk-forward (lote a lote em cada treino; a média é das
   notas, nunca dos pesos).
+
+**Verificação com a `criar-doc` (2026-12-27).** Contas refeitas, trechos de código executados e citações conferidas nos
+PDFs: nenhum erro. O que mudou:
+
+- **2.7:** de onde vem a fórmula do vale (montada para o resumo) e quando um vale assim aparece de verdade.
+- **6.5.1:** a conta de cada parcela do gradiente de `U`, que só tinha o resultado.
+- **5.3:** o material descreve a camada de saída da RNC de dois jeitos; o texto agora avisa e segue a figura.
+- **2.5, 7.2 e 7.3:** respostas que a autoavaliação pedia e o texto não dava. A 7.2 diz quais são os dois pares treinados.
+- Termos explicados na primeira vez (VP, FP e FN, volume, mediatriz, saturar, BPTT, janela de previsão) e quatro verbetes
+  novos no glossário.
+
+Scripts usados: `contas.py` e `citacoes.py`, em [scripts-checagem/](scripts-checagem/). Depois da entrega, o utilizador trocou
+"4² = 16 vezes mais íngreme" por "16 vezes mais íngreme (4²)" na 2.7: manter.
 
 **Edições do próprio utilizador na 2.10, a preservar:** negrito em forward pass e backpropagation no item 5, "no final de
 um lote tira-se a média das perdas", "(SGD)" sem ressalva e "recomendado quando não é uma série temporal".
@@ -213,6 +230,7 @@ Keras de verdade em vez de confiar nas fórmulas.
 | 02 | 7 rodadas de 2 elementos, com os pesos atualizados no fim da época | 7 lotes por época, com uma atualização por lote |
 | 05 | z-score dentro da normalização "entre 0 e 1" | z-score é a padronização, sem limite em 0 e 1 |
 | 08 | `inshape3 = combinacao2.shape[1]` | `combinacao3.shape[1]` (funciona por coincidência, as três têm 2 colunas) |
+| 05 | neurônios de saída como um por classe e também como a grade com pesos próprios | a grade é da camada competitiva; a saída informa o vencedor, que é um grupo |
 | 06 | "RMSdrop" | `RMSprop` |
 | 06 | `lote` é o número de subconjuntos por época | é o tamanho de cada lote (`batch_size`) |
 | 06 | BPTT, TBPTT, RTRL e LSTM como "algoritmos de aprendizado" | os três primeiros são algoritmos; LSTM é arquitetura de célula |

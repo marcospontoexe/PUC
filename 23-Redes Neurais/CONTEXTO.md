@@ -1,6 +1,6 @@
 # CONTEXTO DA SESSÃO
 
-- **Última atualização:** 2026-12-25 23:37
+- **Última atualização:** 2026-12-27 18:58
 - **Sessão nº:** 7
 - **Status geral:** pronto para revisão
 
@@ -17,38 +17,45 @@ verdade, com os modelos treinados e os resultados analisados.
 
 | Tópico | Detalhe em | Estado |
 |---|---|---|
-| **Resumo de estudo** | [DOCS/resumo-estudo.md](DOCS/resumo-estudo.md) | unidades 01 a 06 aprofundadas; a **03 foi reorganizada por inteiro** (3.1 a 3.18); **07 e 08 ainda no nível básico**. **Revisado por inteiro na sessão 6** com a skill `criar-doc`. **Sessão 7:** 21 figuras novas e explicações ampliadas nas unidades 1 e 2 (seções 1.1, 1.2, 1.5, 2.2, 2.3, 2.5 a 2.7 e 2.9 a 2.11) |
+| **Resumo de estudo** | [DOCS/resumo-estudo.md](DOCS/resumo-estudo.md) | unidades 01 a 06 aprofundadas; a **03 foi reorganizada por inteiro** (3.1 a 3.18); **07 e 08 ainda no nível básico**. **Revisado por inteiro com a skill `criar-doc`** na sessão 6 e de novo em 2026-12-27. **Sessão 7:** 24 figuras novas e explicações ampliadas nas unidades 1 e 2 (seções 1.1, 1.2, 1.5, 2.2, 2.3, 2.5 a 2.7 e 2.9 a 2.11) |
 | **Atividade Somativa 1** (MLP × CNN, unidade 04) | [DOCS/atividade-1-mlp-cnn.md](DOCS/atividade-1-mlp-cnn.md) | **concluída**: relatório em [atividade_1/](atividade_1/), com o nome na capa |
 | **Notebook de portfólio e post do LinkedIn** | [DOCS/notebook-e-linkedin.md](DOCS/notebook-e-linkedin.md) | prontos e executados |
 | **Atividade da unidade 05** (RNC) | [DOCS/atividade-unidade-5-rnc.md](DOCS/atividade-unidade-5-rnc.md) | parâmetros ajustados e saídas analisadas; **relatório não montado** |
 | **Atividade formativa da unidade 06** (RNT) | [DOCS/atividade-unidade-6-rnt.md](DOCS/atividade-unidade-6-rnt.md) | **concluída**: parâmetros ajustados e relatório entregue |
 | **Atividade formativa da unidade 07** (RNC + RNT) | [DOCS/atividade-unidade-7.md](DOCS/atividade-unidade-7.md) | **concluída**: as duas partes ajustadas e relatório entregue |
 | **Atividade Somativa 2** (unidade 08, RNC + RNT) | [DOCS/atividade-somativa-2.md](DOCS/atividade-somativa-2.md) | **concluída**: markdown e `.docx` entregues, com o nome na capa |
-| **As 29 figuras do Resumo** (8 na raiz, 21 em [figuras/](figuras/)) | [DOCS/figuras.md](DOCS/figuras.md) | todas geradas, conferidas e inseridas |
+| **As 32 figuras do Resumo** (8 na raiz, 24 em [figuras/](figuras/)) | [DOCS/figuras.md](DOCS/figuras.md) | todas geradas, conferidas e inseridas |
 
 ## 3. Em andamento 🔧
 
-Nada pela metade. O último pedido (ilustrar e explicar melhor as unidades 1 e 2 do
-[Resumo.md](Resumo.md)) foi entregue em 2026-12-24 e aguarda a leitura do utilizador.
-Ajustes pedidos na leitura, já feitos:
+Nada pela metade. O utilizador está **lendo o [Resumo.md](Resumo.md) em ordem** e manda as dúvidas de cada seção. A
+leitura está na **2.7**: em 2026-12-27, às 18:56, a frase das "16 vezes mais íngreme (4²)" foi ajustada pelo próprio
+utilizador (manter assim). A seguir vêm a 2.8 à 2.12; destas, a 2.9, a 2.10 e a 2.11 já foram ampliadas na sessão 7.
+
+O último pedido foi **verificar o Resumo inteiro com a `criar-doc`**, e está concluído: nenhum erro de conta, link, citação ou
+código; as lacunas de explicação foram preenchidas. Detalhe em [DOCS/resumo-estudo.md](DOCS/resumo-estudo.md),
+"Verificação com a `criar-doc` (2026-12-27)".
+
+Ajustes pedidos na leitura, já feitos (detalhe em [DOCS/resumo-estudo.md](DOCS/resumo-estudo.md), "Sessão 7"):
 
 - 1.5: separa treinar com pixels embaralhados de só testar com eles.
 - 2.6: explica as duas linhas da entropia cruzada binária e usa os mesmos números nas barras e na conta.
-- 2.7: figura nova do vale da perda, com contas para as curvas, a inclinação e o gradiente.
+- 2.7: origem da fórmula da perda, figura do vale, primeiro passo do SGD conta por conta e respostas a três dúvidas
+  (estrela em (0; 0), forma de tigela, três pesos).
+
+O [rascunho.md](rascunho.md) guarda os pedidos do utilizador antes de irem para o chat. **Tudo o que está lá hoje já foi feito**,
+inclusive a origem da equação da perda (2026-12-27) e o item da CNN com a `foto.png` (2026-09-22).
 
 ## 4. Próximos passos (planejado) 📋
 
-1. **Ajustar o que o utilizador apontar** na leitura das unidades 1 e 2 (ver "Sessão 7" em
-   [DOCS/resumo-estudo.md](DOCS/resumo-estudo.md)).
+1. **Ajustar o que o utilizador apontar** na leitura da unidade 2, a partir da 2.7 (ver seção 3).
 2. **Aprofundar as unidades 07 e 08** no [Resumo.md](Resumo.md), no mesmo nível das unidades 02,
-   03, 05 e 06. Ver o padrão em [DOCS/resumo-estudo.md](DOCS/resumo-estudo.md).
-3. **Corrigir três rótulos de figuras** que ficaram diferentes do texto revisado (lista em
-   [DOCS/resumo-estudo.md](DOCS/resumo-estudo.md), seção "Revisão da sessão 6"). Exige reescrever os
-   scripts dessas figuras, que se perderam (ver seção 7).
-4. **Montar o relatório da atividade da unidade 05** (DOCX ou PDF, para o AVA). Todos os dados,
+   03, 05 e 06. Ver o padrão em [DOCS/resumo-estudo.md](DOCS/resumo-estudo.md). Começar pela 8.2, que fala em salvar e
+   carregar o modelo sem mostrar o código.
+3. **Montar o relatório da atividade da unidade 05** (DOCX ou PDF, para o AVA). Todos os dados,
    tabelas e a figura já existem — ver [DOCS/atividade-unidade-5-rnc.md](DOCS/atividade-unidade-5-rnc.md).
-5. **Decidir sobre `Resumo.md.bak`** (154 KB, na raiz).
-6. Opcional: limpar a pasta duplicada `C:\RN\RN`, resquício da extração do `.rar`.
+4. **Decidir sobre `Resumo.md.bak`** (154 KB, na raiz).
+5. Opcional: limpar a pasta duplicada `C:\RN\RN`, resquício da extração do `.rar`.
 
 ## 5. Decisões e raciocínio 🧠
 
@@ -59,6 +66,10 @@ Decisões que valem para o projeto inteiro. As específicas de cada tópico est�
   `S5_RNC.py`, as bases de dados nem resultados de atividade. O utilizador removeu esse conteúdo
   de propósito. **Não reintroduzir sem pedido explícito.** Referências ao código das unidades 07/08
   que já estavam lá são aceitáveis.
+- **O utilizador edita o Resumo entre um pedido e outro.** Rodar `git diff Resumo.md` antes de mexer e preservar
+  essas mudanças. A preferência é por parágrafos curtos e listas. Uma frase da 2.7 foi tirada de propósito.
+- **Dúvida do utilizador vira conteúdo do Resumo**, não só resposta no chat: conta com números, um passo por linha, e figura.
+  Toda curva ou linha de um gráfico precisa ter o significado ou o valor escrito nela.
 - **O utilizador vem removendo as ⭐ dos títulos** do Resumo. Não acrescentar estrelas em seções novas.
 - **Todo número que entra no Resumo ou num relatório é conferido por script antes de ser escrito.**
   Vários dos achados mais importantes vieram de medir em vez de supor. Manter essa prática.
@@ -91,23 +102,26 @@ Decisões que valem para o projeto inteiro. As específicas de cada tópico est�
 - **Git não está no PATH do PowerShell.** No Git Bash o `git` funciona. No PowerShell, usar o
   binário do GitHub Desktop:
   `C:\Users\marcos\AppData\Local\GitHubDesktop\app-3.6.5\resources\app\git\cmd\git.exe`
-- **Node.js não está instalado.** Isso importa para a skill `dataviz`, cujo validador de paleta é em
-  Node; foi portado para Python (ver [DOCS/figuras.md](DOCS/figuras.md)).
-- **Git, estado real:** branch `main`. **O utilizador vem commitando o trabalho.** Pendente de commit
-  neste momento, da sessão 7: `Resumo.md`, `CONTEXTO.md`, `DOCS/figuras.md`, `DOCS/resumo-estudo.md`,
-  `DOCS/atividade-1-mlp-cnn.md`, `DOCS/atividade-somativa-2.md` e as pastas novas [figuras/](figuras/), [DOCS/scripts-figuras/](DOCS/scripts-figuras/) e
-  [DOCS/scripts-checagem/](DOCS/scripts-checagem/). O `rascunho.md` também
-  está modificado, pelo utilizador. O `Resumo.md` **depende** da pasta `figuras/`: commitar os dois juntos.
+- **Node.js:** instalado em `C:\Program Files\nodejs` (conferido em 2026-12-24). O validador de paleta da skill
+  `dataviz` roda direto; a versão em Python citada em [DOCS/figuras.md](DOCS/figuras.md) era de antes disso.
+- **Git, estado real:** branch `main`. **O utilizador vem commitando o trabalho**; o último commit é `86b8050`
+  (2026-12-26, com as primeiras figuras e os scripts da sessão 7). Pendentes em 2026-12-27: o `Resumo.md`,
+  `figuras/` (3 PNGs novos e 2 alterados), 3 figuras da raiz com rótulo corrigido, `DOCS/` (com 3 scripts novos),
+  `CONTEXTO.md` e o `rascunho.md`, que é do utilizador. O `Resumo.md` **depende** da pasta [figuras/](figuras/): commitar
+  os dois juntos.
 - **Fora do git** (seguindo a orientação das atividades): `C:\RN\` contém as 20 imagens PNG do
   MNIST, o `base_veiculos.csv` e as séries `serie_treinamento.csv` / `serie_teste.csv`.
 
 ## 7. Bloqueios e pendências ⚠️
 
 - **Nenhum bloqueio técnico.**
+- **Fora da última verificação do Resumo:** não foram repetidos os treinos por trás dos números da 1.2, da 1.5 e da 2.11, nem a
+  renderização dos dois diagramas Mermaid (conferidos nas sessões 6 e 7, sem mudança desde então).
 - **Scripts perdidos:** os geradores das 8 figuras antigas (as da raiz) viviam no scratchpad de outra
   sessão e não foram encontrados neste PC em 2026-12-24. As imagens estão intactas. Para mudar alguma, é
-  preciso reescrever o script com os parâmetros de [DOCS/figuras.md](DOCS/figuras.md).
-- As 21 figuras da sessão 7 não têm esse problema: os scripts estão em
+  preciso reescrever o script com os parâmetros de [DOCS/figuras.md](DOCS/figuras.md). Para trocar só um rótulo, basta
+  o [rotulos_antigos.py](DOCS/scripts-figuras/rotulos_antigos.py).
+- As 24 figuras da sessão 7 não têm esse problema: os scripts estão em
   [DOCS/scripts-figuras/](DOCS/scripts-figuras/).
 - Os scripts de busca de parâmetros das atividades (nomes nos ficheiros de [DOCS/](DOCS/)) também não foram
   encontrados neste PC em 2026-12-24. Os resultados deles estão registados nesses ficheiros.
@@ -135,6 +149,9 @@ $env:MPLBACKEND = "Agg"
 & "C:\Users\marcos\anaconda3\python.exe" "DOCS\scripts-checagem\checa.py" Resumo.md .
 # executar os trechos de código do Resumo (rodar com numpy e depois com keras)
 & "C:\Users\marcos\anaconda3\python.exe" "DOCS\scripts-checagem\roda_trechos.py" Resumo.md numpy
+# refazer as contas do Resumo que não dependem de treino, para comparar com o texto
+& "C:\Users\marcos\anaconda3\python.exe" "DOCS\scripts-checagem\contas.py"
+# conferir as citações do material nos PDFs: citacoes.py, na mesma pasta (só no Git Bash, por causa do pdftotext)
 
 # git (não está no PATH do PowerShell)
 $git = "C:\Users\marcos\AppData\Local\GitHubDesktop\app-3.6.5\resources\app\git\cmd\git.exe"
@@ -148,9 +165,9 @@ Reabrir o Spyder (fluxo oficial da disciplina): Anaconda Navigator → aba Home 
 Leia este ficheiro e abra **apenas** o ficheiro de [DOCS/](DOCS/) correspondente ao que for pedido;
 não é preciso ler todos.
 
-**Todas as atividades da disciplina estão concluídas.** O caminho mais provável de continuação é o
-**passo 2 da seção 4**: aprofundar as unidades 07 e 08 no [Resumo.md](Resumo.md), que continuam no
-nível básico enquanto as unidades 01 a 06 já foram trabalhadas a fundo.
+O caminho mais provável é o **passo 1 da seção 4**: responder às próximas dúvidas da leitura da unidade 2 e levá-las
+para o [Resumo.md](Resumo.md). Terminada a leitura, vem o **passo 2**: aprofundar as unidades 07 e 08, que continuam
+no nível básico. Das atividades, só falta montar o relatório da unidade 05 (passo 3).
 
 O roteiro que funcionou nas quatro atividades práticas — ler o enunciado, rodar o código como está,
 diagnosticar, buscar parâmetros por varredura com semente fixa e critério declarado antes de ver os
