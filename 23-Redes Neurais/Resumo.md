@@ -451,7 +451,7 @@ curva não melhora a rede. Para a perda cair, é preciso passar para uma curva m
 
 As cinco curvas do mapa são só uma amostra: entre uma e outra há infinitas outras, uma para cada valor de perda. Entre a
 de 1,5 e a de 4, por exemplo, passa a da perda 2, onde está o ponto (2; 0): (2² + 15 × 0²) ÷ 2 = 2. As demais não foram
-desenhadas só para não poluir o grafico.
+desenhadas só para não poluir o gráfico.
 
 Compare um passo de tamanho 1 em cada direção, saindo do fundo, onde a perda é 0:
 
@@ -468,7 +468,7 @@ No mapa, o sinal disso é o espaço entre as curvas:
 * onde estão apertadas, a perda muda depressa.
 * onde estão afastadas, muda devagar.
 
-**Onde entra o gradiente:** O gráfico anterior é da perda. O gradiente é a inclinação (que tem um sinal positivo ou negatio) desse terreno no ponto em que a rede está,
+**Onde entra o gradiente:** O gráfico anterior é da perda. O gradiente é a inclinação (que tem um sinal positivo ou negativo) desse terreno no ponto em que a rede está,
 com um valor para cada peso. O tamanho diz quão íngreme é aquela direção.
 
 O sinal diz o que acontece ao aumentar o peso:
@@ -877,7 +877,25 @@ Saída:
 ```
 
 A rede estima 58,9% de chance de ser maçã. O neurônio `h2` ficou em 0 para esta amostra, e isso é normal:
-é assim que a ReLU introduz a não linearidade.
+com outra fruta, ele pode ligar.
+
+É desse liga e desliga que vem a não linearidade da ReLU. Numa conta linear, cada entrada tem sempre o mesmo efeito no
+resultado. A ReLU quebra isso porque zera a soma negativa e deixa passar a positiva. Assim, a conta que chega à saída
+depende de quais neurônios ligaram:
+
+| Caso | `h1` | `h2` | Conta da saída |
+|---|---|---|---|
+| Com ReLU, esta fruta | ligado | desligado | z = 0,35·x1 − 0,14·x2 + 0,12 |
+| Com ReLU, uma fruta de massa 0,2 e cor 0,9 | ligado | ligado | z = 0,08·x1 + 0,40·x2 + 0,03 |
+| Sem ReLU, qualquer fruta | passa direto | passa direto | z = 0,08·x1 + 0,40·x2 + 0,03 |
+
+Cada conta sai de colocar as fórmulas dos neurônios ligados dentro da fórmula da saída. Na primeira linha, só o `h1`
+entra: 0,7 × (0,5·x1 − 0,2·x2 + 0,1) + 0,05. As outras duas são iguais porque, com os dois ligados, a ReLU não altera
+nada.
+
+Com os mesmos pesos, mais cor (`x2`) diminui a chance de ser maçã na primeira fruta (−0,14) e aumenta na segunda (+0,40).
+Sem a ReLU, a conta seria uma só para todas. Um único neurônio, com pesos 0,08 e 0,40, faria o trabalho dos dois
+ocultos, e empilhar mais camadas não mudaria nada.
 
 **4. A perda dessa amostra.** A rede respondeu 58,9% de chance de ser maçã. A perda dá uma nota a essa resposta,
 comparando-a com o rótulo verdadeiro, `y`. Como só há duas respostas possíveis, maçã (1) ou não (0), a função usada é
@@ -932,7 +950,7 @@ h2 = ReLU(0,2 × (−0,3) + 0,9 × 0,6 − 0,1)     = 0,38
 ŷ  = Sigmoid(0,02 × 0,7 + 0,38 × 0,9 + 0,05)  = Sigmoid(0,406) ≈ 0,600
 
 perda da fruta 2 = −ln(1 − ŷ)                 = 0,9166   (com ŷ sem arredondar)
-perda do lote    = (0,5301 + 0,9166) ÷ 2      ≈ 0,723
+perda do lote    = (0,530 + 0,9166) ÷ 2      ≈ 0,723
 ```
 
 "Um gradiente por peso" quer dizer que a backpropagation não devolve um número só para a rede inteira. Esta rede tem 9
@@ -1047,9 +1065,21 @@ Somam à função de perda uma penalidade pelo tamanho dos pesos, o que força a
 - **Por que funciona:** pesos muito grandes fazem a rede reagir de forma extrema a pequenas variações da
   entrada, sinal de que ela está decorando o ruído do treino. Penalizá-los suaviza o modelo.
 
-A figura mostra de onde vem a diferença. Em cima está a força com que cada penalidade puxa um peso para zero,
-conforme o tamanho dele. Embaixo está o resultado num neurônio com 8 entradas, em que só a 1, a 4 e a 6 influenciam a
-resposta.
+**O que é o alpha.** É a força da penalidade, um número escolhido antes do treino:
+
+```
+perda total = erro da previsão + alpha × penalidade
+```
+
+Com alpha 0, não há penalidade. Quanto maior ele for, menores ficam os pesos. Se for grande demais, encolher os pesos
+passa a valer mais que acertar, e a rede deixa de aprender. No exemplo da próxima figura, o peso da entrada 1 vale 1,75
+sem penalidade. Com a L1, ele cai para 1,45 com alpha 0,3, para 0,75 com alpha 1 e chega a zero com alpha 2.
+
+Não há um valor certo para todos os casos: testam-se alguns e fica o que der o melhor resultado na validação.
+
+A figura mostra de onde vem a diferença entre a L1 e a L2. Em cima está a força com que cada penalidade puxa um peso
+para zero, conforme o tamanho dele. Embaixo está o resultado num neurônio com 8 entradas, em que só a 1, a 4 e a 6
+influenciam a resposta.
 
 ![Como L1 e L2 puxam os pesos para zero](figuras/regularizacao_l1_l2.png)
 
@@ -1060,14 +1090,15 @@ resposta.
   um terço: o da entrada 1 vai de 1,75 para 1,17, e o da 7, de −0,42 para −0,28. Nenhum zera.
 
 Fonte: simulação feita para este resumo, com 40 amostras e entradas sem correlação entre si, nos modelos
-`LinearRegression` (sem penalidade), `Lasso` (L1, alpha = 0,3) e `Ridge` (L2, alpha = 20) do scikit-learn. Numa
-rede treinada no Keras com SGD ou Adam, os pesos com L1 ficam muito perto de zero, mas raramente em zero exato.
+`LinearRegression` (sem penalidade), `Lasso` (L1, alpha = 0,3) e `Ridge` (L2, alpha = 20) do scikit-learn. Os dois
+alphas não se comparam, porque o `Lasso` usa a média dos erros das amostras, e o `Ridge`, a soma. Numa rede treinada no
+Keras com SGD ou Adam, os pesos com L1 ficam muito perto de zero, mas raramente em zero exato.
 
 ```python
 from tensorflow.keras.layers import Dense
 from tensorflow.keras.regularizers import l2
 
-# 0.01 é a força da penalidade: quanto maior, menores ficam os pesos
+# 0.01 é o alpha, a força da penalidade: quanto maior, menores ficam os pesos
 model.add(Dense(128, activation='relu', kernel_regularizer=l2(0.01)))
 ```
 
