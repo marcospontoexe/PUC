@@ -93,16 +93,36 @@ def ciclo_completo():
 
 # ---- 2.11: validação cruzada
 def cruzada():
-    fig, ax = tela(11.6, 8.0, 'Validação cruzada: 5 treinos separados, e a média é das notas', 'base de câncer de mama do scikit-learn, 569 exames em 5 partes; a parte de teste muda a cada rodada')
-    painel(ax, 3, 18.5, 110, 51.5); ac = D['kfold']; X = [22+i*8.6 for i in range(5)]
-    for x, i in zip(X, range(5)): ax.text(x, 66.6, f'parte {i+1}', ha='center', va='center', fontsize=9.4, color=SEC)
-    ax.text(79.5, 66.6, 'o que acontece com os pesos', ha='center', va='center', fontsize=9.8, weight='bold'); ax.text(104.5, 66.6, 'nota no teste', ha='center', va='center', fontsize=9.8, weight='bold')
+    ac = D['kfold']; n = [114]*4 + [113]                                    # exames na parte de teste de cada rodada
+    erros = [round((1-a)*k) for a, k in zip(ac, n)]; m = 100*np.mean(ac)
+    assert all(abs(1-e/k-a) < 1e-9 for e, k, a in zip(erros, n, ac)); print('kfold', np.round(ac, 4), 'erros', erros, 'media', m)
+    fig, ax = tela(11.6, 10.6, 'Validação cruzada, passo a passo', 'base de câncer de mama do scikit-learn: 569 exames divididos em 5 partes')
+    # A: os quatro passos de uma rodada, com os mesmos números da lista do texto
+    painel(ax, 3, 66, 110, 29.5, 'A. Uma rodada por dentro', 'exemplo: a rodada 1, em que a parte 1 fica para o teste')
+    P = [(17, 'Cria o modelo', 'com pesos sorteados', SEC, 'white', ()), (44.7, 'Treina', 'os pesos mudam a cada lote', AZUL, AZUL_C, (2, 3, 4, 5)),
+         (72.3, 'Testa', 'os pesos não mudam mais', LARANJA, LARANJA_C, (1,)), (99.5, 'Guarda a nota', 'e descarta o modelo', VERDE, VERDE_C, ())]
+    for i, (x, t, s, c, fundo, partes) in enumerate(P):
+        caixa(ax, x, 77.3, 23, 17.4, '', c, fundo); no(ax, x-8.6, 83, 1.7, str(i+1), c, c if c != SEC else SEC, fs=10, color='white', weight='bold')
+        ax.text(x-5.6, 83, t, fontsize=11, weight='bold', va='center', zorder=5); ax.text(x, 78.6, s, fontsize=9.4, ha='center', va='center', zorder=5)
+        if partes: ax.text(x, 75.6, 'com as partes' if len(partes) > 1 else 'com a parte', fontsize=8.8, color=SEC, ha='center', va='center', zorder=5)
+        for k, p in enumerate(partes): caixa(ax, x+(k-(len(partes)-1)/2)*4.8, 71.6, 4, 3.8, str(p), c, 'white', fs=9.6, z=5)
+        if i < 3: seta(ax, (x+11.9, 77.3), (P[i+1][0]-11.9, 77.3), ms=11)
+    ax.text(17, 71.6, 'nenhum dado usado ainda', fontsize=8.8, color=SEC, ha='center', va='center', zorder=5); ax.text(99.5, 71.9, num(100*ac[0], 1)+'%', fontsize=13, weight='bold', ha='center', va='center', zorder=5)
+    # B: as cinco rodadas, só com o que muda de uma para outra
+    painel(ax, 3, 22.5, 110, 41.5, 'B. As cinco rodadas', 'cada uma repete os passos 1 a 4 com um modelo novo; só muda a parte que fica para o teste')
+    X = [25+i*10.6 for i in range(5)]
+    for i, x in enumerate(X): ax.text(x, 54.4, f'parte {i+1}', ha='center', va='center', fontsize=9.4, color=SEC)
+    ax.text(88, 54.4, 'erros no teste', ha='center', va='center', fontsize=9.4, color=SEC); ax.text(104.5, 54.4, 'nota', ha='center', va='center', fontsize=9.8, weight='bold')
     for r in range(5):
-        y = 60.5-r*8.4; ax.text(6, y, f'rodada {r+1}', fontsize=10, va='center')
-        for i, x in enumerate(X): t = i == r; caixa(ax, x, y, 7.8, 4.8, 'teste' if t else 'treino', LARANJA if t else AZUL, LARANJA_C if t else AZUL_C, fs=9, weight='bold' if t else 'normal')
-        seta(ax, (61.5, y), (64.3, y), ms=9); caixa(ax, 71, y, 12.4, 5.6, 'sorteia pesos\nnovos', SEC, 'white', fs=8.4); seta(ax, (77.3, y), (80, y), ms=9); caixa(ax, 87, y, 13.4, 5.6, 'ajusta a cada\nlote do treino', VERDE, VERDE_C, fs=8.4); seta(ax, (94, y), (98.2, y), ms=9); ax.text(104.5, y, num(100*ac[r], 1)+'%', ha='center', va='center', fontsize=11, weight='bold')
-    ax.text(6, 21, 'no teste os pesos ficam congelados; ao fim da rodada, aquele modelo é descartado', fontsize=9.6, color=SEC, va='center')
-    m = 100*np.mean(ac); print('kfold', np.round(ac, 4), m); caixa(ax, 30, 9.5, 53, 11, f'média das 5 notas = {num(m, 1)}%\né a estimativa de desempenho', LARANJA, LARANJA_C, fs=10.8, linespacing=1.5); caixa(ax, 86, 9.5, 53, 11, 'modelo final: um treino novo,\ncom os 100% dos dados', VERDE, VERDE_C, fs=10.8, linespacing=1.5); seta(ax, (56.8, 9.5), (59.2, 9.5), ms=10); salva(fig, 'validacao_cruzada.png')
+        y = 49.6-r*5.7; ax.text(6, y, f'rodada {r+1}', fontsize=10, va='center')
+        for i, x in enumerate(X): t = i == r; caixa(ax, x, y, 9.6, 4, 'teste' if t else 'treino', LARANJA if t else AZUL, LARANJA_C if t else AZUL_C, fs=9, weight='bold' if t else 'normal')
+        seta(ax, (73.6, y), (78.4, y), ms=9); ax.text(88, y, f'{erros[r]} de {n[r]} exames', ha='center', va='center', fontsize=9.6); ax.text(104.5, y, num(100*ac[r], 1)+'%', ha='center', va='center', fontsize=11, weight='bold')
+    # C: o que fica no fim
+    painel(ax, 3, 2.5, 110, 18, 'C. Depois das rodadas')
+    caixa(ax, 28.5, 9.3, 46, 9, f'média das 5 notas = {num(m, 1)}%\né a nota da configuração, não de um modelo', VERDE, VERDE_C, fs=10, linespacing=1.5)
+    seta(ax, (52.2, 9.3), (62.8, 9.3)); ax.text(57.4, 11.3, 'se for boa', fontsize=9.4, color=SEC, ha='center', va='center')
+    caixa(ax, 87.2, 9.3, 48, 9, 'modelo final: treina do zero com as 5 partes\né ele que vai para o uso', AZUL, AZUL_C, fs=10, linespacing=1.5)
+    salva(fig, 'validacao_cruzada.png')
 
 # ---- 2.11: walk-forward
 def walk():

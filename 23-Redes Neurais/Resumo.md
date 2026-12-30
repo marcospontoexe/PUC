@@ -1135,21 +1135,30 @@ Os pesos das rodadas nunca são somados nem viram média. Cada rodada é um trei
    parte que agora serve de teste.
 2. O modelo treina com k−1 partes, por várias épocas, e os pesos mudam a cada lote.
 3. Os pesos são congelados e o modelo prevê a parte de teste. Sai uma nota.
-4. O modelo é descartado. Fica só a nota.
+4. A nota é guardada, e o modelo é descartado.
 
-A média do final é a das notas:
+![Os quatro passos de uma rodada, as cinco rodadas e o modelo final](figuras/validacao_cruzada.png)
 
-![Cinco rodadas de validação cruzada](figuras/validacao_cruzada.png)
+- **Bloco A:** os quatro passos da lista, com os dados da rodada 1.
+- **Bloco B:** as cinco rodadas. A nota é a porcentagem de acerto no teste. Na rodada 1 foram 5 erros em 114 exames,
+  então (114 − 5) ÷ 114 = 95,6%.
+- **Bloco C:** a média das notas, (95,6 + 97,4 + 96,5 + 96,5 + 98,2) ÷ 5 = 96,8%. Com uma divisão só, a estimativa
+  poderia ter saído 95,6% ou 98,2%, dependendo da sorte.
 
-No exemplo da figura, (95,6 + 97,4 + 96,5 + 96,5 + 98,2) ÷ 5 = 96,8% de acerto. Com uma divisão só, a estimativa
-poderia ter saído 95,6% ou 98,2%, dependendo da sorte.
+**Por que o modelo é descartado.** O objetivo da rodada é dar uma nota à configuração, isto é, às escolhas feitas antes
+do treino: quantos neurônios, quantas épocas, qual o tamanho do lote. A configuração não se perde, porque volta a ser
+usada no treino final. Já ficar com um dos cinco modelos não compensa, por dois motivos:
+
+- **Ele viu menos dados.** O da rodada 1 treinou com 455 exames, e o modelo final treina com os 569.
+- **A nota mais alta pode ser sorte.** Cada modelo foi testado em exames diferentes, e uns são mais fáceis que outros.
+  Da melhor nota para a pior, a diferença é de só 3 erros: 2 em 113 exames contra 5 em 114.
+
+O modelo que vai para o uso sai de um treino a mais, do zero e com todos os dados, usando a configuração aprovada nas
+rodadas. A média das notas é a estimativa do desempenho dele.
 
 Tirar a média dos pesos não funcionaria. Cada rodada parte de um sorteio diferente e chega a uma combinação própria, em
 que os pesos só fazem sentido juntos. Nesse mesmo exemplo, um dos pesos terminou as cinco rodadas valendo 0,205, −0,171,
 −0,220, 0,211 e 0,479. A média, 0,101, não corresponde a nenhuma das redes treinadas.
-
-O modelo que vai para o uso sai de um treino a mais, do zero e com todos os dados, usando a configuração aprovada nas
-rodadas. A média das notas é a estimativa do desempenho dele.
 
 Fonte: treinos feitos para este resumo com a base de câncer de mama do scikit-learn (569 exames, tumor maligno ou
 benigno) e uma MLP de 8 neurônios ocultos, em 30 épocas com lote de 32.
