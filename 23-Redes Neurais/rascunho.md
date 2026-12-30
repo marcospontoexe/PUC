@@ -1,9 +1,4 @@
 
-
-* em "Validação cruzada" e  "Walk-forward validation" exelique como é ajustado os pesos sinapticos, é feito uma média em cada treino e ao final é ajustado, ou é ajustado em tempo real, tambem faça uma ilustração para exemplificar melhor cada metodo
-
-
-
 ####
 
 

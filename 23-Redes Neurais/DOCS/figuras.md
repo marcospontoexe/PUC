@@ -36,6 +36,9 @@ pasta da variável `DESTINO_FIGURAS`.
   duas exceções: `perda_tres_pesos` soma 5 × peso 3², e `formatos_da_perda` usa o MSE de duas redes reais em x = −2 a 2:
   `w·x + b` com alvo 2x + 1, e `w2·tanh(w1·x)` com alvo 2·tanh(x). Os caminhos do SGD nela saem de (−0,7; 1,4) e
   (−1,4; 0,7), com taxa 0,05 e 400 passos; outros inícios podem cair no mesmo fundo e desmentir a legenda.
+- `validacao_cruzada` (refeita em 2026-12-29) tem três blocos: A, uma rodada por dentro; B, as cinco rodadas; C, o modelo
+  final. Os quatro passos do bloco A têm os mesmos números da lista da 2.11. O tamanho das partes de teste (114 e 113) está
+  fixo no `passo.py`, e um `assert` para o script se as notas do JSON não baterem com ele.
 - Em `otimizadores`, as taxas foram escolhidas à mão para o caminho ficar visível. O texto avisa que não é um ranking.
 
 ## As oito figuras

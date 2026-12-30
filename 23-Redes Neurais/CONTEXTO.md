@@ -1,6 +1,6 @@
 # CONTEXTO DA SESSÃO
 
-- **Última atualização:** 2026-12-27 18:58
+- **Última atualização:** 2026-12-29 23:40
 - **Sessão nº:** 7
 - **Status geral:** pronto para revisão
 
@@ -29,26 +29,23 @@ verdade, com os modelos treinados e os resultados analisados.
 ## 3. Em andamento 🔧
 
 Nada pela metade. O utilizador está **lendo o [Resumo.md](Resumo.md) em ordem** e manda as dúvidas de cada seção. A
-leitura está na **2.7**: em 2026-12-27, às 18:56, a frase das "16 vezes mais íngreme (4²)" foi ajustada pelo próprio
-utilizador (manter assim). A seguir vêm a 2.8 à 2.12; destas, a 2.9, a 2.10 e a 2.11 já foram ampliadas na sessão 7.
+leitura está na **2.11, na validação cruzada**. A seguir vêm o walk-forward (ainda na 2.11), a 2.12 e a unidade 3.
 
-O último pedido foi **verificar o Resumo inteiro com a `criar-doc`**, e está concluído: nenhum erro de conta, link, citação ou
-código; as lacunas de explicação foram preenchidas. Detalhe em [DOCS/resumo-estudo.md](DOCS/resumo-estudo.md),
-"Verificação com a `criar-doc` (2026-12-27)".
+Dúvidas respondidas em 2026-12-27 e 2026-12-29, já no Resumo (detalhe em [DOCS/resumo-estudo.md](DOCS/resumo-estudo.md),
+"Dúvidas da leitura"):
 
-Ajustes pedidos na leitura, já feitos (detalhe em [DOCS/resumo-estudo.md](DOCS/resumo-estudo.md), "Sessão 7"):
+- 2.7: entre as curvas de perda desenhadas há infinitas outras.
+- 2.10: como a ReLU introduz a não linearidade.
+- 2.11: o que é o alpha da L1 e da L2; por que o modelo de cada rodada da validação cruzada é descartado; figura da validação
+  cruzada refeita em três blocos.
 
-- 1.5: separa treinar com pixels embaralhados de só testar com eles.
-- 2.6: explica as duas linhas da entropia cruzada binária e usa os mesmos números nas barras e na conta.
-- 2.7: origem da fórmula da perda, figura do vale, primeiro passo do SGD conta por conta e respostas a três dúvidas
-  (estrela em (0; 0), forma de tigela, três pesos).
-
-O [rascunho.md](rascunho.md) guarda os pedidos do utilizador antes de irem para o chat. **Tudo o que está lá hoje já foi feito**,
-inclusive a origem da equação da perda (2026-12-27) e o item da CNN com a `foto.png` (2026-09-22).
+O [rascunho.md](rascunho.md) guarda os pedidos do utilizador antes de irem para o chat, e os resolvidos vão sendo apagados. **Os
+dois que restam lá já foram feitos:** os pesos na validação cruzada e no walk-forward (sessão 7) e a figura da CNN com a
+`foto.png` (2026-09-22).
 
 ## 4. Próximos passos (planejado) 📋
 
-1. **Ajustar o que o utilizador apontar** na leitura da unidade 2, a partir da 2.7 (ver seção 3).
+1. **Ajustar o que o utilizador apontar** na leitura, a partir do walk-forward da 2.11 (ver seção 3).
 2. **Aprofundar as unidades 07 e 08** no [Resumo.md](Resumo.md), no mesmo nível das unidades 02,
    03, 05 e 06. Ver o padrão em [DOCS/resumo-estudo.md](DOCS/resumo-estudo.md). Começar pela 8.2, que fala em salvar e
    carregar o modelo sem mostrar o código.
@@ -104,19 +101,18 @@ Decisões que valem para o projeto inteiro. As específicas de cada tópico est�
   `C:\Users\marcos\AppData\Local\GitHubDesktop\app-3.6.5\resources\app\git\cmd\git.exe`
 - **Node.js:** instalado em `C:\Program Files\nodejs` (conferido em 2026-12-24). O validador de paleta da skill
   `dataviz` roda direto; a versão em Python citada em [DOCS/figuras.md](DOCS/figuras.md) era de antes disso.
-- **Git, estado real:** branch `main`. **O utilizador vem commitando o trabalho**; o último commit é `86b8050`
-  (2026-12-26, com as primeiras figuras e os scripts da sessão 7). Pendentes em 2026-12-27: o `Resumo.md`,
-  `figuras/` (3 PNGs novos e 2 alterados), 3 figuras da raiz com rótulo corrigido, `DOCS/` (com 3 scripts novos),
-  `CONTEXTO.md` e o `rascunho.md`, que é do utilizador. O `Resumo.md` **depende** da pasta [figuras/](figuras/): commitar
-  os dois juntos.
+- **Git, estado real:** branch `main`. **O utilizador commita o trabalho**; o último commit é `b63a951` (2026-12-29 23:40),
+  com o Resumo, as figuras e os scripts em dia. Pendentes, só as notas deste checkpoint: `CONTEXTO.md`,
+  `DOCS/resumo-estudo.md` e `DOCS/figuras.md`. O `Resumo.md` **depende** da pasta [figuras/](figuras/): commitar os dois
+  juntos quando mudarem.
 - **Fora do git** (seguindo a orientação das atividades): `C:\RN\` contém as 20 imagens PNG do
   MNIST, o `base_veiculos.csv` e as séries `serie_treinamento.csv` / `serie_teste.csv`.
 
 ## 7. Bloqueios e pendências ⚠️
 
 - **Nenhum bloqueio técnico.**
-- **Fora da última verificação do Resumo:** não foram repetidos os treinos por trás dos números da 1.2, da 1.5 e da 2.11, nem a
-  renderização dos dois diagramas Mermaid (conferidos nas sessões 6 e 7, sem mudança desde então).
+- **Fora da última verificação completa do Resumo (2026-12-27):** não foram repetidos os treinos por trás dos
+  números da 1.2 e da 1.5, nem a renderização dos dois diagramas Mermaid (conferidos nas sessões 6 e 7, sem mudança desde então).
 - **Scripts perdidos:** os geradores das 8 figuras antigas (as da raiz) viviam no scratchpad de outra
   sessão e não foram encontrados neste PC em 2026-12-24. As imagens estão intactas. Para mudar alguma, é
   preciso reescrever o script com os parâmetros de [DOCS/figuras.md](DOCS/figuras.md). Para trocar só um rótulo, basta
@@ -151,6 +147,8 @@ $env:MPLBACKEND = "Agg"
 & "C:\Users\marcos\anaconda3\python.exe" "DOCS\scripts-checagem\roda_trechos.py" Resumo.md numpy
 # refazer as contas do Resumo que não dependem de treino, para comparar com o texto
 & "C:\Users\marcos\anaconda3\python.exe" "DOCS\scripts-checagem\contas.py"
+# refazer as contas da ReLU, do alpha e das cinco rodadas da validação cruzada (4 s)
+& "C:\Users\marcos\anaconda3\python.exe" "DOCS\scripts-checagem\relu_alpha_rodadas.py"
 # conferir as citações do material nos PDFs: citacoes.py, na mesma pasta (só no Git Bash, por causa do pdftotext)
 
 # git (não está no PATH do PowerShell)
@@ -165,8 +163,8 @@ Reabrir o Spyder (fluxo oficial da disciplina): Anaconda Navigator → aba Home 
 Leia este ficheiro e abra **apenas** o ficheiro de [DOCS/](DOCS/) correspondente ao que for pedido;
 não é preciso ler todos.
 
-O caminho mais provável é o **passo 1 da seção 4**: responder às próximas dúvidas da leitura da unidade 2 e levá-las
-para o [Resumo.md](Resumo.md). Terminada a leitura, vem o **passo 2**: aprofundar as unidades 07 e 08, que continuam
+O caminho mais provável é o **passo 1 da seção 4**: responder às próximas dúvidas da leitura (fim da 2.11, 2.12 e
+unidade 3) e levá-las para o [Resumo.md](Resumo.md). Terminada a leitura, vem o **passo 2**: aprofundar as unidades 07 e 08, que continuam
 no nível básico. Das atividades, só falta montar o relatório da unidade 05 (passo 3).
 
 O roteiro que funcionou nas quatro atividades práticas — ler o enunciado, rodar o código como está,

@@ -88,8 +88,24 @@ PDFs: nenhum erro. O que mudou:
 Scripts usados: `contas.py` e `citacoes.py`, em [scripts-checagem/](scripts-checagem/). Depois da entrega, o utilizador trocou
 "4² = 16 vezes mais íngreme" por "16 vezes mais íngreme (4²)" na 2.7: manter.
 
-**Edições do próprio utilizador na 2.10, a preservar:** negrito em forward pass e backpropagation no item 5, "no final de
-um lote tira-se a média das perdas", "(SGD)" sem ressalva e "recomendado quando não é uma série temporal".
+**Dúvidas da leitura (2026-12-27 a 2026-12-29).** Cada uma virou um trecho curto no Resumo:
+
+- **2.7:** as cinco curvas do mapa são uma amostra; entre duas delas há infinitas outras.
+- **2.10, item 3:** a não linearidade da ReLU vem do liga e desliga dos neurônios. A tabela mostra a conta da saída para duas
+  frutas e sem ReLU (sem ela, um neurônio só, com pesos 0,08 e 0,40, faz o trabalho dos dois ocultos).
+- **2.11, L1 e L2:** o que é o alpha, e por que 0,3 (`Lasso`, média dos erros) e 20 (`Ridge`, soma) não se comparam.
+- **2.11, validação cruzada:** por que o modelo de cada rodada é descartado, e a figura `validacao_cruzada` refeita em três
+  blocos (A, B e C), que o texto cita pelo nome.
+
+As contas estão em `scripts-checagem/relu_alpha_rodadas.py` (4 s).
+
+**Edições do próprio utilizador, a preservar:**
+
+- 2.7: "só para não poluir o gráfico"; "**Onde entra o gradiente:** O gráfico anterior é da perda. O gradiente é a inclinação
+  (que tem um sinal positivo ou negativo)...". Essa linha (471) tem 168 caracteres, e a `checa.py` acusa: é esperado.
+- 2.10: negrito em forward pass e backpropagation no item 5, "no final de um lote tira-se a média das perdas", "(SGD)" sem
+  ressalva, "recomendado quando não é uma série temporal", Adam e RMSprop em negrito, e "(0,530 + 0,9166) ÷ 2" na perda do
+  lote (antes 0,5301; o resultado continua 0,723).
 
 A rede da fruta (2 entradas, 2 ocultos, 1 saída) é o exemplo único das seções 2.2 e 2.10. Mudar um peso dela exige rodar
 `scripts-figuras/numeros.py`, refazer as figuras e corrigir o texto.
